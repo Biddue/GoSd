@@ -238,13 +238,43 @@ function flash(msg: string) {
   setTimeout(() => (el.btnShare.textContent = old), 2000);
 }
 
+// ---------- reset di test ----------
+// Visibile solo in sviluppo (npm run dev) o con ?test nell'indirizzo.
+// Cancella la partita di oggi e pesca 6 carte diverse spostando l'estrazione di un giorno fittizio.
+const TEST_KEY = 'gosd:test-offset';
+const testMode = import.meta.env.DEV || new URLSearchParams(location.search).has('test');
+function testOffset(): number {
+  if (!testMode) return 0;
+  try {
+    return Number(localStorage.getItem(TEST_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
+if (testMode) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'link';
+  btn.textContent = 'Reset (test)';
+  btn.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.setItem(TEST_KEY, String(testOffset() + 1));
+    } catch {
+      /* ignora */
+    }
+    location.reload();
+  });
+  el.btnInfo.after(btn);
+}
+
 // ---------- avvio ----------
 async function start() {
   try {
     const res = await fetch(`${import.meta.env.BASE_URL}cards.json`);
     const data = (await res.json()) as { cards: Card[] };
     day = dayIndex();
-    cards = cardsForDay(data.cards, day);
+    cards = cardsForDay(data.cards, day + testOffset());
     state = load(day);
     render();
   } catch (e) {
