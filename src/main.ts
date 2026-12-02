@@ -1,0 +1,266 @@
+import './style.css';
+import { CARDS_PER_DAY, cardsForDay, dayIndex, msToNextDay } from './daily';
+import type { Card, Choice, DayState } from './types';
+
+const GAME_NAME = 'La giochi o la strappi';
+const STORAGE_KEY = 'gosd:day';
+
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const el = {
+  gameNo: $('game-no'),
+  play: $('play'),
+  summary: $('summary'),
+  status: $('status'),
+  progress: $('progress'),
+  card: $('card'),
+  img: $<HTMLImageElement>('card-img'),
+  btnStrap: $<HTMLButtonElement>('btn-strap'),
+  btnPlay: $<HTMLButtonElement>('btn-play'),
+  message: $('message'),
+  btnAction: $<HTMLButtonElement>('btn-action'),
+  score: $('score'),
+  summaryGrid: $('summary-grid'),
+  sharePreview: $('share-preview'),
+  btnShare: $<HTMLButtonElement>('btn-share'),
+  next: $('next'),
+  info: $<HTMLDialogElement>('info'),
+  btnInfo: $<HTMLButtonElement>('btn-info'),
+};
+
+let day = 0;
+let cards: Card[] = [];
+let state: DayState;
+
+// ---------- salvataggio ----------
+function load(d: number): DayState {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') as DayState | null;
+    if (s && s.day === d) return s;
+  } catch {
+    /* storage non disponibile: si gioca senza salvataggio */
+  }
+  return { day: d, choices: Array(CARDS_PER_DAY).fill(null), current: 0, pending: null, revealed: false };
+}
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    /* ignora */
+  }
+}
+
+// ---------- logica ----------
+const correctChoice = (c: Card): Choice => (c.play ? 'play' : 'strap');
+const isCorrect = (i: number) => state.choices[i] === correctChoice(cards[i]);
+const done = () => state.current >= CARDS_PER_DAY;
+const score = () => state.choices.filter((_, i) => state.choices[i] && isCorrect(i)).length;
+
+function select(choice: Choice) {
+  if (state.revealed || done()) return;
+  state.pending = choice;
+  save();
+  render();
+}
+
+function action() {
+  if (state.revealed) {
+    state.current++;
+    state.pending = null;
+    state.revealed = false;
+  } else if (state.pending) {
+    state.choices[state.current] = state.pending;
+    state.revealed = true;
+  }
+  save();
+  render();
+}
+
+// ---------- testi ----------
+const MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+function itDate(iso: string) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+function rankText(rank: string) {
+  if (rank === '1') return 'vincitore';
+  if (rank === '2') return 'finalista';
+  return `${rank}° posto`;
+}
+
+function reasonText(c: Card, pending: Choice) {
+  if (pending === 'play') {
+    return { title: 'Un motivo per strapparla', body: c.reasonStrap || 'Tante carte forti sulla carta non hanno mai visto un top 8. Sicuro che questa ce l’abbia fatta?' };
+  }
+  return { title: 'Un motivo per giocarla', body: c.reasonPlay || 'Anche carte poco appariscenti sono finite nei top 8, magari in sideboard. Sicuro di strapparla?' };
+}
+
+function explanation(c: Card) {
+  if (c.explanation) return c.explanation;
+  if (c.play && c.proof) {
+    const others = (c.top8Decks ?? 1) - 1;
+    const more = others > 0 ? ` In totale è in ${c.top8Decks} liste di top 8.` : '';
+    return `La prima volta: ${c.proof.event}, ${itDate(c.proof.date)}, nel mazzo ${c.proof.deck} (${rankText(c.proof.rank)}).${more}`;
+  }
+  return 'Non risulta in nessuna lista di top 8 dei tornei Standard ufficiali.';
+}
+
+// ---------- render ----------
+function renderProgress() {
+  el.progress.replaceChildren(
+    ...cards.map((_, i) => {
+      const s = document.createElement('span');
+      s.className = 'step';
+      const answered = state.choices[i] !== null && (i < state.current || state.revealed);
+      if (answered) {
+        const ok = isCorrect(i);
+        s.classList.add(ok ? 'ok' : 'ko');
+        s.textContent = ok ? '✓' : '✕';
+      } else if (i === state.current) s.classList.add('now');
+      return s;
+    }),
+  );
+  const label = document.createElement('span');
+  label.className = 'step-count';
+  label.textContent = `${Math.min(state.current + 1, CARDS_PER_DAY)}/${CARDS_PER_DAY}`;
+  el.progress.append(label);
+  el.progress.setAttribute('aria-label', `Carta ${Math.min(state.current + 1, CARDS_PER_DAY)} di ${CARDS_PER_DAY}`);
+}
+
+function setMessage(title: string, body: string, tone = '') {
+  const strong = document.createElement('strong');
+  strong.textContent = title;
+  const p = document.createElement('span');
+  p.textContent = body;
+  el.message.className = `message ${tone}`;
+  el.message.replaceChildren(strong, p);
+}
+
+function renderCard() {
+  const c = cards[state.current];
+  if (el.img.dataset.id !== c.id) {
+    el.card.classList.add('loading');
+    el.img.onload = () => el.card.classList.remove('loading');
+    el.img.src = c.img;
+    el.img.alt = c.name;
+    el.img.dataset.id = c.id;
+    const next = cards[state.current + 1];
+    if (next) new Image().src = next.img; // precarica la prossima
+  }
+
+  for (const [btn, choice] of [[el.btnPlay, 'play'], [el.btnStrap, 'strap']] as const) {
+    const on = state.pending === choice;
+    btn.setAttribute('aria-pressed', String(on));
+    btn.disabled = state.revealed;
+    btn.classList.toggle('dim', state.pending !== null && !on);
+  }
+
+  if (state.revealed) {
+    const ok = isCorrect(state.current);
+    const verb = c.play ? 'andava giocata' : 'andava strappata';
+    setMessage(ok ? `Giusto! ${cap(verb)}` : `Sbagliato: ${verb}`, explanation(c), ok ? 'ok' : 'ko');
+    el.btnAction.textContent = state.current === CARDS_PER_DAY - 1 ? 'Vedi il risultato' : 'Continua';
+    el.btnAction.disabled = false;
+  } else if (state.pending) {
+    const r = reasonText(c, state.pending);
+    setMessage(r.title, r.body);
+    el.btnAction.textContent = state.pending === 'play' ? 'Conferma: la giochi' : 'Conferma: la strappi';
+    el.btnAction.disabled = false;
+  } else {
+    setMessage('La giochi o la strappi?', 'Scegli: puoi cambiare idea finché non confermi.');
+    el.btnAction.textContent = 'Conferma';
+    el.btnAction.disabled = true;
+  }
+}
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+
+function shareText() {
+  const marks = cards.map((_, i) => (isCorrect(i) ? '🟩' : '🟥')).join('');
+  return `${GAME_NAME} #${day + 1}\n${score()}/${CARDS_PER_DAY} ${marks}\n${location.origin}${location.pathname}`;
+}
+
+let countdown: number | undefined;
+function renderSummary() {
+  el.score.textContent = `Hai indovinato ${score()} su ${CARDS_PER_DAY}`;
+  el.summaryGrid.replaceChildren(
+    ...cards.map((_, i) => {
+      const s = document.createElement('span');
+      const ok = isCorrect(i);
+      s.className = `cell ${ok ? 'ok' : 'ko'}`;
+      s.textContent = ok ? '✓' : '✕';
+      return s;
+    }),
+  );
+  el.summaryGrid.setAttribute('aria-label', 'Risultati: ' + cards.map((_, i) => (isCorrect(i) ? 'giusta' : 'sbagliata')).join(', '));
+  el.sharePreview.textContent = shareText();
+  const tick = () => {
+    const ms = msToNextDay();
+    if (ms <= 1000) return location.reload();
+    const t = new Date(ms);
+    const hh = String(Math.floor(ms / 3_600_000)).padStart(2, '0');
+    el.next.textContent = `Nuove carte tra ${hh}:${String(t.getUTCMinutes()).padStart(2, '0')}:${String(t.getUTCSeconds()).padStart(2, '0')}`;
+  };
+  tick();
+  clearInterval(countdown);
+  countdown = window.setInterval(tick, 1000);
+}
+
+function render() {
+  el.status.hidden = true;
+  el.gameNo.textContent = `#${day + 1}`;
+  el.play.hidden = done();
+  el.summary.hidden = !done();
+  renderProgress();
+  if (done()) renderSummary();
+  else renderCard();
+}
+
+async function share() {
+  const text = shareText();
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  if (coarse && navigator.share) {
+    try {
+      await navigator.share({ text });
+      return;
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    flash('Copiato negli appunti!');
+  } catch {
+    flash('Copia non riuscita: seleziona il testo qui sopra');
+  }
+}
+function flash(msg: string) {
+  const old = el.btnShare.textContent;
+  el.btnShare.textContent = msg;
+  setTimeout(() => (el.btnShare.textContent = old), 2000);
+}
+
+// ---------- avvio ----------
+async function start() {
+  try {
+    const res = await fetch(`${import.meta.env.BASE_URL}cards.json`);
+    const data = (await res.json()) as { cards: Card[] };
+    day = dayIndex();
+    cards = cardsForDay(data.cards, day);
+    state = load(day);
+    render();
+  } catch (e) {
+    el.status.textContent = 'Non è stato possibile caricare le carte. Riprova più tardi.';
+    console.error(e);
+  }
+}
+
+el.btnPlay.addEventListener('click', () => select('play'));
+el.btnStrap.addEventListener('click', () => select('strap'));
+el.btnAction.addEventListener('click', action);
+el.btnShare.addEventListener('click', share);
+el.btnInfo.addEventListener('click', () => el.info.showModal());
+// se la pagina resta aperta oltre mezzanotte, al ritorno si carica la partita nuova
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && cards.length && dayIndex() !== day) location.reload();
+});
+
+start();

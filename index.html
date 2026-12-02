@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Ogni giorno 6 carte di Magic: la giochi o la strappi?">
+  <title>La giochi o la strappi</title>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="top">
+      <h1 class="title">La giochi o la strappi <span id="game-no" class="game-no"></span></h1>
+    </header>
+
+    <section id="play" class="game" hidden>
+      <div id="progress" class="progress" role="img"></div>
+      <div class="card-area">
+        <figure class="card" id="card">
+          <img id="card-img" alt="" decoding="async">
+        </figure>
+      </div>
+      <div class="choices" role="group" aria-label="La tua scelta">
+        <button type="button" class="choice strap" id="btn-strap" aria-pressed="false">Strappi</button>
+        <button type="button" class="choice play" id="btn-play" aria-pressed="false">Giochi</button>
+      </div>
+      <div class="panel">
+        <div class="message" id="message" aria-live="polite"></div>
+        <button type="button" class="action" id="btn-action" disabled>Scegli</button>
+      </div>
+    </section>
+
+    <section id="summary" class="summary" hidden>
+      <h2 id="score" class="score"></h2>
+      <div id="summary-grid" class="summary-grid" role="img"></div>
+      <pre id="share-preview" class="share-preview"></pre>
+      <button type="button" class="action" id="btn-share">Condividi risultato</button>
+      <p class="hint">Il risultato condiviso non rivela né le carte né le risposte giuste.</p>
+      <p class="next" id="next"></p>
+    </section>
+
+    <p id="status" class="status">Caricamento…</p>
+
+    <footer class="foot">
+      <button type="button" class="link" id="btn-info">Info e crediti</button>
+    </footer>
+  </main>
+
+  <dialog id="info" class="info">
+    <h2>La giochi o la strappi</h2>
+    <p>Ogni giorno 6 carte di Magic, uguali per tutti. Per ognuna scegli: la <strong>giochi</strong> o la <strong>strappi</strong>?</p>
+    <p>Una carta “si gioca” se è finita, in main o in sideboard, nella lista di un mazzo arrivato in top&nbsp;8 in un torneo Standard ufficiale Wizards of the Coast di rilievo (Mondiali, Pro Tour, Grand Prix, Campionati nazionali, Regional Championship, principali eventi online). Le carte cambiano a mezzanotte, ora italiana.</p>
+    <p>Gioco ispirato al format di <a href="https://youtube.com/playlist?list=PLkntpbFszah51py5upZ6K5HkxoHNnAFEr" target="_blank" rel="noopener">Delmo su YouTube</a>.</p>
+    <p class="legal">La giochi o la strappi è contenuto non ufficiale creato da fan, consentito dalla Fan Content Policy. Non è approvato né sponsorizzato da Wizards of the Coast. Parti dei materiali usati sono proprietà di Wizards of the Coast. ©Wizards of the Coast LLC. Immagini delle carte da <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>, dati dei tornei da <a href="https://www.mtgtop8.com" target="_blank" rel="noopener">MTGTop8</a>.</p>
+    <form method="dialog"><button class="action">Chiudi</button></form>
+  </dialog>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
