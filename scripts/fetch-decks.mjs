@@ -23,8 +23,16 @@ const missing = todo.filter((r) => !fs.existsSync(new URL(`${r.deck}.txt`, DECKS
 console.log(`mazzi top 8 ufficiali: ${todo.length}, da scaricare: ${missing.length}`);
 if (process.argv.includes('--dry-run')) process.exit(0);
 
+// --minuti N: si ferma da solo dopo N minuti (si riprende rilanciando)
+const minIdx = process.argv.indexOf('--minuti');
+const deadline = minIdx > 0 ? Date.now() + Number(process.argv[minIdx + 1]) * 60_000 : Infinity;
+
 let n = 0;
 for (const r of missing) {
+  if (Date.now() > deadline) {
+    console.log(`tempo scaduto: scaricate ${n}, ne mancano ${missing.length - n}. Rilancia per continuare.`);
+    process.exit(0);
+  }
   const txt = await politeFetch(`${MTGTOP8}/mtgo?d=${r.deck}`);
   if (!/^\s*\d+\s+\S/m.test(txt)) {
     console.warn(`mazzo ${r.deck} vuoto o non valido, salto`);

@@ -16,13 +16,16 @@ Il pool di carte è un file fisso, versionato nel repository. Per rigenerarlo:
 
 ```bash
 npm run data:index   # indice dei mazzi Standard Professional/Major da MTGTop8 (~1 ora, rispetta il crawl-delay)
-npm run data:decks   # liste dei top 8 degli eventi ufficiali (diverse ore)
+npm run data:decks   # liste dei top 8 degli eventi ufficiali (diverse ore; si può interrompere e riprendere)
+                     # a sessioni: npm run data:decks -- --minuti 15
 npm run data:build   # incrocio con Scryfall → public/cards.json + data/build-report.json
 ```
 
 Prima di `data:build` servono in `data/raw/` i file di Scryfall `default-cards.jsonl.gz` e `sets.json`
 (bulk data: https://api.scryfall.com/bulk-data).
 
+- Con dati incompleti: `npm run data:build:prov` crea un pool provvisorio per i test
+  (alcune Strappi possono essere sbagliate); la build definitiva non ne conserva l'ordine.
 - Quali eventi contano: `scripts/events.mjs`.
 - Le build successive mantengono l'ordine delle carte già presenti e accodano le nuove, così le estrazioni passate non cambiano.
 

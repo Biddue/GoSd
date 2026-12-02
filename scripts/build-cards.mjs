@@ -5,7 +5,8 @@
 //   la stampa mostrata è la più vecchia in un set da Standard.
 // Se public/cards.json esiste già, il suo ordine viene mantenuto e le carte nuove vengono accodate,
 // così le estrazioni già uscite non cambiano.
-// Uso: node scripts/build-cards.mjs
+// Uso: node scripts/build-cards.mjs [--provvisorio]
+// --provvisorio: per i test con dati incompleti; la build successiva non ne conserva ordine né Strappi.
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import readline from 'node:readline';
@@ -151,7 +152,9 @@ for (const [id, e] of cards) {
 
 // Riusa le Strappi già scelte in passato, così il pool non cambia tra una build e l'altra.
 const prevRaw = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : null;
-const previous = prevRaw?.sample ? null : prevRaw; // un file di esempio non conta come pool precedente
+// un pool di esempio o provvisorio non conta: il suo ordine e le sue Strappi non vengono conservati
+const previous = prevRaw?.sample || prevRaw?.provisional ? null : prevRaw;
+const PROVISIONAL = process.argv.includes('--provvisorio');
 const prevIds = new Set(previous?.cards.map((c) => c.id) ?? []);
 
 const rand = rng(SEED);
@@ -194,7 +197,7 @@ const order = [];
 if (previous) for (const c of previous.cards) if (all.has(c.id)) { order.push(all.get(c.id)); all.delete(c.id); }
 order.push(...shuffle([...all.values()], rng(`${SEED}-order-${order.length}`)));
 
-const out = { version: 1, generated: new Date().toISOString().slice(0, 10), cards: order };
+const out = { version: 1, generated: new Date().toISOString().slice(0, 10), ...(PROVISIONAL ? { provisional: true } : {}), cards: order };
 fs.mkdirSync(new URL('../public/', import.meta.url), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out));
 fs.writeFileSync(
