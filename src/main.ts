@@ -14,6 +14,9 @@ const el = {
   progress: $('progress'),
   card: $('card'),
   img: $<HTMLImageElement>('card-img'),
+  reprints: $<HTMLButtonElement>('reprints'),
+  reprintsN: $('reprints-n'),
+  reprintsTip: $('reprints-tip'),
   btnStrap: $<HTMLButtonElement>('btn-strap'),
   btnPlay: $<HTMLButtonElement>('btn-play'),
   message: $('message'),
@@ -145,6 +148,7 @@ function renderCard() {
     el.img.dataset.id = c.id;
     const next = cards[state.current + 1];
     if (next) new Image().src = next.img; // precarica la prossima
+    renderReprints(c);
   }
 
   for (const [btn, choice] of [[el.btnPlay, 'play'], [el.btnStrap, 'strap']] as const) {
@@ -172,6 +176,46 @@ function renderCard() {
   }
 }
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+
+// ---------- simbolo ristampe ----------
+function renderReprints(c: Card) {
+  const n = c.reprints ?? 0;
+  el.reprints.hidden = n <= 0;
+  el.reprints.classList.remove('open');
+  el.reprintsN.textContent = String(n);
+  const text = n === 1 ? 'Ristampata 1 volta' : `Ristampata ${n} volte`;
+  el.reprintsTip.textContent = text;
+  el.reprints.setAttribute('aria-label', text);
+}
+
+// Mobile: pressione prolungata (mezzo secondo) mostra il tooltip finché si tiene premuto.
+// Tastiera/lettori di schermo: il clic lo apre e chiude.
+let holdTimer: number | undefined;
+let held = false;
+el.reprints.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse') return;
+  held = false;
+  holdTimer = window.setTimeout(() => {
+    held = true;
+    el.reprints.classList.add('open');
+  }, 500);
+});
+const endHold = () => {
+  clearTimeout(holdTimer);
+  if (held) setTimeout(() => el.reprints.classList.remove('open'), 1200);
+};
+el.reprints.addEventListener('pointerup', endHold);
+el.reprints.addEventListener('pointercancel', endHold);
+el.reprints.addEventListener('pointerleave', endHold);
+el.reprints.addEventListener('contextmenu', (e) => e.preventDefault());
+el.reprints.addEventListener('click', (e) => {
+  if (held) {
+    held = false;
+    return;
+  }
+  if ((e as PointerEvent).pointerType === 'mouse') return; // col mouse basta l'hover
+  el.reprints.classList.toggle('open');
+});
 
 function shareText() {
   const marks = cards.map((_, i) => (isCorrect(i) ? '🟩' : '🟥')).join('');

@@ -73,10 +73,15 @@ a { color: var(--play); }
 
 /* carta: sempre 5:7, grande quanto lo spazio che resta */
 .card-area { flex: 1; min-height: 120px; container-type: size; display: grid; place-items: center; }
-.card {
-  margin: 0;
+.card-wrap {
+  position: relative;
   width: min(100cqw, 100cqh * 5 / 7);
   aspect-ratio: 5 / 7;
+}
+.card {
+  margin: 0;
+  width: 100%;
+  height: 100%;
   border-radius: 4.5% / 3.2%;
   overflow: hidden;
   background: var(--line);
@@ -84,6 +89,33 @@ a { color: var(--play); }
 }
 .card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s; }
 .card.loading img { opacity: 0; }
+
+/* simbolo ristampe: tooltip con hover (desktop) o pressione prolungata (mobile) */
+.reprints {
+  position: absolute; right: -8px; bottom: -8px;
+  display: flex; align-items: center; gap: 3px;
+  height: 30px; min-width: 44px; padding: 0 8px;
+  border: 2px solid var(--bg); border-radius: 15px;
+  background: var(--ink); color: var(--ink-text);
+  font-size: 13px; font-weight: 700;
+  -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.reprints[hidden] { display: none; }
+.reprints .tip {
+  position: absolute; right: 0; bottom: calc(100% + 8px);
+  width: max-content; max-width: 220px;
+  padding: 6px 10px; border-radius: 8px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+  font-size: 13px; font-weight: 500; text-align: left;
+  opacity: 0; visibility: hidden; transition: opacity 0.15s;
+  pointer-events: none;
+}
+.reprints.open .tip { opacity: 1; visibility: visible; }
+@media (hover: hover) {
+  .reprints:hover .tip { opacity: 1; visibility: visible; }
+}
+.reprints:focus-visible .tip { opacity: 1; visibility: visible; }
 
 /* scelte */
 .choices { flex: none; display: flex; gap: 12px; }
