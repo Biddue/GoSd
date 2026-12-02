@@ -1,7 +1,7 @@
 // Quali eventi MTGTop8 contano come "torneo ufficiale Wizards di rilievo" e quali posizioni sono top 8.
 // Inclusi: Mondiali, Pro Tour / Mythic Championship / Players Tour, Grand Prix, Campionati nazionali
 // e continentali, Regional Championship, eventi online principali (MTGO Championship, Showcase,
-// Super Qualifier, Arena Championship / Qualifier Weekend), Magic Spotlight.
+// Super Qualifier, Arena Championship / Qualifier Weekend), Magic Spotlight, MPL e Rivals League, Mythic Qualifier di Arena.
 // Esclusi: Challenge/League/Preliminary/Last Chance MTGO, RCQ, PTQ, tornei non Wizards (SCG, ecc.).
 
 const INCLUDE = [
@@ -16,7 +16,11 @@ const INCLUDE = [
   /^gp\b/i,
   /national/i, // Nationals - XX, National Championship
   /\bnats\b/i,
-  /continental championship/i,
+  /continental/i,
+  /\bmpl\b/i, // Magic Pro League 2019-2021
+  /rivals/i, // Rivals League 2020-2021
+  /(january|february|march|april|may|june|july|august|september|october|november|december) .*weekend/i, // weekend MPL/Rivals
+  /mythic qualifier/i, // qualificatori Arena gestiti da Wizards
   /european championship/i,
   /regional championship/i,
   /^rc\b/i,
@@ -44,11 +48,10 @@ const EXCLUDE = [
   /last chance/i,
   /preliminary/i,
   /\bscg\b|star ?city/i,
-  /\bmpl\b|split league/i,
   /\bdecks to beat\b/i,
 ];
 
-const KEEP_EVEN_IF_EXCLUDED = [/regional championship/i, /magic spotlight/i, /super qualifier/i, /qualifier weekend/i, /arena qualifier/i, /showcase/i];
+const KEEP_EVEN_IF_EXCLUDED = [/\bmpl\b/i, /rivals/i, /mythic qualifier/i, /regional championship/i, /magic spotlight/i, /super qualifier/i, /qualifier weekend/i, /arena qualifier/i, /showcase/i];
 
 export function isOfficialEvent(name) {
   if (!INCLUDE.some((r) => r.test(name))) return false;
