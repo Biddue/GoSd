@@ -100,9 +100,9 @@ function action() {
 
 function reasonText(c: Card, pending: Choice) {
   if (pending === 'play') {
-    return { title: 'Un motivo per strapparla', body: c.reasonStrap || 'Tante carte forti sulla carta non hanno mai visto un top 8. Sicuro che questa ce l’abbia fatta?' };
+    return { title: 'Ci hai pensato bene?', body: c.reasonStrap || 'Tante carte forti sulla carta non hanno mai visto un top 8. Sicuro che questa ce l’abbia fatta?' };
   }
-  return { title: 'Un motivo per giocarla', body: c.reasonPlay || 'Anche carte poco appariscenti sono finite nei top 8, magari in sideboard. Sicuro di strapparla?' };
+  return { title: 'Ci hai pensato bene?', body: c.reasonPlay || 'Anche carte poco appariscenti sono finite nei top 8, magari in sideboard. Sicuro di strapparla?' };
 }
 
 function explanation(c: Card) {

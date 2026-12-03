@@ -42,7 +42,7 @@ Controlla `data/build-report.json` (`unknownNames`), poi fai commit e push di `p
 
 ## Pro e contro (`data/card-texts.json`)
 
-Testi mostrati quando si sceglie: il **pro** ("Un motivo per giocarla") con Strappi, il **contro** ("Un motivo per strapparla") con Giochi.
+Testi mostrati quando si sceglie: il **pro** con Strappi, il **contro** con Giochi, entrambi sotto il titolo "Ci hai pensato bene?".
 Regole editoriali: `CARD_ANALYSIS_GUIDELINES.md`. Si scrivono a lotti, nell'ordine in cui le carte usciranno:
 
 ```bash
