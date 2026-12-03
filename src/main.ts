@@ -97,16 +97,6 @@ function action() {
 }
 
 // ---------- testi ----------
-const MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
-function itDate(iso: string) {
-  const [y, m, d] = iso.split('-').map(Number);
-  return `${d} ${MONTHS[m - 1]} ${y}`;
-}
-function rankText(rank: string) {
-  if (rank === '1') return 'vincitore';
-  if (rank === '2') return 'finalista';
-  return `${rank}° posto`;
-}
 
 function reasonText(c: Card, pending: Choice) {
   if (pending === 'play') {
@@ -118,9 +108,11 @@ function reasonText(c: Card, pending: Choice) {
 function explanation(c: Card) {
   if (c.explanation) return c.explanation;
   if (c.play && c.proof) {
-    const others = (c.top8Decks ?? 1) - 1;
-    const more = others > 0 ? ` In totale è in ${c.top8Decks} liste di top 8.` : '';
-    return `La prima volta: ${c.proof.event}, ${itDate(c.proof.date)}, nel mazzo ${c.proof.deck} (${rankText(c.proof.rank)}).${more}`;
+    // breve, per stare nel box: niente data, posizione e sede (la parte dopo "@" e le parentesi)
+    const event = c.proof.event.replace(/\s*@.*$/, '').replace(/\s*\([^)]*\)/g, '').trim();
+    const n = c.top8Decks ?? 1;
+    const more = n > 1 ? ` In ${n} liste in tutto.` : '';
+    return `Top 8 a ${event} col mazzo ${c.proof.deck}.${more}`;
   }
   return 'Non risulta in nessuna lista di top 8 dei tornei Standard ufficiali.';
 }
