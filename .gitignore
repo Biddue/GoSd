@@ -2,3 +2,7 @@ node_modules
 dist
 data/raw
 .DS_Store
+
+# font proprietario Wizards: solo per generare il titolo in locale, non va pubblicato
+*.ttf
+*.otf

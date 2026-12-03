@@ -1,5 +1,5 @@
 import './style.css';
-import { CARDS_PER_DAY, cardsForDay, dayIndex, msToNextDay } from './daily';
+import { CARDS_PER_DAY, cardsForDay, dayIndex, dayLabel, msToNextDay } from './daily';
 import type { Card, Choice, DayState } from './types';
 
 const GAME_NAME = 'La giochi o la strappi';
@@ -7,7 +7,7 @@ const STORAGE_KEY = 'gosd:day';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const el = {
-  gameNo: $('game-no'),
+  date: $('date'),
   play: $('play'),
   summary: $('summary'),
   status: $('status'),
@@ -17,6 +17,9 @@ const el = {
   reprints: $<HTMLButtonElement>('reprints'),
   reprintsN: $('reprints-n'),
   reprintsTip: $('reprints-tip'),
+  year: $<HTMLButtonElement>('year'),
+  yearN: $('year-n'),
+  yearTip: $('year-tip'),
   btnStrap: $<HTMLButtonElement>('btn-strap'),
   btnPlay: $<HTMLButtonElement>('btn-play'),
   message: $('message'),
@@ -58,9 +61,10 @@ const isCorrect = (i: number) => state.choices[i] === correctChoice(cards[i]);
 const done = () => state.current >= CARDS_PER_DAY;
 const score = () => state.choices.filter((_, i) => state.choices[i] && isCorrect(i)).length;
 
-function select(choice: Choice) {
+// null deseleziona; ritoccare la scelta già fatta la toglie
+function select(choice: Choice | null) {
   if (state.revealed || done()) return;
-  state.pending = choice;
+  state.pending = choice !== null && state.pending === choice ? null : choice;
   save();
   render();
 }
@@ -148,7 +152,7 @@ function renderCard() {
     el.img.dataset.id = c.id;
     const next = cards[state.current + 1];
     if (next) new Image().src = next.img; // precarica la prossima
-    renderReprints(c);
+    renderBadges(c);
   }
 
   for (const [btn, choice] of [[el.btnPlay, 'play'], [el.btnStrap, 'strap']] as const) {
@@ -158,6 +162,7 @@ function renderCard() {
     btn.classList.toggle('dim', state.pending !== null && !on);
   }
 
+  el.btnAction.removeAttribute('aria-label');
   if (state.revealed) {
     const ok = isCorrect(state.current);
     const verb = c.play ? 'andava giocata' : 'andava strappata';
@@ -167,7 +172,8 @@ function renderCard() {
   } else if (state.pending) {
     const r = reasonText(c, state.pending);
     setMessage(r.title, r.body);
-    el.btnAction.textContent = state.pending === 'play' ? 'Conferma: la giochi' : 'Conferma: la strappi';
+    el.btnAction.textContent = 'Conferma';
+    el.btnAction.setAttribute('aria-label', state.pending === 'play' ? 'Conferma: la giochi' : 'Conferma: la strappi');
     el.btnAction.disabled = false;
   } else {
     setMessage('La giochi o la strappi?', 'Scegli: puoi cambiare idea finché non confermi.');
@@ -177,49 +183,58 @@ function renderCard() {
 }
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
-// ---------- simbolo ristampe ----------
-function renderReprints(c: Card) {
+// ---------- simboli sotto la carta: anno e ristampe ----------
+function renderBadges(c: Card) {
   const n = c.reprints ?? 0;
   el.reprints.hidden = n <= 0;
-  el.reprints.classList.remove('open');
   el.reprintsN.textContent = String(n);
   const text = n === 1 ? 'Ristampata 1 volta' : `Ristampata ${n} volte`;
   el.reprintsTip.textContent = text;
   el.reprints.setAttribute('aria-label', text);
+
+  el.yearN.textContent = String(c.year);
+  const yText = `Prima pubblicazione: ${c.year} (${c.setName})`;
+  el.yearTip.textContent = yText;
+  el.year.setAttribute('aria-label', yText);
+  for (const b of [el.year, el.reprints]) b.classList.remove('open');
 }
 
-// Mobile: pressione prolungata (mezzo secondo) mostra il tooltip finché si tiene premuto.
-// Tastiera/lettori di schermo: il clic lo apre e chiude.
-let holdTimer: number | undefined;
-let held = false;
-el.reprints.addEventListener('pointerdown', (e) => {
-  if (e.pointerType === 'mouse') return;
-  held = false;
-  holdTimer = window.setTimeout(() => {
-    held = true;
-    el.reprints.classList.add('open');
-  }, 500);
-});
-const endHold = () => {
-  clearTimeout(holdTimer);
-  if (held) setTimeout(() => el.reprints.classList.remove('open'), 1200);
-};
-el.reprints.addEventListener('pointerup', endHold);
-el.reprints.addEventListener('pointercancel', endHold);
-el.reprints.addEventListener('pointerleave', endHold);
-el.reprints.addEventListener('contextmenu', (e) => e.preventDefault());
-el.reprints.addEventListener('click', (e) => {
-  if (held) {
+// Tooltip: col mouse basta l'hover; su mobile pressione prolungata (mezzo secondo),
+// che lo tiene aperto finché si tiene premuto; da tastiera il clic lo apre e chiude.
+function tooltip(btn: HTMLButtonElement) {
+  let timer: number | undefined;
+  let held = false;
+  btn.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
     held = false;
-    return;
-  }
-  if ((e as PointerEvent).pointerType === 'mouse') return; // col mouse basta l'hover
-  el.reprints.classList.toggle('open');
-});
+    timer = window.setTimeout(() => {
+      held = true;
+      btn.classList.add('open');
+    }, 500);
+  });
+  const end = () => {
+    clearTimeout(timer);
+    if (held) setTimeout(() => btn.classList.remove('open'), 1200);
+  };
+  btn.addEventListener('pointerup', end);
+  btn.addEventListener('pointercancel', end);
+  btn.addEventListener('pointerleave', end);
+  btn.addEventListener('contextmenu', (e) => e.preventDefault());
+  btn.addEventListener('click', (e) => {
+    if (held) {
+      held = false;
+      return;
+    }
+    if ((e as PointerEvent).pointerType === 'mouse') return;
+    btn.classList.toggle('open');
+  });
+}
+tooltip(el.year);
+tooltip(el.reprints);
 
 function shareText() {
   const marks = cards.map((_, i) => (isCorrect(i) ? '🟩' : '🟥')).join('');
-  return `${GAME_NAME} #${day + 1}\n${score()}/${CARDS_PER_DAY} ${marks}\n${location.origin}${location.pathname}`;
+  return `${GAME_NAME} ${dayLabel(day)}\n${score()}/${CARDS_PER_DAY} ${marks}\n${location.origin}${location.pathname}`;
 }
 
 let countdown: number | undefined;
@@ -250,7 +265,7 @@ function renderSummary() {
 
 function render() {
   el.status.hidden = true;
-  el.gameNo.textContent = `#${day + 1}`;
+  el.date.textContent = dayLabel(day);
   el.play.hidden = done();
   el.summary.hidden = !done();
   renderProgress();
@@ -330,6 +345,12 @@ async function start() {
 el.btnPlay.addEventListener('click', () => select('play'));
 el.btnStrap.addEventListener('click', () => select('strap'));
 el.btnAction.addEventListener('click', action);
+// un tocco fuori dai bottoni deseleziona (anche sulla carta); i simboli, il footer e il dialogo no
+document.addEventListener('click', (e) => {
+  if (!state || state.revealed || !state.pending) return;
+  if ((e.target as Element).closest('.choices, #btn-action, .badges, .foot, dialog')) return;
+  select(null);
+});
 el.btnShare.addEventListener('click', share);
 el.btnInfo.addEventListener('click', () => el.info.showModal());
 // se la pagina resta aperta oltre mezzanotte, al ritorno si carica la partita nuova
