@@ -233,7 +233,7 @@ tooltip(el.year);
 tooltip(el.reprints);
 
 function shareText() {
-  const marks = cards.map((_, i) => (isCorrect(i) ? '🟩' : '🟥')).join('');
+  const marks = cards.map((_, i) => (isCorrect(i) ? '🟩' : '🟥')).join(' ');
   return `${GAME_NAME} ${dayLabel(day)}\n${score()}/${CARDS_PER_DAY} ${marks}\n${location.origin}${location.pathname}`;
 }
 
