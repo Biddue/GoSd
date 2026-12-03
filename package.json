@@ -7,10 +7,12 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "data:scryfall": "node scripts/fetch-scryfall.mjs",
     "data:index": "node scripts/fetch-index.mjs",
     "data:decks": "node scripts/fetch-decks.mjs",
     "data:build": "node scripts/build-cards.mjs",
-    "data:build:prov": "node scripts/build-cards.mjs --provvisorio"
+    "data:build:prov": "node scripts/build-cards.mjs --provvisorio",
+    "data:update": "node scripts/fetch-index.mjs --aggiorna && node scripts/fetch-scryfall.mjs && node scripts/fetch-decks.mjs && node scripts/build-cards.mjs"
   },
   "devDependencies": {
     "typescript": "^5.6.3",

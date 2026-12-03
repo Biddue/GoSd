@@ -179,9 +179,16 @@ for (const [k, need0] of [...strata].sort()) {
   if (take.length < need) deficits.push({ k, missing: need - take.length });
 }
 // Dove un set non ha abbastanza Strappi, si pesca dai set della stessa rarità più vicini nel tempo.
+// Con un pool precedente, le Strappi già pescate dai set vicini coprono parte dei vuoti:
+// per ogni rarità non si va oltre il numero di Giochi di quella rarità.
+const left = new Map();
+for (const g of giochi) left.set(g.rarity, (left.get(g.rarity) || 0) + 1);
+for (const s of strappi) left.set(s.rarity, (left.get(s.rarity) || 0) - 1);
 let reassigned = 0;
-for (const { k, missing } of deficits) {
+for (const { k, missing: want } of deficits) {
   const [set, rarity] = k.split('|');
+  const missing = Math.min(want, Math.max(0, left.get(rarity) || 0));
+  left.set(rarity, (left.get(rarity) || 0) - missing);
   const ref = eligibleSet.get(set)?.released_at ?? '2000-01-01';
   const pool = (candidatesByRarity.get(rarity) || [])
     .filter((c) => !chosen.has(c.id))

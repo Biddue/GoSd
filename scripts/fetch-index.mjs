@@ -1,6 +1,7 @@
 // Passo 1: scarica l'indice dei mazzi Standard di livello Professional/Major da MTGTop8.
 // Una riga per mazzo: deck id, evento, posizione, data. Riprende da dove si era fermato.
-// Uso: node scripts/fetch-index.mjs
+// Uso: node scripts/fetch-index.mjs             (indice completo, riprende da dove si era fermato)
+//      node scripts/fetch-index.mjs --aggiorna   (solo i mazzi nuovi: legge le prime pagine, le più recenti)
 import fs from 'node:fs';
 import { MTGTOP8, politeFetch, decodeHtml } from './lib.mjs';
 
@@ -41,16 +42,44 @@ function parse(html) {
   return { rows, total };
 }
 
-const state = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : { next: 1, pages: null };
-while (state.pages === null || state.next <= state.pages) {
+async function fetchPage(page) {
   const html = await politeFetch(`${MTGTOP8}/search`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: body(state.next),
+    body: body(page),
   });
-  const { rows, total } = parse(html);
+  const res = parse(html);
+  if (res.rows.length === 0) throw new Error(`pagina ${page} senza righe: formato cambiato?`);
+  return res;
+}
+
+if (process.argv.includes('--aggiorna')) {
+  // I risultati sono in ordine di data, dal più recente. Si legge finché non si trovano
+  // STOP pagine di fila senza mazzi nuovi (margine per eventi caricati in ritardo su MTGTop8).
+  const STOP = 3;
+  const known = new Set();
+  for (const line of fs.readFileSync(OUT, 'utf8').split('\n')) if (line) known.add(JSON.parse(line).deck);
+  let page = 1, quiet = 0, added = 0;
+  while (quiet < STOP) {
+    const { rows, total } = await fetchPage(page);
+    const fresh = rows.filter((r) => !known.has(r.deck));
+    if (fresh.length) {
+      fs.appendFileSync(OUT, fresh.map((r) => JSON.stringify(r)).join('\n') + '\n');
+      for (const r of fresh) known.add(r.deck);
+      added += fresh.length;
+      quiet = 0;
+    } else quiet++;
+    console.log(`pagina ${page}: ${fresh.length} mazzi nuovi`);
+    if (page++ >= Math.ceil(total / 25)) break;
+  }
+  console.log(`aggiornamento finito: ${added} mazzi nuovi nell'indice`);
+  process.exit(0);
+}
+
+const state = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : { next: 1, pages: null };
+while (state.pages === null || state.next <= state.pages) {
+  const { rows, total } = await fetchPage(state.next);
   if (state.pages === null) state.pages = Math.ceil(total / 25);
-  if (rows.length === 0) throw new Error(`pagina ${state.next} senza righe: formato cambiato?`);
   fs.appendFileSync(OUT, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
   console.log(`pagina ${state.next}/${state.pages}: ${rows.length} mazzi`);
   state.next++;

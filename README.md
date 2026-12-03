@@ -21,8 +21,19 @@ npm run data:decks   # liste dei top 8 degli eventi ufficiali (diverse ore; si p
 npm run data:build   # incrocio con Scryfall → public/cards.json + data/build-report.json
 ```
 
-Prima di `data:build` servono in `data/raw/` i file di Scryfall `default-cards.jsonl.gz` e `sets.json`
-(bulk data: https://api.scryfall.com/bulk-data).
+Prima di `data:build` servono in `data/raw/` i file di Scryfall `default-cards.jsonl.gz` e `sets.json`:
+li scarica `npm run data:scryfall`.
+
+### Aggiornamento (dopo nuovi tornei o nuove espansioni)
+
+```bash
+npm run data:update
+```
+
+Legge solo le prime pagine dell'indice (si ferma dopo 3 pagine senza mazzi nuovi), aggiorna i dati Scryfall,
+scarica le liste nuove e rigenera il pool. Bastano pochi minuti. Le carte già presenti restano al loro posto;
+una Strappi finita in un top 8 diventa Giochi da quel momento.
+Controlla `data/build-report.json` (`unknownNames`), poi fai commit e push di `public/cards.json`.
 
 - Con dati incompleti: `npm run data:build:prov` crea un pool provvisorio per i test
   (alcune Strappi possono essere sbagliate); la build definitiva non ne conserva l'ordine.
