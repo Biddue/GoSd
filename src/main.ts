@@ -175,8 +175,7 @@ function renderCard() {
   el.btnAction.removeAttribute('aria-label');
   if (state.revealed) {
     const ok = isCorrect(state.current);
-    const verb = c.play ? 'Andava giocata.' : 'Andava strappata.';
-    setMessage(ok ? 'Giusto!' : 'Sbagliato!', `${verb} ${explanation(c)}`, ok ? 'win' : 'lose');
+    setMessage(ok ? 'Giusto!' : 'Sbagliato!', explanation(c), ok ? 'win' : 'lose');
     el.btnAction.className = 'gs-btn gs-next';
     el.btnAction.textContent = state.current === CARDS_PER_DAY - 1 ? 'Mostra risultato' : 'Prossima carta';
     el.btnAction.disabled = false;
