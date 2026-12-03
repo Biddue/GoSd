@@ -126,10 +126,6 @@ function renderProgress() {
       return s;
     }),
   );
-  const label = document.createElement('span');
-  label.className = 'step-count';
-  label.textContent = `${Math.min(state.current + 1, CARDS_PER_DAY)}/${CARDS_PER_DAY}`;
-  el.progress.append(label);
   el.progress.setAttribute('aria-label', `Carta ${Math.min(state.current + 1, CARDS_PER_DAY)} di ${CARDS_PER_DAY}`);
 }
 
