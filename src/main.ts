@@ -3,7 +3,17 @@ import { CARDS_PER_DAY, cardsForDay, dayIndex, dayLabel, msToNextDay } from './d
 import type { Card, Choice, DayState } from './types';
 
 const GAME_NAME = 'La giochi o la strappi';
-const STORAGE_KEY = 'gosd:day';
+// ?demo: partita fissa con i casi limite di visualizzazione, salvata a parte (non tocca quella del giorno)
+const DEMO = new URLSearchParams(location.search).has('demo');
+const STORAGE_KEY = DEMO ? 'gosd:demo' : 'gosd:day';
+const DEMO_CARDS = [
+  'Integrity // Intervention', // split: ruotata
+  'Central Elevator // Promising Stairs', // stanza: ruotata
+  'Invasion of Gobakhan // Lightshield Array', // battaglia: fronte orizzontale, retro verticale
+  'Cecil, Dark Knight // Cecil, Redeemed Paladin', // transform
+  'Blightstep Pathway // Searstep Pathway', // modal double-faced
+  'Cunning Bandit // Azamuki, Treachery Incarnate', // flip di Kamigawa: si capovolge
+];
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const el = {
@@ -298,7 +308,7 @@ function renderSummary() {
 
 function render() {
   el.status.hidden = true;
-  el.date.textContent = dayLabel(day);
+  el.date.textContent = DEMO ? 'DEMO · casi limite' : dayLabel(day);
   el.play.hidden = done();
   el.summary.hidden = !done();
   renderProgress();
@@ -334,7 +344,7 @@ function flash(msg: string) {
 // Visibile solo in sviluppo (npm run dev) o con ?test nell'indirizzo.
 // Cancella la partita di oggi e pesca 6 carte diverse spostando l'estrazione di un giorno fittizio.
 const TEST_KEY = 'gosd:test-offset';
-const testMode = import.meta.env.DEV || new URLSearchParams(location.search).has('test');
+const testMode = import.meta.env.DEV || DEMO || new URLSearchParams(location.search).has('test');
 function testOffset(): number {
   if (!testMode) return 0;
   try {
@@ -366,7 +376,9 @@ async function start() {
     const res = await fetch(`${import.meta.env.BASE_URL}cards.json`);
     const data = (await res.json()) as { cards: Card[] };
     day = dayIndex();
-    cards = cardsForDay(data.cards, day + testOffset());
+    cards = DEMO
+      ? DEMO_CARDS.map((n) => data.cards.find((c) => c.name === n)).filter((c): c is Card => Boolean(c))
+      : cardsForDay(data.cards, day + testOffset());
     state = load(day);
     render();
   } catch (e) {

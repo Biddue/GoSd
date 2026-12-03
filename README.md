@@ -45,6 +45,11 @@ Controlla `data/build-report.json` (`unknownNames`), poi fai commit e push di `p
 `src/daily.ts`: il giorno cambia a mezzanotte italiana; la partita #1 è il giorno `EPOCH`.
 Il giorno N usa le posizioni 6N…6N+5 dell'ordine di `cards.json`; finito il pool si ricomincia con un nuovo ordine mescolato con seme.
 
+## Test
+
+- `?test` nell'indirizzo mostra il bottone "Reset (test)", che pesca 6 carte diverse.
+- `?demo` gioca una partita fissa con i casi limite: split, stanza, battaglia, transform, modal double-faced, flip di Kamigawa.
+
 ## Prima del lancio
 
 - Togliere da `index.html` il meta `robots` `noindex, nofollow` (oggi il sito non compare sui motori di ricerca).
