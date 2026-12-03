@@ -14,6 +14,7 @@ export interface Card {
   year: number;
   rarity: string;
   reprints: number;
+  lastReprint?: { name: string; year: number }; // ultima ristampa uscita (set e anno)
   /** carta orizzontale (split, stanze, fronte delle battaglie): mostrata ruotata */
   landscape?: boolean;
   /** immagine del retro delle carte a due facce */

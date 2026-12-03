@@ -1,7 +1,7 @@
-Alegreya and Crimson Text are licensed under the SIL Open Font License 1.1.
+Alegreya and Open Sans are licensed under the SIL Open Font License 1.1.
 
 Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)
-Copyright 2010 The Crimson Text Project Authors (https://github.com/googlefonts/Crimson)
+Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)
 
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

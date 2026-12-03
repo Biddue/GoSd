@@ -140,13 +140,13 @@ function renderProgress() {
   el.progress.setAttribute('aria-label', `Carta ${Math.min(state.current + 1, CARDS_PER_DAY)} di ${CARDS_PER_DAY}. Risposte date: ${answered}, corrette: ${right}`);
 }
 
-function setMessage(title: string, body: string, result: 'win' | 'lose' | null = null) {
+function setMessage(title: string, body: string, result: 'win' | 'lose' | null = null, idle = false) {
   const strong = document.createElement('strong');
   strong.className = 'gs-box-title';
   strong.textContent = title;
   const p = document.createElement('span');
   p.textContent = body;
-  el.message.className = result ? `gs-box is-${result}` : 'gs-box';
+  el.message.className = result ? `gs-box is-${result}` : idle ? 'gs-box is-idle' : 'gs-box';
   el.message.scrollTop = 0;
   el.message.replaceChildren(strong, p);
 }
@@ -189,7 +189,7 @@ function renderCard() {
       el.btnAction.setAttribute('aria-label', state.pending === 'play' ? 'Conferma: la giochi' : 'Conferma: la strappi');
       el.btnAction.disabled = false;
     } else {
-      setMessage('La giochi o la strappi?', 'Scegli: puoi cambiare idea finché non confermi.');
+      setMessage('La giochi o la strappi?', 'Scegli: puoi cambiare idea finché non confermi.', null, true);
       el.btnAction.disabled = true;
     }
   }
@@ -200,7 +200,8 @@ function renderBadges(c: Card) {
   // ristampe, prima stampa esclusa: sempre visibile, anche a 0
   const n = c.reprints ?? 0;
   el.reprintsN.textContent = String(n);
-  const text = n === 1 ? '1 ristampa' : `${n} ristampe`;
+  const last = n > 0 && c.lastReprint ? ` · ultima: ${c.lastReprint.name} (${c.lastReprint.year})` : '';
+  const text = (n === 1 ? '1 ristampa' : `${n} ristampe`) + last;
   el.reprintsTip.textContent = text;
   el.reprints.setAttribute('aria-label', text);
 
@@ -365,6 +366,7 @@ if (testMode) {
   btn.addEventListener('click', () => {
     try {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem('gosd:welcomed'); // il test mostra di nuovo il benvenuto
       localStorage.setItem(TEST_KEY, String(testOffset() + 1));
     } catch {
       /* ignora */
@@ -397,7 +399,7 @@ el.btnAction.addEventListener('click', action);
 // un tocco fuori dai bottoni deseleziona (anche sulla carta); box di testo, Conferma, simboli, footer e dialoghi no
 document.addEventListener('click', (e) => {
   if (!state || state.revealed || !state.pending) return;
-  if ((e.target as Element).closest('.choices, .panel, .badges, .foot, dialog')) return;
+  if ((e.target as Element).closest('.controls, .badges, .foot, dialog')) return;
   select(null);
 });
 el.btnShare.addEventListener('click', share);

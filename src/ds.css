@@ -1,11 +1,10 @@
 /* Design system "La giochi o la strappi?": token e componenti (gs-*).
    Valori presi da tokens.css e components/bundle.css del design system.
-   Font salvati nel sito (OFL, vedi public/fonts/OFL.txt) invece di Google Fonts. */
+   Font salvati nel sito (OFL, vedi public/fonts/OFL.txt) invece di Google Fonts.
+   Alegreya solo sui bottoni; tutti gli altri testi in Open Sans (poi Arial, poi sans-serif). */
 
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 800; font-display: swap; src: url('./fonts/open-sans-variable.woff2') format('woff2'); }
 @font-face { font-family: 'Alegreya'; font-style: normal; font-weight: 800; font-display: swap; src: url('./fonts/alegreya-800.woff2') format('woff2'); }
-@font-face { font-family: 'Crimson Text'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/crimson-text-400.woff2') format('woff2'); }
-@font-face { font-family: 'Crimson Text'; font-style: italic; font-weight: 400; font-display: swap; src: url('./fonts/crimson-text-400-italic.woff2') format('woff2'); }
-@font-face { font-family: 'Crimson Text'; font-style: normal; font-weight: 700; font-display: swap; src: url('./fonts/crimson-text-700.woff2') format('woff2'); }
 
 :root {
   --ink: #f1e6da;
@@ -29,12 +28,12 @@
   --panel-top: #1c0e09eb;
   --panel-bottom: #0c0503eb;
   --panel-border: #8d6a43;
-  --win-top: #22421bad;
-  --win-bottom: #142a11ad;
+  --win-top: #2d5a23b8;
+  --win-bottom: #1b3a16b8;
   --win-border: #6fae58b3;
   --win-title: #a6e58f;
-  --lose-top: #681618ad;
-  --lose-bottom: #440c0fad;
+  --lose-top: #82201fb8;
+  --lose-bottom: #561213b8;
   --lose-border: #e0605ab3;
   --lose-title: #ff9c8f;
   --gem-idle: #160d0a;
@@ -61,8 +60,8 @@
   --radius-pill: 999px;
   --radius-panel: 12px;
   --font-title: 'Alegreya', Georgia, serif;
-  --font-body: 'Crimson Text', Georgia, serif;
-  --box-font: 400 17px/22px var(--font-body);
+  --font-body: 'Open Sans', Arial, sans-serif; /* testi: più leggibile di un serif sugli schermi */
+  --box-font: 400 14.5px/20px var(--font-body);
 }
 
 /* schermi bassi (iPhone SE e simili): stesse proporzioni, un po' più compatti */
@@ -97,7 +96,7 @@
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 2px #2a0b02, 0 0 12px rgba(255,130,30,.55);
 }
 .gs-btn.is-selected {
-  transform: translateY(2px); padding-top: 3px;
+  padding-top: 3px; /* premuto: scende solo la scritta, il bottone resta fermo */
   box-shadow: inset 0 5px 10px rgba(0,0,0,.65), inset 0 -1px 0 rgba(255,255,255,.18);
 }
 .gs-strappi.is-selected { background: var(--blue-pressed); border-color: #8695e6; color: #e4e8ff; }
@@ -122,15 +121,18 @@
 /* box di testo */
 .gs-box {
   box-sizing: border-box; height: var(--box-height); overflow-y: auto; /* rete di sicurezza: di norma il testo ci sta */
-  padding: 13px 18px; border-radius: var(--radius-panel);
+  padding: 11px 16px; border-radius: var(--radius-panel);
   border: 1px solid var(--panel-border);
   background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
   box-shadow: inset 0 1px 0 rgba(255,222,170,.16), 0 8px 20px rgba(0,0,0,.4);
   color: var(--ink); font: var(--box-font);
 }
-.gs-box-title { display: block; margin: 0 0 6px; font: 800 19px/23px var(--font-title); color: var(--ink-title); }
-.gs-box.is-win { border-color: var(--win-border); background: linear-gradient(180deg, var(--win-top), var(--win-bottom)); }
-.gs-box.is-lose { border-color: var(--lose-border); background: linear-gradient(180deg, var(--lose-top), var(--lose-bottom)); }
+.gs-box-title { display: block; margin: 0 0 4px; font: 700 15.5px/20px var(--font-body); color: var(--ink-title); }
+.gs-box.is-idle { background: linear-gradient(180deg, #1c0e09a5, #0c0503a5); }
+.gs-box.is-win { border-color: var(--win-border); background: linear-gradient(180deg, var(--win-top), var(--win-bottom));
+  box-shadow: inset 0 1px 0 rgba(200,255,180,.16), 0 0 18px 2px rgba(120,220,90,.35), 0 8px 20px rgba(0,0,0,.4); }
+.gs-box.is-lose { border-color: var(--lose-border); background: linear-gradient(180deg, var(--lose-top), var(--lose-bottom));
+  box-shadow: inset 0 1px 0 rgba(255,190,180,.16), 0 0 18px 2px rgba(235,70,60,.38), 0 8px 20px rgba(0,0,0,.4); }
 .gs-box.is-win .gs-box-title { color: var(--win-title); }
 .gs-box.is-lose .gs-box-title { color: var(--lose-title); }
 
@@ -145,7 +147,7 @@
 /* telefoni stretti: il box resta alto 108px, ma con margini e testo un filo più compatti
    così un pro/contro da 100 caratteri sta in tre righe sotto il titolo */
 @media (max-width: 400px) {
-  :root { --box-font: 400 16px/20px var(--font-body); }
+  :root { --box-font: 400 14px/20px var(--font-body); }
   .gs-box { padding: 10px 14px; }
-  .gs-box-title { margin-bottom: 4px; font-size: 18px; line-height: 21px; }
+  .gs-box-title { margin-bottom: 4px; font-size: 15px; line-height: 20px; }
 }

@@ -43,7 +43,7 @@ const SKIP_LAYOUTS = new Set(['token', 'double_faced_token', 'emblem', 'art_seri
 const fixMojibake = (s) => (/[ÃÂ]/.test(s) ? Buffer.from(s, 'latin1').toString('utf8') : s);
 const norm = (s) => fixMojibake(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
-const cards = new Map(); // oracle_id -> { name, printings: [], reprintSets: Set, basic }
+const cards = new Map(); // oracle_id -> { name, printings: [], reprintSets: Map set->data, basic }
 const nameIndex = new Map(); // nome normalizzato -> oracle_id
 
 const rl = readline.createInterface({ input: fs.createReadStream(new URL('default-cards.jsonl.gz', RAW)).pipe(zlib.createGunzip()) });
@@ -54,12 +54,16 @@ for await (const line of rl) {
   if (c.set_type === 'funny' || c.set_type === 'alchemy' || c.name.startsWith('A-')) continue;
   let e = cards.get(c.oracle_id);
   if (!e) {
-    e = { name: c.name, printings: [], reprintSets: new Set(), basic: /\bBasic\b/.test(c.type_line || '') };
+    e = { name: c.name, printings: [], reprintSets: new Map(), basic: /\bBasic\b/.test(c.type_line || '') };
     cards.set(c.oracle_id, e);
     nameIndex.set(norm(c.name), c.oracle_id);
     if (c.card_faces?.length) nameIndex.set(norm(c.card_faces[0].name), c.oracle_id);
   }
-  if (!c.digital && REPRINT_SET_TYPES.has(c.set_type)) e.reprintSets.add(c.set);
+  // set -> data della stampa più recente in quel set (serie come The List o Secret Lair hanno una data di set vecchia)
+  if (!c.digital && REPRINT_SET_TYPES.has(c.set_type)) {
+    const d = c.released_at || '';
+    if (!e.reprintSets.has(c.set) || d > e.reprintSets.get(c.set)) e.reprintSets.set(c.set, d);
+  }
   if (eligibleSet.has(c.set) && !c.digital) {
     const img = c.image_uris?.large || c.card_faces?.[0]?.image_uris?.large;
     if (!img) continue;
@@ -132,7 +136,18 @@ for (const [deckId, r] of index) {
 console.log(`mazzi letti: ${deckCount} da ${events.size} eventi; carte giocate: ${played.size}; nomi non riconosciuti: ${unknownNames.size}`);
 
 // ---------- pool ----------
+// ultima ristampa uscita finora (set diverso da quello della prima stampa), per il tooltip
+const TODAY = new Date().toISOString().slice(0, 10);
+function lastReprint(e, h) {
+  let best = null;
+  for (const [code, date] of e.reprintSets) {
+    if (code === h.set || !date || date > TODAY) continue;
+    if (!best || date > best.date) best = { code, date };
+  }
+  return best ? { name: setInfo.get(best.code)?.name ?? best.code, year: Number(best.date.slice(0, 4)) } : null;
+}
 function entry(id, e, h) {
+  const last = lastReprint(e, h);
   return {
     id,
     name: e.name,
@@ -142,6 +157,7 @@ function entry(id, e, h) {
     year: Number(h.released.slice(0, 4)),
     rarity: h.rarity,
     reprints: Math.max(0, e.reprintSets.size - 1),
+    ...(last ? { lastReprint: last } : {}),
     ...(h.landscape ? { landscape: true } : {}),
     ...(h.back ? { back: h.back } : {}),
     ...(h.flip ? { flip: true } : {}),
