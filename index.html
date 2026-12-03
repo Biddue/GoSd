@@ -16,7 +16,7 @@
     </header>
 
     <section id="play" class="game" hidden>
-      <div id="progress" class="progress" role="img"></div>
+      <div id="progress" class="progress gs-gems" role="img"></div>
       <div class="card-area">
         <div class="card-wrap">
           <figure class="card" id="card">
@@ -40,13 +40,13 @@
           <span class="tip" id="flip-tip" role="tooltip"></span>
         </button>
       </div>
-      <div class="choices" role="group" aria-label="La tua scelta">
-        <button type="button" class="choice strap" id="btn-strap" aria-pressed="false">Strappi</button>
-        <button type="button" class="choice play" id="btn-play" aria-pressed="false">Giochi</button>
+      <div class="choices gs-choices" role="group" aria-label="La tua scelta">
+        <button type="button" class="gs-btn gs-strappi" id="btn-strap" aria-pressed="false">Strappi</button>
+        <button type="button" class="gs-btn gs-giochi" id="btn-play" aria-pressed="false">Giochi</button>
       </div>
       <div class="panel">
-        <div class="message" id="message" aria-live="polite"></div>
-        <button type="button" class="action" id="btn-action" disabled>Scegli</button>
+        <div class="gs-box" id="message" aria-live="polite"></div>
+        <button type="button" class="gs-btn gs-confirm" id="btn-action" disabled>Conferma</button>
       </div>
     </section>
 

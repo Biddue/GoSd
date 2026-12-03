@@ -1,0 +1,151 @@
+/* Design system "La giochi o la strappi?": token e componenti (gs-*).
+   Valori presi da tokens.css e components/bundle.css del design system.
+   Font salvati nel sito (OFL, vedi public/fonts/OFL.txt) invece di Google Fonts. */
+
+@font-face { font-family: 'Alegreya'; font-style: normal; font-weight: 800; font-display: swap; src: url('./fonts/alegreya-800.woff2') format('woff2'); }
+@font-face { font-family: 'Crimson Text'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/crimson-text-400.woff2') format('woff2'); }
+@font-face { font-family: 'Crimson Text'; font-style: italic; font-weight: 400; font-display: swap; src: url('./fonts/crimson-text-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Crimson Text'; font-style: normal; font-weight: 700; font-display: swap; src: url('./fonts/crimson-text-700.woff2') format('woff2'); }
+
+:root {
+  --ink: #f1e6da;
+  --ink-title: #fbead0;
+  --ink-on-button: #ffffff;
+  --ink-on-gold: #2a1605;
+  --ink-muted: #97857a;
+  --blue-light: #7d95ff;
+  --blue-mid: #4054e8;
+  --blue-deep: #2a2fb4;
+  --blue-rim: #aebcff;
+  --blue-pressed: #27329a;
+  --orange-light: #ffaa4a;
+  --orange-mid: #e4691a;
+  --orange-deep: #b83f0a;
+  --orange-rim: #ffd29a;
+  --orange-pressed: #8f3509;
+  --gold-light: #fff3cc;
+  --gold-mid: #eac46c;
+  --gold-deep: #bd8a34;
+  --panel-top: #1c0e09eb;
+  --panel-bottom: #0c0503eb;
+  --panel-border: #8d6a43;
+  --win-top: #22421bad;
+  --win-bottom: #142a11ad;
+  --win-border: #6fae58b3;
+  --win-title: #a6e58f;
+  --lose-top: #681618ad;
+  --lose-bottom: #440c0fad;
+  --lose-border: #e0605ab3;
+  --lose-title: #ff9c8f;
+  --gem-idle: #160d0a;
+  --gem-idle-border: #7a5c40;
+  --gem-now: #3a1c08;
+  --gem-now-border: #ffc46a;
+  --gem-win-light: #c9ffb0;
+  --gem-win-deep: #3f8f2b;
+  --gem-win-border: #d2ffc0b3;
+  --gem-lose-light: #e8625a;
+  --gem-lose-deep: #7a1210;
+  --gem-lose-border: #f08a80b3;
+  --glow-confirm: inset 0 1px 0 rgba(255,255,255,0.6), 0 0 0 2px #2a0b02, 0 0 10px 3px #ffc069, 0 0 28px 6px rgba(255,130,20,0.75);
+  --glow-next: inset 0 1px 0 #ffffff, 0 0 0 2px #2a1605, 0 0 18px 3px rgba(255,205,100,0.55);
+
+  --column: 428px;
+  --choice-height: 56px;
+  --choice-gap: 14px;
+  --box-gap: 15px;
+  --box-height: 108px;
+  --action-gap: 11px;
+  --action-height: 50px;
+  --gem-gap: 18px;
+  --radius-pill: 999px;
+  --radius-panel: 12px;
+  --font-title: 'Alegreya', Georgia, serif;
+  --font-body: 'Crimson Text', Georgia, serif;
+  --box-font: 400 17px/22px var(--font-body);
+}
+
+/* schermi bassi (iPhone SE e simili): stesse proporzioni, un po' più compatti */
+@media (max-height: 740px) {
+  :root { --choice-height: 48px; --action-height: 46px; --box-gap: 10px; --action-gap: 9px; --choice-gap: 12px; }
+}
+@media (max-height: 600px) {
+  :root { --choice-height: 44px; --action-height: 42px; --box-gap: 8px; --action-gap: 8px; }
+}
+
+/* bottoni */
+.gs-choices { display: flex; gap: var(--choice-gap); }
+.gs-btn {
+  box-sizing: border-box; width: 100%; height: var(--action-height); padding: 0 16px;
+  border-radius: var(--radius-pill); border: 2px solid; cursor: pointer;
+  color: var(--ink-on-button); font: 800 22px/1 var(--font-title);
+  text-shadow: 0 2px 2px rgba(0,0,0,.65);
+  transition: opacity .15s, filter .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.gs-btn:disabled { cursor: default; }
+.gs-btn:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+.gs-choices .gs-btn { flex: 1; height: var(--choice-height); }
+.gs-strappi {
+  background: linear-gradient(180deg, var(--blue-light), var(--blue-mid) 45%, var(--blue-deep) 80%, #3a48d8);
+  border-color: var(--blue-rim);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 2px #0d0b33, 0 0 12px rgba(80,100,255,.55);
+}
+.gs-giochi, .gs-confirm {
+  background: linear-gradient(180deg, var(--orange-light), var(--orange-mid) 45%, var(--orange-deep) 80%, #e06a1c);
+  border-color: var(--orange-rim);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 2px #2a0b02, 0 0 12px rgba(255,130,30,.55);
+}
+.gs-btn.is-selected {
+  transform: translateY(2px); padding-top: 3px;
+  box-shadow: inset 0 5px 10px rgba(0,0,0,.65), inset 0 -1px 0 rgba(255,255,255,.18);
+}
+.gs-strappi.is-selected { background: var(--blue-pressed); border-color: #8695e6; color: #e4e8ff; }
+.gs-giochi.is-selected { background: var(--orange-pressed); border-color: #e0a070; color: #ffe9d8; }
+.gs-btn.is-dim { opacity: .35; filter: saturate(.4); box-shadow: none; }
+
+.gs-confirm { border-color: #fff; animation: gs-pulse 1.6s ease-in-out infinite; box-shadow: var(--glow-confirm); }
+.gs-confirm:disabled {
+  background: rgba(14,6,4,.72); border: 1px solid rgba(214,180,140,.3);
+  color: var(--ink-muted); text-shadow: none; box-shadow: none; animation: none;
+}
+@keyframes gs-pulse {
+  50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 2px #2a0b02, 0 0 8px 2px #ffc069, 0 0 16px 3px rgba(255,130,20,.45); }
+}
+@media (prefers-reduced-motion: reduce) { .gs-confirm { animation: none; } }
+.gs-next {
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-mid) 50%, var(--gold-deep) 85%, #e3b861);
+  border-color: #fff6da; color: var(--ink-on-gold);
+  text-shadow: 0 1px 0 rgba(255,255,255,.45); box-shadow: var(--glow-next);
+}
+
+/* box di testo */
+.gs-box {
+  box-sizing: border-box; height: var(--box-height); overflow-y: auto; /* rete di sicurezza: di norma il testo ci sta */
+  padding: 13px 18px; border-radius: var(--radius-panel);
+  border: 1px solid var(--panel-border);
+  background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+  box-shadow: inset 0 1px 0 rgba(255,222,170,.16), 0 8px 20px rgba(0,0,0,.4);
+  color: var(--ink); font: var(--box-font);
+}
+.gs-box-title { display: block; margin: 0 0 6px; font: 800 19px/23px var(--font-title); color: var(--ink-title); }
+.gs-box.is-win { border-color: var(--win-border); background: linear-gradient(180deg, var(--win-top), var(--win-bottom)); }
+.gs-box.is-lose { border-color: var(--lose-border); background: linear-gradient(180deg, var(--lose-top), var(--lose-bottom)); }
+.gs-box.is-win .gs-box-title { color: var(--win-title); }
+.gs-box.is-lose .gs-box-title { color: var(--lose-title); }
+
+/* barra a rombi */
+.gs-gems { display: flex; justify-content: center; align-items: center; gap: var(--gem-gap); height: 26px; }
+.gs-slot { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; }
+.gs-gem { width: 13px; height: 13px; box-sizing: border-box; transform: rotate(45deg); border: 2px solid var(--gem-idle-border); background: var(--gem-idle); }
+.gs-gem.is-now { width: 17px; height: 17px; border-color: var(--gem-now-border); background: var(--gem-now); box-shadow: 0 0 10px 3px rgba(255,160,50,.8); }
+.gs-gem.is-win { border-color: var(--gem-win-border); background: linear-gradient(135deg, var(--gem-win-light), var(--gem-win-deep)); box-shadow: 0 0 10px 2px rgba(120,220,90,.65); }
+.gs-gem.is-lose { border-color: var(--gem-lose-border); background: linear-gradient(135deg, var(--gem-lose-light), var(--gem-lose-deep)); box-shadow: 0 0 10px 2px rgba(230,60,50,.65); }
+
+/* telefoni stretti: il box resta alto 108px, ma con margini e testo un filo più compatti
+   così un pro/contro da 100 caratteri sta in tre righe sotto il titolo */
+@media (max-width: 400px) {
+  :root { --box-font: 400 16px/20px var(--font-body); }
+  .gs-box { padding: 10px 14px; }
+  .gs-box-title { margin-bottom: 4px; font-size: 18px; line-height: 21px; }
+}

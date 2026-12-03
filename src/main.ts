@@ -1,3 +1,4 @@
+import './ds.css';
 import './style.css';
 import { CARDS_PER_DAY, cardsForDay, dayIndex, dayLabel, msToNextDay } from './daily';
 import type { Card, Choice, DayState } from './types';
@@ -126,28 +127,34 @@ function explanation(c: Card) {
 
 // ---------- render ----------
 function renderProgress() {
+  let answered = 0, right = 0;
   el.progress.replaceChildren(
     ...cards.map((_, i) => {
-      const s = document.createElement('span');
-      s.className = 'step';
-      const answered = state.choices[i] !== null && (i < state.current || state.revealed);
-      if (answered) {
+      const slot = document.createElement('span');
+      slot.className = 'gs-slot';
+      const gem = document.createElement('span');
+      gem.className = 'gs-gem';
+      if (state.choices[i] !== null && (i < state.current || state.revealed)) {
         const ok = isCorrect(i);
-        s.classList.add(ok ? 'ok' : 'ko');
-        s.textContent = ok ? '✓' : '✕';
-      } else if (i === state.current) s.classList.add('now');
-      return s;
+        answered++;
+        if (ok) right++;
+        gem.classList.add(ok ? 'is-win' : 'is-lose');
+      } else if (i === state.current) gem.classList.add('is-now');
+      slot.append(gem);
+      return slot;
     }),
   );
-  el.progress.setAttribute('aria-label', `Carta ${Math.min(state.current + 1, CARDS_PER_DAY)} di ${CARDS_PER_DAY}`);
+  el.progress.setAttribute('aria-label', `Carta ${Math.min(state.current + 1, CARDS_PER_DAY)} di ${CARDS_PER_DAY}. Risposte date: ${answered}, corrette: ${right}`);
 }
 
-function setMessage(title: string, body: string, tone = '') {
+function setMessage(title: string, body: string, result: 'win' | 'lose' | null = null) {
   const strong = document.createElement('strong');
+  strong.className = 'gs-box-title';
   strong.textContent = title;
   const p = document.createElement('span');
   p.textContent = body;
-  el.message.className = `message ${tone}`;
+  el.message.className = result ? `gs-box is-${result}` : 'gs-box';
+  el.message.scrollTop = 0;
   el.message.replaceChildren(strong, p);
 }
 
@@ -168,29 +175,32 @@ function renderCard() {
     const on = state.pending === choice;
     btn.setAttribute('aria-pressed', String(on));
     btn.disabled = state.revealed;
-    btn.classList.toggle('dim', state.pending !== null && !on);
+    btn.classList.toggle('is-selected', on);
+    btn.classList.toggle('is-dim', state.pending !== null && !on);
   }
 
   el.btnAction.removeAttribute('aria-label');
   if (state.revealed) {
     const ok = isCorrect(state.current);
-    const verb = c.play ? 'andava giocata' : 'andava strappata';
-    setMessage(ok ? `Giusto! ${cap(verb)}` : `Sbagliato: ${verb}`, explanation(c), ok ? 'ok' : 'ko');
-    el.btnAction.textContent = state.current === CARDS_PER_DAY - 1 ? 'Vedi il risultato' : 'Continua';
-    el.btnAction.disabled = false;
-  } else if (state.pending) {
-    const r = reasonText(c, state.pending);
-    setMessage(r.title, r.body);
-    el.btnAction.textContent = 'Conferma';
-    el.btnAction.setAttribute('aria-label', state.pending === 'play' ? 'Conferma: la giochi' : 'Conferma: la strappi');
+    const verb = c.play ? 'Andava giocata.' : 'Andava strappata.';
+    setMessage(ok ? 'Giusto!' : 'Sbagliato!', `${verb} ${explanation(c)}`, ok ? 'win' : 'lose');
+    el.btnAction.className = 'gs-btn gs-next';
+    el.btnAction.textContent = state.current === CARDS_PER_DAY - 1 ? 'Mostra risultato' : 'Prossima carta';
     el.btnAction.disabled = false;
   } else {
-    setMessage('La giochi o la strappi?', 'Scegli: puoi cambiare idea finché non confermi.');
+    el.btnAction.className = 'gs-btn gs-confirm';
     el.btnAction.textContent = 'Conferma';
-    el.btnAction.disabled = true;
+    if (state.pending) {
+      const r = reasonText(c, state.pending);
+      setMessage(r.title, r.body);
+      el.btnAction.setAttribute('aria-label', state.pending === 'play' ? 'Conferma: la giochi' : 'Conferma: la strappi');
+      el.btnAction.disabled = false;
+    } else {
+      setMessage('La giochi o la strappi?', 'Scegli: puoi cambiare idea finché non confermi.');
+      el.btnAction.disabled = true;
+    }
   }
 }
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 // ---------- simboli sotto la carta: anno e ristampe ----------
 function renderBadges(c: Card) {
