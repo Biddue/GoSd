@@ -4,6 +4,10 @@
   "giochi": 4453,
   "strappi": 4453,
   "strappiFromNearbySets": 0,
+  "forced": [
+    "Break Open"
+  ],
+  "withTexts": 301,
   "giochiByRarity": {
     "uncommon": 1663,
     "rare": 2262,

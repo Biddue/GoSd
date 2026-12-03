@@ -19,6 +19,11 @@ const REPORT = new URL('../data/build-report.json', import.meta.url);
 const SEED = 'GoSd-pool-v1';
 const MAX_EXTRA = 0.1; // Strappi al massimo il 10% in più delle Giochi
 const RARITIES = new Set(['uncommon', 'rare', 'mythic']);
+// Eccezioni richieste esplicitamente: nel pool a prescindere da rarità e campionamento.
+// Una carta nuova di questa lista finisce in una posizione casuale tra le partite future, non in coda.
+const FORCED = new Set(['Break Open']);
+// Pro e contro scritti a parte (data/card-texts.json), per oracle_id: sopravvivono a ogni build.
+const TEXTS = new URL('../data/card-texts.json', import.meta.url);
 
 // ---------- set ammessi (stampati per lo Standard) ----------
 const sets = JSON.parse(fs.readFileSync(new URL('sets.json', RAW), 'utf8')).data;
@@ -144,13 +149,18 @@ function entry(id, e, h) {
 }
 
 const giochi = [];
+const forced = [];
 const candidates = new Map(); // `${set}|${rarity}` -> [entry]
 const candidatesByRarity = new Map();
 for (const [id, e] of cards) {
   if (e.basic) continue;
   const h = homePrinting(e);
-  if (!h || !RARITIES.has(h.rarity)) continue;
   const p = played.get(id);
+  if (h && FORCED.has(e.name)) {
+    forced.push({ ...entry(id, e, h), play: Boolean(p), ...(p ? { proof: p.first, top8Decks: p.decks } : {}) });
+    continue;
+  }
+  if (!h || !RARITIES.has(h.rarity)) continue;
   if (p) {
     giochi.push({ ...entry(id, e, h), play: true, proof: p.first, top8Decks: p.decks });
   } else {
@@ -212,10 +222,32 @@ if (strappi.length > maxStrappi) strappi.length = maxStrappi;
 for (const s of strappi) delete s.released;
 
 // ---------- ordine ----------
-const all = new Map([...giochi, ...strappi].map((c) => [c.id, c]));
+const all = new Map([...giochi, ...strappi, ...forced].map((c) => [c.id, c]));
 const order = [];
 if (previous) for (const c of previous.cards) if (all.has(c.id)) { order.push(all.get(c.id)); all.delete(c.id); }
+const newForced = forced.filter((c) => all.has(c.id));
+for (const c of newForced) all.delete(c.id);
 order.push(...shuffle([...all.values()], rng(`${SEED}-order-${order.length}`)));
+if (newForced.length) {
+  // dopo le partite già uscite (fino a oggi compreso), in un punto casuale ma riproducibile
+  const epoch = fs.readFileSync(new URL('../src/daily.ts', import.meta.url), 'utf8').match(/EPOCH = '([\d-]+)'/)[1];
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
+  const day = Math.max(0, (Date.parse(today) - Date.parse(epoch)) / 86_400_000);
+  const first = Math.min(order.length, (day + 1) * 6);
+  const rand = rng(`${SEED}-forced-${order.length}`);
+  for (const c of newForced) {
+    const at = first + Math.floor(rand() * (order.length - first + 1));
+    order.splice(at, 0, c);
+    console.log(`eccezione ${c.name}: posizione ${at} (partita del giorno ${Math.floor(at / 6) + 1})`);
+  }
+}
+// pro (motivo per giocarla) e contro (motivo per strapparla)
+const texts = fs.existsSync(TEXTS) ? JSON.parse(fs.readFileSync(TEXTS, 'utf8')) : {};
+for (const c of order) {
+  const t = texts[c.id];
+  if (t?.pro) c.reasonPlay = t.pro;
+  if (t?.contro) c.reasonStrap = t.contro;
+}
 
 const out = { version: 1, generated: new Date().toISOString().slice(0, 10), ...(PROVISIONAL ? { provisional: true } : {}), cards: order };
 fs.mkdirSync(new URL('../public/', import.meta.url), { recursive: true });
@@ -229,6 +261,8 @@ fs.writeFileSync(
       giochi: giochi.length,
       strappi: strappi.length,
       strappiFromNearbySets: reassigned,
+      forced: forced.map((c) => c.name),
+      withTexts: order.filter((c) => c.reasonPlay && c.reasonStrap).length,
       giochiByRarity: Object.fromEntries(['uncommon', 'rare', 'mythic', 'special'].map((r) => [r, giochi.filter((c) => c.rarity === r).length])),
       strappiByRarity: Object.fromEntries(['uncommon', 'rare', 'mythic', 'special'].map((r) => [r, strappi.filter((c) => c.rarity === r).length])),
       unknownNames: Object.fromEntries([...unknownNames].sort((a, b) => b[1] - a[1])),

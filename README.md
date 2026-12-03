@@ -40,6 +40,21 @@ Controlla `data/build-report.json` (`unknownNames`), poi fai commit e push di `p
 - Quali eventi contano: `scripts/events.mjs`.
 - Le build successive mantengono l'ordine delle carte già presenti e accodano le nuove, così le estrazioni passate non cambiano.
 
+## Pro e contro (`data/card-texts.json`)
+
+Testi mostrati quando si sceglie: il **pro** ("Un motivo per giocarla") con Strappi, il **contro** ("Un motivo per strapparla") con Giochi.
+Regole editoriali: `CARD_ANALYSIS_GUIDELINES.md`. Si scrivono a lotti, nell'ordine in cui le carte usciranno:
+
+```bash
+node scripts/texts-batch.mjs 50   # lotto anonimo (solo dati Oracle) in data/raw/texts-work/batch-NNN.txt
+# scrivere i testi in data/raw/texts-work/batch-NNN.out.json  { "k1": { "pro": "...", "contro": "..." } }
+node scripts/texts-save.mjs NNN   # valida (max 100 caratteri, niente nomi di altre carte) e salva
+npm run data:build                # unisce i testi a public/cards.json
+```
+
+I testi già salvati non vengono mai sovrascritti: le modifiche manuali in `data/card-texts.json` restano.
+Le carte senza testo mostrano una frase generica.
+
 ## Estrazione giornaliera
 
 `src/daily.ts`: il giorno cambia a mezzanotte italiana; la partita #1 è il giorno `EPOCH`.
