@@ -17,6 +17,9 @@ const el = {
   reprints: $<HTMLButtonElement>('reprints'),
   reprintsN: $('reprints-n'),
   reprintsTip: $('reprints-tip'),
+  cardWrap: document.querySelector('.card-wrap') as HTMLElement,
+  btnFlip: $<HTMLButtonElement>('btn-flip'),
+  flipTip: $('flip-tip'),
   year: $<HTMLButtonElement>('year'),
   yearN: $('year-n'),
   yearTip: $('year-tip'),
@@ -143,9 +146,9 @@ function renderCard() {
   if (el.img.dataset.id !== c.id) {
     el.card.classList.add('loading');
     el.img.onload = () => el.card.classList.remove('loading');
-    el.img.src = c.img;
-    el.img.alt = c.name;
     el.img.dataset.id = c.id;
+    showFace(c, 0);
+    if (c.back) new Image().src = c.back;
     const next = cards[state.current + 1];
     if (next) new Image().src = next.img; // precarica la prossima
     renderBadges(c);
@@ -227,6 +230,40 @@ function tooltip(btn: HTMLButtonElement) {
 }
 tooltip(el.year);
 tooltip(el.reprints);
+
+// ---------- carte a due facce e flip ----------
+// face: 0 = fronte, 1 = retro (o capovolta, per le flip di Kamigawa)
+let face = 0;
+function showFace(c: Card, f: number) {
+  face = f;
+  const names = c.name.split(' // ');
+  if (c.back) {
+    el.img.src = f ? c.back : c.img;
+    el.img.alt = names[f] ?? c.name;
+  } else {
+    el.img.src = c.img;
+    el.img.alt = c.name;
+  }
+  el.img.classList.toggle('upside', Boolean(c.flip && f));
+  // le battaglie sono orizzontali solo sul fronte
+  el.cardWrap.classList.toggle('landscape', Boolean(c.landscape && (f === 0 || !c.back)));
+  const canTurn = Boolean(c.back || c.flip);
+  el.btnFlip.hidden = !canTurn;
+  const tip = c.flip ? (f ? 'Rimetti dritta la carta' : 'Capovolgi la carta') : f ? 'Mostra il fronte' : 'Gira la carta';
+  el.flipTip.textContent = tip;
+  el.btnFlip.setAttribute('aria-label', tip);
+}
+function turnCard() {
+  const c = cards[state.current];
+  if (!c || !(c.back || c.flip)) return;
+  if (c.flip) return showFace(c, 1 - face); // basta ruotare l'immagine
+  el.card.classList.add('turning');
+  setTimeout(() => {
+    showFace(c, 1 - face);
+    el.card.classList.remove('turning');
+  }, 180);
+}
+el.btnFlip.addEventListener('click', turnCard);
 
 function shareText() {
   const marks = cards.map((_, i) => (isCorrect(i) ? '🟩' : '🟥')).join(' ');

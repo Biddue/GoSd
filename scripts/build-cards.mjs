@@ -58,6 +58,11 @@ for await (const line of rl) {
   if (eligibleSet.has(c.set) && !c.digital) {
     const img = c.image_uris?.large || c.card_faces?.[0]?.image_uris?.large;
     if (!img) continue;
+    // carte a due facce (transform, modal_dfc, battaglie): immagine del retro
+    const back = c.image_uris ? undefined : c.card_faces?.[1]?.image_uris?.large;
+    // orizzontali: split e stanze (non Aftermath, che si legge in verticale) e il fronte delle battaglie
+    const landscape =
+      (c.layout === 'split' && !(c.keywords || []).includes('Aftermath')) || /\bBattle\b/.test(c.card_faces?.[0]?.type_line || c.type_line || '');
     e.printings.push({
       set: c.set,
       released: c.released_at,
@@ -65,6 +70,9 @@ for await (const line of rl) {
       cn: c.collector_number,
       variant: Boolean(c.promo || c.variation || c.full_art || (c.frame_effects || []).some((f) => ['showcase', 'extendedart', 'inverted'].includes(f)) || c.border_color === 'borderless'),
       img,
+      back,
+      landscape,
+      flip: c.layout === 'flip', // Kamigawa: l'altra metà si legge capovolgendo la carta
     });
   }
 }
@@ -129,6 +137,9 @@ function entry(id, e, h) {
     year: Number(h.released.slice(0, 4)),
     rarity: h.rarity,
     reprints: Math.max(0, e.reprintSets.size - 1),
+    ...(h.landscape ? { landscape: true } : {}),
+    ...(h.back ? { back: h.back } : {}),
+    ...(h.flip ? { flip: true } : {}),
   };
 }
 

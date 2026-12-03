@@ -77,6 +77,18 @@ a { color: #f39a5c; }
   box-shadow: 0 22px 38px -6px rgb(0 0 0 / 0.75), 0 8px 14px rgb(0 0 0 / 0.45);
 }
 .card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s; }
+/* carte orizzontali (split, stanze, battaglie): il contenitore diventa 7:5 e l'immagine ruota di 90° */
+.card-wrap.landscape { width: min(100cqw, 100cqh * 7 / 5); aspect-ratio: 7 / 5; }
+.card-wrap.landscape .card { border-radius: 3.2% / 4.5%; }
+.card-wrap.landscape .card img {
+  position: absolute; top: 50%; left: 50%;
+  width: 71.43%; height: 140%; /* l'immagine verticale, che una volta ruotata riempie il 7:5 */
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.card { position: relative; transition: transform 0.18s ease-in; }
+.card.turning { transform: scaleX(0); }   /* girare: la carta si chiude di taglio, cambia faccia e si riapre */
+.card img.upside { transform: rotate(180deg); } /* flip di Kamigawa */
+.card img { transition: opacity 0.2s, transform 0.35s; }
 .card.loading img { opacity: 0; }
 
 /* simboli sotto la carta (anno, ristampe): tooltip con hover (desktop) o pressione prolungata (mobile) */
@@ -90,6 +102,7 @@ a { color: #f39a5c; }
   -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; touch-action: manipulation;
 }
 .badge[hidden] { display: none; }
+.badge.flip { background: rgb(255 255 255 / 0.2); border-color: rgb(255 255 255 / 0.35); }
 .badge .tip {
   position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
   width: max-content; max-width: 240px;

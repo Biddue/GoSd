@@ -14,6 +14,12 @@ export interface Card {
   year: number;
   rarity: string;
   reprints: number;
+  /** carta orizzontale (split, stanze, fronte delle battaglie): mostrata ruotata */
+  landscape?: boolean;
+  /** immagine del retro delle carte a due facce */
+  back?: string;
+  /** carta flip di Kamigawa: si gira di 180° */
+  flip?: boolean;
   play: boolean;
   proof?: Proof;
   top8Decks?: number;
