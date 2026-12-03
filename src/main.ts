@@ -402,7 +402,12 @@ document.addEventListener('click', (e) => {
   select(null);
 });
 el.btnShare.addEventListener('click', share);
-el.btnInfo.addEventListener('click', () => el.info.showModal());
+// apre un pop-up con il focus sul pop-up stesso (non sul primo link, che apparirebbe incorniciato)
+function openDialog(d: HTMLDialogElement) {
+  d.showModal();
+  d.focus();
+}
+el.btnInfo.addEventListener('click', () => openDialog(el.info));
 
 // benvenuto: solo alla prima visita (il browser se lo ricorda dopo la chiusura)
 const WELCOME_KEY = 'gosd:welcomed';
@@ -414,7 +419,7 @@ el.welcome.addEventListener('close', () => {
   }
 });
 try {
-  if (!localStorage.getItem(WELCOME_KEY)) el.welcome.showModal();
+  if (!localStorage.getItem(WELCOME_KEY)) openDialog(el.welcome);
 } catch {
   /* senza localStorage niente benvenuto: meglio che mostrarlo a ogni visita */
 }

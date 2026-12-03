@@ -162,3 +162,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (max-height: 600px) {
   :root { --box-font: 400 14px/19px var(--font-body); }
 }
+
+/* all'apertura il focus va sul pop-up stesso (openDialog in main.ts), non sul primo link:
+   niente cornice di focus attorno a "Delmo". Da tastiera il Tab porta comunque a link e bottoni. */
+.info:focus, .info:focus-visible { outline: none; }
