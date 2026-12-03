@@ -44,6 +44,7 @@ const el = {
   btnShare: $<HTMLButtonElement>('btn-share'),
   next: $('next'),
   info: $<HTMLDialogElement>('info'),
+  welcome: $<HTMLDialogElement>('welcome'),
   btnInfo: $<HTMLButtonElement>('btn-info'),
 };
 
@@ -284,14 +285,15 @@ function shareText() {
 
 let countdown: number | undefined;
 function renderSummary() {
-  el.score.textContent = `Hai indovinato ${score()} su ${CARDS_PER_DAY}`;
+  el.score.textContent = `Hai indovinato ${score()} ${score() === 1 ? 'carta' : 'carte'} su ${CARDS_PER_DAY}`;
   el.summaryGrid.replaceChildren(
     ...cards.map((_, i) => {
-      const s = document.createElement('span');
-      const ok = isCorrect(i);
-      s.className = `cell ${ok ? 'ok' : 'ko'}`;
-      s.textContent = ok ? '✓' : '✕';
-      return s;
+      const slot = document.createElement('span');
+      slot.className = 'gs-slot';
+      const gem = document.createElement('span');
+      gem.className = `gs-gem ${isCorrect(i) ? 'is-win' : 'is-lose'}`;
+      slot.append(gem);
+      return slot;
     }),
   );
   el.summaryGrid.setAttribute('aria-label', 'Risultati: ' + cards.map((_, i) => (isCorrect(i) ? 'giusta' : 'sbagliata')).join(', '));
@@ -369,7 +371,7 @@ if (testMode) {
     }
     location.reload();
   });
-  el.btnInfo.after(btn);
+  el.btnInfo.parentElement!.append(btn);
 }
 
 // ---------- avvio ----------
@@ -400,6 +402,21 @@ document.addEventListener('click', (e) => {
 });
 el.btnShare.addEventListener('click', share);
 el.btnInfo.addEventListener('click', () => el.info.showModal());
+
+// benvenuto: solo alla prima visita (il browser se lo ricorda dopo la chiusura)
+const WELCOME_KEY = 'gosd:welcomed';
+el.welcome.addEventListener('close', () => {
+  try {
+    localStorage.setItem(WELCOME_KEY, '1');
+  } catch {
+    /* ignora */
+  }
+});
+try {
+  if (!localStorage.getItem(WELCOME_KEY)) el.welcome.showModal();
+} catch {
+  /* senza localStorage niente benvenuto: meglio che mostrarlo a ogni visita */
+}
 // se la pagina resta aperta oltre mezzanotte, al ritorno si carica la partita nuova
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && cards.length && dayIndex() !== day) location.reload();

@@ -125,10 +125,9 @@ a { color: #f39a5c; }
 /* riepilogo */
 .summary { justify-content: center; text-align: center; }
 .score { margin: 0; font: 800 30px/1.2 var(--font-title); }
-.summary-grid { display: flex; gap: 8px; }
-.cell { flex: 1; height: 48px; border-radius: 6px; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #fff; }
-.cell.ok { background: var(--ok); }
-.cell.ko { background: var(--ko); }
+.summary-grid { height: 40px; }
+.summary-grid .gs-slot { width: 36px; height: 36px; }
+.summary-grid .gs-gem { width: 22px; height: 22px; border-width: 2px; }
 .share-preview {
   margin: 0; padding: 12px; border: 1px dashed var(--line); border-radius: var(--radius);
   font: 15px/1.6 system-ui, sans-serif; white-space: pre-wrap; word-break: break-all; user-select: all;
@@ -139,18 +138,24 @@ a { color: #f39a5c; }
 .status { flex: 1; display: grid; place-items: center; margin: 0; color: var(--muted); }
 .status[hidden] { display: none; }
 
-.foot { flex: none; text-align: center; }
-.link { background: none; border: 0; padding: 4px 8px; font-size: 15px; color: var(--muted); text-decoration: underline; }
+.foot { flex: none; display: flex; flex-wrap: wrap; justify-content: center; column-gap: 2px; }
+.link { background: none; border: 0; padding: 4px 6px; font-size: 15px; color: var(--muted); text-decoration: underline; }
+.link.plain { text-decoration: none; }
 
 .info {
-  max-width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
-  border: 0; border-radius: 14px; padding: 20px; background: #1e0b0b; color: var(--text);
+  max-width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
+  padding: 20px 22px; border-radius: var(--radius-panel); color: var(--ink);
+  /* fondo pieno e bordo bronzo, come il box del gioco: si stacca dallo sfondo */
+  border: 1px solid var(--panel-border);
+  background: linear-gradient(180deg, #1f0f0a, #0d0503);
+  box-shadow: inset 0 1px 0 rgba(255,222,170,.16), 0 0 0 1px rgb(0 0 0 / .6), 0 18px 48px rgb(0 0 0 / .7);
 }
-.info::backdrop { background: rgb(0 0 0 / 0.6); }
-.info h2 { margin-top: 0; font: 800 22px/1.2 var(--font-title); }
+.info::backdrop { background: rgb(0 0 0 / 0.72); }
+.info h2 { margin-top: 0; font: 800 24px/1.2 var(--font-title); color: var(--ink-title); }
 .info p { font-size: 17px; }
 .info .legal { font-size: 14px; color: var(--muted); }
-.info form { text-align: right; }
+.dialog-actions { display: flex; justify-content: center; margin-top: 18px; }
+.dialog-btn { width: min(200px, 100%); }
 
 button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 

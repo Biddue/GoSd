@@ -52,9 +52,9 @@
 
     <section id="summary" class="summary" hidden>
       <h2 id="score" class="score"></h2>
-      <div id="summary-grid" class="summary-grid" role="img"></div>
+      <div id="summary-grid" class="summary-grid gs-gems" role="img"></div>
       <pre id="share-preview" class="share-preview"></pre>
-      <button type="button" class="action" id="btn-share">Condividi risultato</button>
+      <button type="button" class="gs-btn gs-next" id="btn-share">Condividi risultato</button>
       <p class="hint">Il risultato condiviso non rivela né le carte né le risposte giuste.</p>
       <p class="next" id="next"></p>
     </section>
@@ -63,16 +63,26 @@
 
     <footer class="foot">
       <button type="button" class="link" id="btn-info">Info e crediti</button>
+      <a class="link" href="https://youtube.com/playlist?list=PLkntpbFszah51py5upZ6K5HkxoHNnAFEr" target="_blank" rel="noopener noreferrer">Inspired by Delmo</a>
+      <span class="link plain">Designed by Bruno</span>
     </footer>
   </main>
 
-  <dialog id="info" class="info">
-    <h2>La giochi o la strappi</h2>
-    <p>Ogni giorno 6 carte di Magic, uguali per tutti. Per ognuna scegli: la <strong>giochi</strong> o la <strong>strappi</strong>?</p>
-    <p>Una carta “si gioca” se è finita, in main o in sideboard, nella lista di un mazzo arrivato in top&nbsp;8 in un torneo Standard ufficiale Wizards of the Coast di rilievo (Mondiali, Pro Tour, Grand Prix, Campionati nazionali, Regional Championship, principali eventi online). Le carte cambiano a mezzanotte, ora italiana.</p>
-    <p>Gioco ispirato al format di <a href="https://youtube.com/playlist?list=PLkntpbFszah51py5upZ6K5HkxoHNnAFEr" target="_blank" rel="noopener">Delmo su YouTube</a>.</p>
-    <p class="legal">La giochi o la strappi è contenuto non ufficiale creato da fan, consentito dalla Fan Content Policy. Non è approvato né sponsorizzato da Wizards of the Coast. Parti dei materiali usati sono proprietà di Wizards of the Coast. ©Wizards of the Coast LLC. Immagini delle carte da <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>, dati dei tornei da <a href="https://www.mtgtop8.com" target="_blank" rel="noopener">MTGTop8</a>.</p>
-    <form method="dialog"><button class="action">Chiudi</button></form>
+  <dialog id="welcome" class="info" aria-labelledby="welcome-title">
+    <h2 id="welcome-title">Benvenuto!</h2>
+    <p>La giochi o la strappi è ispirato all’omonimo format di <a href="https://youtube.com/playlist?list=PLkntpbFszah51py5upZ6K5HkxoHNnAFEr" target="_blank" rel="noopener noreferrer">Delmo</a>.</p>
+    <p>Ogni giorno vengono selezionate 6 carte di Magic, uguali per tutti. Per ognuna devi indovinare <strong>se ha fatto top&nbsp;8 in un torneo Standard ufficiale di Wizards of the Coast</strong>: se pensi di sì la giochi, altrimenti la strappi.</p>
+    <p>Puoi cambiare idea finché non confermi. A mezzanotte arrivano 6 carte nuove.</p>
+    <form method="dialog" class="dialog-actions"><button class="gs-btn gs-giochi dialog-btn">OK</button></form>
+  </dialog>
+
+  <dialog id="info" class="info" aria-labelledby="info-title">
+    <h2 id="info-title">La giochi o la strappi?</h2>
+    <p>Ispirato all’omonimo format di <a href="https://youtube.com/playlist?list=PLkntpbFszah51py5upZ6K5HkxoHNnAFEr" target="_blank" rel="noopener noreferrer">Delmo su YouTube</a>.</p>
+    <p>Ogni giorno vengono selezionate 6 carte di Magic, uguali per tutti. Per ognuna devi indovinare <strong>se ha fatto top&nbsp;8 in un torneo Standard ufficiale di Wizards of the Coast</strong>: se pensi di sì la giochi, altrimenti la strappi.</p>
+    <p>Conta anche la sideboard. I tornei considerati sono quelli di rilievo: Mondiali, Pro Tour, Grand Prix, Campionati nazionali, Regional Championship e principali eventi online. Le carte cambiano a mezzanotte, ora italiana.</p>
+    <p class="legal">La giochi o la strappi è contenuto non ufficiale creato da fan, consentito dalla Fan Content Policy. Non è approvato né sponsorizzato da Wizards of the Coast. Parti dei materiali usati sono proprietà di Wizards of the Coast. ©Wizards of the Coast LLC. Immagini delle carte da <a href="https://scryfall.com" target="_blank" rel="noopener noreferrer">Scryfall</a>, dati dei tornei da <a href="https://www.mtgtop8.com" target="_blank" rel="noopener noreferrer">MTGTop8</a>.</p>
+    <form method="dialog" class="dialog-actions"><button class="gs-btn gs-giochi dialog-btn">Chiudi</button></form>
   </dialog>
 
   <script type="module" src="./src/main.ts"></script>
