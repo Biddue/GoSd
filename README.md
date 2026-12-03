@@ -45,6 +45,10 @@ Controlla `data/build-report.json` (`unknownNames`), poi fai commit e push di `p
 `src/daily.ts`: il giorno cambia a mezzanotte italiana; la partita #1 è il giorno `EPOCH`.
 Il giorno N usa le posizioni 6N…6N+5 dell'ordine di `cards.json`; finito il pool si ricomincia con un nuovo ordine mescolato con seme.
 
+## Prima del lancio
+
+- Togliere da `index.html` il meta `robots` `noindex, nofollow` (oggi il sito non compare sui motori di ricerca).
+
 ## Crediti
 
 Ispirato al format di Delmo su YouTube. Contenuto non ufficiale di fan, consentito dalla Fan Content Policy di Wizards of the Coast.
