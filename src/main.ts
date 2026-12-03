@@ -394,10 +394,10 @@ async function start() {
 el.btnPlay.addEventListener('click', () => select('play'));
 el.btnStrap.addEventListener('click', () => select('strap'));
 el.btnAction.addEventListener('click', action);
-// un tocco fuori dai bottoni deseleziona (anche sulla carta); i simboli, il footer e il dialogo no
+// un tocco fuori dai bottoni deseleziona (anche sulla carta); box di testo, Conferma, simboli, footer e dialoghi no
 document.addEventListener('click', (e) => {
   if (!state || state.revealed || !state.pending) return;
-  if ((e.target as Element).closest('.choices, #btn-action, .badges, .foot, dialog')) return;
+  if ((e.target as Element).closest('.choices, .panel, .badges, .foot, dialog')) return;
   select(null);
 });
 el.btnShare.addEventListener('click', share);
