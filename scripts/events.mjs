@@ -14,11 +14,11 @@ const INCLUDE = [
   /players tour/i,
   /grand prix/i,
   /^gp\b/i,
-  /national/i, // Nationals - XX, National Championship
+  /\bnationals?\b/i, // Nationals - XX, National Championship
   /\bnats\b/i,
   /continental/i,
   /\bmpl\b/i, // Magic Pro League 2019-2021
-  /rivals/i, // Rivals League 2020-2021
+  /\brivals\b(?! of ixalan)/i, // Rivals League 2020-2021
   /(january|february|march|april|may|june|july|august|september|october|november|december) .*weekend/i, // weekend MPL/Rivals
   /mythic qualifier/i, // qualificatori Arena gestiti da Wizards
   /european championship/i,
@@ -51,9 +51,13 @@ const EXCLUDE = [
   /\bdecks to beat\b/i,
 ];
 
-const KEEP_EVEN_IF_EXCLUDED = [/\bmpl\b/i, /rivals/i, /mythic qualifier/i, /regional championship/i, /magic spotlight/i, /super qualifier/i, /qualifier weekend/i, /arena qualifier/i, /showcase/i];
+const KEEP_EVEN_IF_EXCLUDED = [/\bmpl\b/i, /\brivals\b(?! of ixalan)/i, /mythic qualifier/i, /regional championship/i, /magic spotlight/i, /super qualifier/i, /qualifier weekend/i, /arena qualifier/i, /showcase/i];
+
+// Esclusi sempre, anche se il nome contiene parole di eventi ufficiali (circuiti non Wizards, eventi collaterali)
+const ALWAYS_EXCLUDE = [/red ?bull|untapped/i, /legacy european/i, /side event/i, /first battlefield/i];
 
 export function isOfficialEvent(name) {
+  if (ALWAYS_EXCLUDE.some((r) => r.test(name))) return false;
   if (!INCLUDE.some((r) => r.test(name))) return false;
   if (KEEP_EVEN_IF_EXCLUDED.some((r) => r.test(name))) return true;
   return !EXCLUDE.some((r) => r.test(name));

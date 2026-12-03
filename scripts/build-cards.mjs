@@ -34,7 +34,9 @@ const REPRINT_SET_TYPES = new Set(['core', 'expansion', 'masters', 'commander', 
 
 // ---------- carte Scryfall ----------
 const SKIP_LAYOUTS = new Set(['token', 'double_faced_token', 'emblem', 'art_series', 'planar', 'scheme', 'vanguard', 'reversible_card']);
-const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+// alcune liste arrivano in UTF-8 letto come latin1 ("JÃ¶tun"): si ripara prima di normalizzare
+const fixMojibake = (s) => (/[ÃÂ]/.test(s) ? Buffer.from(s, 'latin1').toString('utf8') : s);
+const norm = (s) => fixMojibake(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
 const cards = new Map(); // oracle_id -> { name, printings: [], reprintSets: Set, basic }
 const nameIndex = new Map(); // nome normalizzato -> oracle_id

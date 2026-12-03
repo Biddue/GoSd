@@ -1,0 +1,22 @@
+{
+  "decks": 4193,
+  "events": 477,
+  "giochi": 4453,
+  "strappi": 4453,
+  "strappiFromNearbySets": 166,
+  "giochiByRarity": {
+    "uncommon": 1663,
+    "rare": 2262,
+    "mythic": 528,
+    "special": 0
+  },
+  "strappiByRarity": {
+    "uncommon": 1663,
+    "rare": 2262,
+    "mythic": 528,
+    "special": 0
+  },
+  "unknownNames": {
+    "Unknown Card": 20
+  }
+}
