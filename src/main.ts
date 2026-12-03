@@ -14,9 +14,9 @@ const el = {
   progress: $('progress'),
   card: $('card'),
   img: $<HTMLImageElement>('card-img'),
-  printings: $<HTMLButtonElement>('printings'),
-  printingsN: $('printings-n'),
-  printingsTip: $('printings-tip'),
+  reprints: $<HTMLButtonElement>('reprints'),
+  reprintsN: $('reprints-n'),
+  reprintsTip: $('reprints-tip'),
   year: $<HTMLButtonElement>('year'),
   yearN: $('year-n'),
   yearTip: $('year-tip'),
@@ -179,20 +179,20 @@ function renderCard() {
 }
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
-// ---------- simboli sotto la carta: anno e numero di stampe ----------
+// ---------- simboli sotto la carta: anno e ristampe ----------
 function renderBadges(c: Card) {
-  // numero di stampe, la prima compresa: ogni carta ne ha almeno 1
-  const n = (c.reprints ?? 0) + 1;
-  el.printingsN.textContent = String(n);
-  const text = n === 1 ? 'Stampata 1 volta' : `Stampata ${n} volte`;
-  el.printingsTip.textContent = text;
-  el.printings.setAttribute('aria-label', text);
+  // ristampe, prima stampa esclusa: sempre visibile, anche a 0
+  const n = c.reprints ?? 0;
+  el.reprintsN.textContent = String(n);
+  const text = n === 1 ? '1 ristampa' : `${n} ristampe`;
+  el.reprintsTip.textContent = text;
+  el.reprints.setAttribute('aria-label', text);
 
   el.yearN.textContent = String(c.year);
   const yText = `Prima pubblicazione: ${c.year} (${c.setName})`;
   el.yearTip.textContent = yText;
   el.year.setAttribute('aria-label', yText);
-  for (const b of [el.year, el.printings]) b.classList.remove('open');
+  for (const b of [el.year, el.reprints]) b.classList.remove('open');
 }
 
 // Tooltip: col mouse basta l'hover; su mobile pressione prolungata (mezzo secondo),
@@ -226,7 +226,7 @@ function tooltip(btn: HTMLButtonElement) {
   });
 }
 tooltip(el.year);
-tooltip(el.printings);
+tooltip(el.reprints);
 
 function shareText() {
   const marks = cards.map((_, i) => (isCorrect(i) ? '🟩' : '🟥')).join(' ');
