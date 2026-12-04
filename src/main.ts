@@ -352,6 +352,8 @@ function flash(msg: string) {
 // Visibile solo in sviluppo (npm run dev) o con ?test nell'indirizzo.
 // Cancella la partita di oggi e pesca 6 carte diverse spostando l'estrazione di un giorno fittizio.
 const TEST_KEY = 'gosd:test-offset';
+// bottoni di test nel footer (Reset e Demo): nascosti per ora, rimettere true per vederli
+const SHOW_TEST_BUTTONS = false;
 const testMode = import.meta.env.DEV || DEMO || new URLSearchParams(location.search).has('test');
 function testOffset(): number {
   if (!testMode) return 0;
@@ -361,7 +363,7 @@ function testOffset(): number {
     return 0;
   }
 }
-if (testMode) {
+if (testMode && SHOW_TEST_BUTTONS) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'link';
@@ -379,7 +381,7 @@ if (testMode) {
   el.btnInfo.parentElement!.append(btn);
 }
 // bottone per entrare e uscire dalla partita demo: solo in sviluppo, non compare online
-if (import.meta.env.DEV) {
+if (import.meta.env.DEV && SHOW_TEST_BUTTONS) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'link';
@@ -415,10 +417,10 @@ async function start() {
 el.btnPlay.addEventListener('click', () => select('play'));
 el.btnStrap.addEventListener('click', () => select('strap'));
 el.btnAction.addEventListener('click', action);
-// un tocco fuori dai bottoni deseleziona (anche sulla carta); box di testo, Conferma, simboli, footer e dialoghi no
+// un tocco fuori dai bottoni deseleziona; carta (apre lo zoom), box di testo, Conferma, simboli, footer e dialoghi no
 document.addEventListener('click', (e) => {
   if (!state || state.revealed || !state.pending) return;
-  if ((e.target as Element).closest('.controls, .badges, .foot, .card-zoom, dialog')) return;
+  if ((e.target as Element).closest('.controls, .badges, .foot, .card-wrap, dialog')) return;
   select(null);
 });
 el.btnShare.addEventListener('click', share);
@@ -443,6 +445,10 @@ function openZoom() {
   openDialog(el.zoom);
 }
 el.btnZoom.addEventListener('click', openZoom);
+// anche un tocco sulla carta apre lo zoom, finché non si è confermato (poi il bottone sparisce)
+el.card.addEventListener('click', () => {
+  if (!state.revealed) openZoom();
+});
 el.zoom.addEventListener('click', () => el.zoom.close());
 el.zoom.addEventListener('close', () => el.zoomBox.replaceChildren());
 

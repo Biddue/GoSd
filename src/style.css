@@ -110,7 +110,7 @@ a { color: #f39a5c; }
   box-shadow: 0 0 0 3px rgb(235 70 60), 0 0 20px 7px rgb(235 70 60 / 0.75), 0 0 50px 16px rgb(235 70 60 / 0.4);
 }
 .card-stamp {
-  position: absolute; left: 50%; top: 16%; z-index: 1;
+  position: absolute; left: 50%; top: 16%; z-index: 3; /* sopra tutto il resto della carta; i tocchi lo attraversano */
   padding: 0.22em 0.55em; border: 3px solid; border-radius: 14px;
   background: rgb(12 5 3 / 0.85); box-shadow: 0 8px 22px rgb(0 0 0 / 0.55);
   font: 800 min(11.5cqw, 8.2cqh)/1 var(--font-title); white-space: nowrap;
@@ -216,24 +216,30 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   .foot { margin-top: 20px; }
 }
 
-/* bottone zoom: in alto a destra, appena sotto il costo di mana, sopra l'illustrazione; semitrasparente */
+/* bottone zoom: in alto a destra sull'illustrazione, semitrasparente */
 .card-zoom {
-  /* stessa distanza dal bordo alto e dal bordo destro dell'illustrazione (cornice moderna, carta 672×936:
-     illustrazione da y 105 e fino a x 620); margine di 13.5px = 2% della larghezza */
+  /* in alto a destra, alla stessa distanza dal bordo alto e dal bordo destro dell'illustrazione
+     (cornice moderna, carta 672×936: illustrazione da y 105 e fino a x 620); margine 13.5px = 2% della larghezza */
+  --zs: 68px;
   position: absolute; right: 9.75%; top: 12.66%; z-index: 2;
-  width: 68px; height: 68px; padding: 0; display: grid; place-items: center;
+  width: var(--zs); height: var(--zs); padding: 0; display: grid; place-items: center;
   border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.6);
   background: rgb(40 28 20 / 0.55); color: #fff; cursor: zoom-in;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.5);
-  opacity: 0.85; transition: opacity 0.15s, transform 0.1s;
+  opacity: 0.5; /* a riposo più trasparente; in hover pieno */
+  transition: opacity 0.15s, transform 0.1s, visibility 0.15s;
   -webkit-tap-highlight-color: transparent;
 }
 /* l'icona segue la dimensione del bottone; su telefono il bottone è più piccolo (48px invece di 68) */
 .card-zoom svg { width: 53%; height: 53%; }
-@media (max-width: 599px) { .card-zoom { width: 48px; height: 48px; } }
+@media (max-width: 599px) { .card-zoom { --zs: 48px; } }
 .card-wrap.landscape .card-zoom { right: 12.5%; top: 17.5%; }
+/* quando compare l'esito (Giusto!/Sbagliato!) il bottone dello zoom sparisce */
+.card-wrap.is-win .card-zoom, .card-wrap.is-lose .card-zoom { opacity: 0; visibility: hidden; pointer-events: none; }
 .card-zoom:focus-visible { outline: 3px solid #fff; outline-offset: 3px; opacity: 1; }
-@media (hover: hover) { .card-zoom:hover { opacity: 1; } }
+/* hover sul bottone o su tutta la carta (anche la carta apre lo zoom, prima di confermare) */
+@media (hover: hover) { .card-zoom:hover, .card-wrap:hover .card-zoom { opacity: 1; } }
+.card-wrap:not(.is-win):not(.is-lose) .card { cursor: zoom-in; }
 .card-zoom:active { transform: scale(0.92); }
 
 /* overlay dello zoom: verticali alte l'80% dello schermo, orizzontali larghe il più possibile */
