@@ -64,7 +64,7 @@ Il giorno N usa le posizioni 6N…6N+5 dell'ordine di `cards.json`; finito il po
 ## Test
 
 - `?test` nell'indirizzo mostra il bottone "Reset (test)", che pesca 6 carte diverse.
-- `?demo` gioca una partita fissa con i casi limite: split, stanza, battaglia, transform, modal double-faced, flip di Kamigawa.
+- `?demo` (solo in sviluppo, bottone "Demo (test)" nel footer) gioca una partita fissa: carta normale, split, flip di Kamigawa, transform, battaglia, stanza.
 
 ## Prima del lancio
 

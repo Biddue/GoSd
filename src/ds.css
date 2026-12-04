@@ -178,6 +178,10 @@
 
 /* telefoni stretti: il box resta alto 108px, ma con margini e testo un filo più compatti
    così un pro/contro da 100 caratteri sta in tre righe sotto il titolo */
+/* telefoni: box un po' più basso; se il testo non ci sta, il box scorre (overflow-y: auto) */
+@media (max-width: 599px) {
+  :root { --box-height: 96px; }
+}
 @media (max-width: 400px) {
   :root { --box-font: 400 14px/20px var(--font-body); }
   .gs-box { padding: 10px 14px; }

@@ -5,15 +5,16 @@ import type { Card, Choice, DayState } from './types';
 
 const GAME_NAME = 'La casti o la scarti';
 // ?demo: partita fissa con i casi limite di visualizzazione, salvata a parte (non tocca quella del giorno)
-const DEMO = new URLSearchParams(location.search).has('demo');
+// partita demo con i casi limite: solo in sviluppo (npm run dev), mai sul sito pubblicato
+const DEMO = import.meta.env.DEV && new URLSearchParams(location.search).has('demo');
 const STORAGE_KEY = DEMO ? 'gosd:demo' : 'gosd:day';
 const DEMO_CARDS = [
-  'Integrity // Intervention', // split: ruotata
-  'Central Elevator // Promising Stairs', // stanza: ruotata
-  'Invasion of Gobakhan // Lightshield Array', // battaglia: fronte orizzontale, retro verticale
-  'Cecil, Dark Knight // Cecil, Redeemed Paladin', // transform
-  'Blightstep Pathway // Searstep Pathway', // modal double-faced
+  'Tin Street Dodger', // carta normale
+  'Integrity // Intervention', // split: orizzontale
   'Cunning Bandit // Azamuki, Treachery Incarnate', // flip di Kamigawa: si capovolge
+  'Cecil, Dark Knight // Cecil, Redeemed Paladin', // transform: stampata anche sul retro
+  'Invasion of Gobakhan // Lightshield Array', // battaglia: fronte orizzontale, retro verticale
+  'Central Elevator // Promising Stairs', // stanza: orizzontale con due porte
 ];
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -228,34 +229,20 @@ function renderBadges(c: Card) {
   for (const b of [el.year, el.reprints]) b.classList.remove('open');
 }
 
-// Tooltip: col mouse basta l'hover; su mobile pressione prolungata (mezzo secondo),
-// che lo tiene aperto finché si tiene premuto; da tastiera il clic lo apre e chiude.
+// Tooltip: col mouse basta l'hover; su telefono compare appena si tocca il simbolo
+// e resta visibile solo finché si tiene premuto; da tastiera Invio/Spazio lo apre e lo chiude.
 function tooltip(btn: HTMLButtonElement) {
-  let timer: number | undefined;
-  let held = false;
   btn.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse') return;
-    held = false;
-    timer = window.setTimeout(() => {
-      held = true;
-      btn.classList.add('open');
-    }, 500);
+    if (e.pointerType !== 'mouse') btn.classList.add('open');
   });
-  const end = () => {
-    clearTimeout(timer);
-    if (held) setTimeout(() => btn.classList.remove('open'), 1200);
-  };
+  const end = () => btn.classList.remove('open');
   btn.addEventListener('pointerup', end);
   btn.addEventListener('pointercancel', end);
   btn.addEventListener('pointerleave', end);
+  btn.addEventListener('blur', end);
   btn.addEventListener('contextmenu', (e) => e.preventDefault());
   btn.addEventListener('click', (e) => {
-    if (held) {
-      held = false;
-      return;
-    }
-    if ((e as PointerEvent).pointerType === 'mouse') return;
-    btn.classList.toggle('open');
+    if (e.detail === 0) btn.classList.toggle('open'); // solo da tastiera
   });
 }
 tooltip(el.year);
@@ -388,6 +375,22 @@ if (testMode) {
       /* ignora */
     }
     location.reload();
+  });
+  el.btnInfo.parentElement!.append(btn);
+}
+// bottone per entrare e uscire dalla partita demo: solo in sviluppo, non compare online
+if (import.meta.env.DEV) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'link';
+  btn.textContent = DEMO ? 'Partita di oggi (test)' : 'Demo (test)';
+  btn.addEventListener('click', () => {
+    try {
+      localStorage.removeItem('gosd:demo'); // la demo riparte sempre dalla prima carta
+    } catch {
+      /* ignora */
+    }
+    location.href = location.pathname + (DEMO ? '' : '?demo');
   });
   el.btnInfo.parentElement!.append(btn);
 }
