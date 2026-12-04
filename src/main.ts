@@ -46,6 +46,9 @@ const el = {
   next: $('next'),
   info: $<HTMLDialogElement>('info'),
   welcome: $<HTMLDialogElement>('welcome'),
+  zoom: $<HTMLDialogElement>('zoom'),
+  zoomBox: $('zoom-box'),
+  btnZoom: $<HTMLButtonElement>('btn-zoom'),
   btnInfo: $<HTMLButtonElement>('btn-info'),
 };
 
@@ -412,7 +415,7 @@ el.btnAction.addEventListener('click', action);
 // un tocco fuori dai bottoni deseleziona (anche sulla carta); box di testo, Conferma, simboli, footer e dialoghi no
 document.addEventListener('click', (e) => {
   if (!state || state.revealed || !state.pending) return;
-  if ((e.target as Element).closest('.controls, .badges, .foot, dialog')) return;
+  if ((e.target as Element).closest('.controls, .badges, .foot, .card-zoom, dialog')) return;
   select(null);
 });
 el.btnShare.addEventListener('click', share);
@@ -422,6 +425,21 @@ function openDialog(d: HTMLDialogElement) {
   d.focus();
 }
 el.btnInfo.addEventListener('click', () => openDialog(el.info));
+
+// zoom: copia la carta com'è a schermo (faccia corrente, capovolta, strappo, nastro, esito) e la ingrandisce.
+// Il pop-up copre tutta la pagina: un tocco ovunque lo chiude senza arrivare ai bottoni sotto.
+function openZoom() {
+  const copy = el.cardWrap.cloneNode(true) as HTMLElement;
+  copy.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+  copy.querySelector('.card-zoom')?.remove();
+  copy.querySelector('.card')?.classList.remove('turning', 'loading');
+  el.zoomBox.classList.toggle('landscape', el.cardWrap.classList.contains('landscape'));
+  el.zoomBox.replaceChildren(copy);
+  openDialog(el.zoom);
+}
+el.btnZoom.addEventListener('click', openZoom);
+el.zoom.addEventListener('click', () => el.zoom.close());
+el.zoom.addEventListener('close', () => el.zoomBox.replaceChildren());
 
 // benvenuto: solo alla prima visita (il browser se lo ricorda dopo la chiusura)
 const WELCOME_KEY = 'gosd:welcomed';

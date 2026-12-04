@@ -18,11 +18,16 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
+html { background: var(--bg); }
+/* Sfondo: bagliore arancione in basso al centro che sfuma nel bordeaux e poi nel quasi nero.
+   Sta su un livello fisso alto quanto lo schermo "grande" (100lvh, barre del browser nascoste),
+   così sui telefoni copre anche la fascia sotto la barra di Safari, che prima restava nera
+   (lo sfondo della pagina finiva lì e ricominciava dall'alto, scuro). Footer e contenuti non si spostano. */
+body::before {
+  content: ''; position: fixed; top: 0; left: 0; right: 0; height: 100lvh; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 120% 95% at 50% 108%, #a24a0c 0%, #7a2406 14%, #530c02 32%, #330101 55%, #1a0000 78%, #0b0202 100%) var(--bg);
+}
 body {
-  /* bagliore arancione in basso al centro che sfuma nel bordeaux e poi nel quasi nero */
-  background:
-    radial-gradient(ellipse 120% 95% at 50% 108%, #a24a0c 0%, #7a2406 14%, #530c02 32%, #330101 55%, #1a0000 78%, #0b0202 100%)
-    fixed var(--bg);
   color: var(--text);
   font: 15px/1.45 var(--font-body);
   overflow: hidden; /* tutto deve stare nello schermo */
@@ -204,3 +209,38 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   .app { padding-top: calc(max(10px, env(safe-area-inset-top)) + 20px); }
   .foot { margin-top: 20px; }
 }
+
+/* bottone zoom: in alto a destra, appena sotto il costo di mana, sopra l'illustrazione; semitrasparente */
+.card-zoom {
+  /* stessa distanza dal bordo alto e dal bordo destro dell'illustrazione (cornice moderna, carta 672×936:
+     illustrazione da y 105 e fino a x 620); margine di 13.5px = 2% della larghezza */
+  position: absolute; right: 9.75%; top: 12.66%; z-index: 2;
+  width: 68px; height: 68px; padding: 0; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.6);
+  background: rgb(40 28 20 / 0.55); color: #fff; cursor: zoom-in;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.5);
+  opacity: 0.85; transition: opacity 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+/* l'icona segue la dimensione del bottone; su telefono il bottone è più piccolo (48px invece di 68) */
+.card-zoom svg { width: 53%; height: 53%; }
+@media (max-width: 599px) { .card-zoom { width: 48px; height: 48px; } }
+.card-wrap.landscape .card-zoom { right: 12.5%; top: 17.5%; }
+.card-zoom:focus-visible { outline: 3px solid #fff; outline-offset: 3px; opacity: 1; }
+@media (hover: hover) { .card-zoom:hover { opacity: 1; } }
+.card-zoom:active { transform: scale(0.92); }
+
+/* overlay dello zoom: verticali alte l'80% dello schermo, orizzontali larghe il più possibile */
+.zoom {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: transparent; cursor: zoom-out;
+}
+.zoom[open] { display: grid; place-items: center; }
+.zoom:focus { outline: none; }
+.zoom::backdrop { background: rgb(0 0 0 / 0.82); }
+.zoom-box {
+  --w: min(92vw, 80dvh * 5 / 7);
+  width: var(--w); height: calc(var(--w) * 7 / 5); container-type: size;
+}
+.zoom-box.landscape { --w: min(94vw, 80dvh * 7 / 5); height: calc(var(--w) * 5 / 7); }
+.zoom-box .card-wrap, .zoom-box .card-wrap.landscape { width: 100%; height: 100%; aspect-ratio: auto; }
