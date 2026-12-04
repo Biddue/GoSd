@@ -18,14 +18,18 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-html { background: var(--bg); }
 /* Sfondo: bagliore arancione in basso al centro che sfuma nel bordeaux e poi nel quasi nero.
-   Sta su un livello fisso alto quanto lo schermo "grande" (100lvh, barre del browser nascoste),
-   così sui telefoni copre anche la fascia sotto la barra di Safari, che prima restava nera
-   (lo sfondo della pagina finiva lì e ricominciava dall'alto, scuro). Footer e contenuti non si spostano. */
-body::before {
-  content: ''; position: fixed; top: 0; left: 0; right: 0; height: 100lvh; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse 120% 95% at 50% 108%, #a24a0c 0%, #7a2406 14%, #530c02 32%, #330101 55%, #1a0000 78%, #0b0202 100%) var(--bg);
+   Sta sulla pagina (html) e non su un livello fisso: Safari su iPhone colora la zona sotto la barra
+   in basso con lo sfondo della pagina. Oltre il bordo dello schermo il bagliore non si ripete:
+   sotto prosegue una striscia con gli stessi colori dell'ultima riga del bagliore (scuro ai lati,
+   arancione al centro), così quella zona continua lo sfondo invece di restare nera. */
+html {
+  background:
+    radial-gradient(ellipse 120% 95% at 50% 108%, #a24a0c 0%, #7a2406 14%, #530c02 32%, #330101 55%, #1a0000 78%, #0b0202 100%)
+      0 0 / 100% 100% no-repeat,
+    linear-gradient(to right, #440702, #520c02 12.5%, #681904 25%, #8a3308 50%, #681904 75%, #520c02 87.5%, #440702)
+      0 0 / 100% 1px repeat-y,
+    var(--bg);
 }
 body {
   color: var(--text);
