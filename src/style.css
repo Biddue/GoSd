@@ -84,6 +84,38 @@ a { color: #f39a5c; }
 .card img { transition: opacity 0.2s, transform 0.35s; }
 .card.loading img { opacity: 0; }
 
+/* esito sulla carta (dopo Conferma): bagliore verde o rosso, cartello Giusto!/Sbagliato!,
+   strappo e nastro sovrapposti. Posizioni ricavate dai mockup su una carta 672×936. */
+.card { transition: transform 0.18s ease-in, box-shadow 0.25s; }
+.card-wrap .card img.card-tear, .card-wrap .card img.card-tape {
+  position: absolute; height: auto; transform: none; object-fit: fill;
+  pointer-events: none; opacity: 0; transition: opacity 0.25s;
+}
+.card-wrap .card img.card-tear { left: 0; top: 42.84%; width: 100%; }
+.card-wrap .card img.card-tape { left: 1.79%; top: 40.17%; width: 96.43%; }
+.card-wrap.is-torn .card img.card-tear, .card-wrap.is-taped .card img.card-tape { opacity: 1; }
+.card-wrap.is-win .card {
+  box-shadow: 0 0 0 3px rgb(110 225 90), 0 0 20px 7px rgb(110 225 90 / 0.75), 0 0 50px 16px rgb(110 225 90 / 0.4);
+}
+.card-wrap.is-lose .card {
+  box-shadow: 0 0 0 3px rgb(235 70 60), 0 0 20px 7px rgb(235 70 60 / 0.75), 0 0 50px 16px rgb(235 70 60 / 0.4);
+}
+.card-stamp {
+  position: absolute; left: 50%; top: 16%; z-index: 1;
+  padding: 0.22em 0.55em; border: 3px solid; border-radius: 14px;
+  background: rgb(12 5 3 / 0.85); box-shadow: 0 8px 22px rgb(0 0 0 / 0.55);
+  font: 800 min(11.5cqw, 8.2cqh)/1 var(--font-title); white-space: nowrap;
+  pointer-events: none; opacity: 0;
+  transform: translateX(-50%) rotate(-6deg) scale(1.25);
+  transition: opacity 0.2s, transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.card-wrap.is-win .card-stamp, .card-wrap.is-lose .card-stamp { opacity: 1; transform: translateX(-50%) rotate(-6deg) scale(1); }
+.card-wrap.is-win .card-stamp { color: #b8f5a0; border-color: rgb(110 225 90); }
+.card-wrap.is-lose .card-stamp { color: #ffb0a6; border-color: rgb(235 70 60); }
+@media (prefers-reduced-motion: reduce) {
+  .card, .card-stamp, .card-wrap .card img.card-tear, .card-wrap .card img.card-tape { transition: none; }
+}
+
 /* simboli sotto la carta (anno, ristampe): tooltip con hover (desktop) o pressione prolungata (mobile) */
 .badges { flex: none; display: flex; justify-content: center; gap: 12px; }
 .badge {

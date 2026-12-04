@@ -29,6 +29,7 @@ const el = {
   reprintsN: $('reprints-n'),
   reprintsTip: $('reprints-tip'),
   cardWrap: document.querySelector('.card-wrap') as HTMLElement,
+  stamp: $('card-stamp'),
   btnFlip: $<HTMLButtonElement>('btn-flip'),
   flipTip: $('flip-tip'),
   year: $<HTMLButtonElement>('year'),
@@ -171,6 +172,19 @@ function renderCard() {
     btn.classList.toggle('is-selected', on);
     btn.classList.toggle('is-dim', state.pending !== null && !on);
   }
+
+  // esito sulla carta: con Casti giusto resta intera; strappata se scartata o se andava scartata;
+  // con Scarti sbagliato (la carta aveva fatto top 8) lo strappo è riparato col nastro
+  const shown = state.revealed;
+  const okNow = shown && isCorrect(state.current);
+  const strapped = state.choices[state.current] === 'strap';
+  el.cardWrap.classList.toggle('is-win', shown && okNow);
+  el.cardWrap.classList.toggle('is-lose', shown && !okNow);
+  // lo strappo compare già quando si seleziona Scarti, prima di confermare
+  const tornNow = shown ? strapped || !okNow : state.pending === 'strap';
+  el.cardWrap.classList.toggle('is-torn', tornNow);
+  el.cardWrap.classList.toggle('is-taped', shown && strapped && !okNow);
+  el.stamp.textContent = shown ? (okNow ? 'Giusto!' : 'Sbagliato!') : '';
 
   el.btnAction.removeAttribute('aria-label');
   if (state.revealed) {

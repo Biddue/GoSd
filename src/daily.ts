@@ -59,9 +59,9 @@ export function cardsForDay(cards: Card[], day: number): Card[] {
   return out;
 }
 
-/** Data della partita del giorno N, nel formato mm/dd/yyyy. */
+/** Data della partita del giorno N, nel formato gg/mm/aaaa. */
 export function dayLabel(day: number): string {
   const d = new Date((utcDays(EPOCH) + day) * 86_400_000);
   const p = (n: number) => String(n).padStart(2, '0');
-  return `${p(d.getUTCMonth() + 1)}/${p(d.getUTCDate())}/${d.getUTCFullYear()}`;
+  return `${p(d.getUTCDate())}/${p(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`; // gg/mm/aaaa
 }
