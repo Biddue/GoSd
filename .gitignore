@@ -10,3 +10,6 @@ data/raw
 # immagini sorgente (logo, anteprima, icona): restano solo in locale
 GoS_*.png
 CoS_*.png
+Tin*.png
+Strappo.png
+Tape.png
