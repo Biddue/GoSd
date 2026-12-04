@@ -6,3 +6,7 @@ data/raw
 # font proprietario Wizards: solo per generare il titolo in locale, non va pubblicato
 *.ttf
 *.otf
+
+# immagini sorgente (logo, anteprima, icona): restano solo in locale
+GoS_*.png
+CoS_*.png

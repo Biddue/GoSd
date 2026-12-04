@@ -1,6 +1,7 @@
-# La giochi o la strappi – daily (GoSd)
+# La casti o la scarti – daily (GoSd)
 
-Ogni giorno 6 carte di Magic, uguali per tutti: la giochi o la strappi?
+Ogni giorno 6 carte di Magic, uguali per tutti: la casti o la scarti?
+Ispirato al format "La Giochi o La Strappi" di Delmo.
 Una carta "si gioca" se è finita (main o sideboard) in un top 8 di un torneo Standard ufficiale Wizards di rilievo.
 
 ## Sviluppo
@@ -32,17 +33,17 @@ npm run data:update
 
 Legge solo le prime pagine dell'indice (si ferma dopo 3 pagine senza mazzi nuovi), aggiorna i dati Scryfall,
 scarica le liste nuove e rigenera il pool. Bastano pochi minuti. Le carte già presenti restano al loro posto;
-una Strappi finita in un top 8 diventa Giochi da quel momento.
+una Scarti finita in un top 8 diventa Casti da quel momento.
 Controlla `data/build-report.json` (`unknownNames`), poi fai commit e push di `public/cards.json`.
 
 - Con dati incompleti: `npm run data:build:prov` crea un pool provvisorio per i test
-  (alcune Strappi possono essere sbagliate); la build definitiva non ne conserva l'ordine.
+  (alcune Scarti possono essere sbagliate); la build definitiva non ne conserva l'ordine.
 - Quali eventi contano: `scripts/events.mjs`.
 - Le build successive mantengono l'ordine delle carte già presenti e accodano le nuove, così le estrazioni passate non cambiano.
 
 ## Pro e contro (`data/card-texts.json`)
 
-Testi mostrati quando si sceglie: il **pro** con Strappi, il **contro** con Giochi, entrambi sotto il titolo "Ci hai pensato bene?".
+Testi mostrati quando si sceglie: il **pro** con Scarti, il **contro** con Casti, entrambi sotto il titolo "Ci hai pensato bene?".
 Regole editoriali: `CARD_ANALYSIS_GUIDELINES.md`. Si scrivono a lotti, nell'ordine in cui le carte usciranno:
 
 ```bash

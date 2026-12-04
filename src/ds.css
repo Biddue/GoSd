@@ -1,4 +1,4 @@
-/* Design system "La giochi o la strappi?": token e componenti (gs-*).
+/* Design system "La casti o la scarti?": token e componenti (gs-*).
    Valori presi da tokens.css e components/bundle.css del design system.
    Font salvati nel sito (OFL, vedi public/fonts/OFL.txt) invece di Google Fonts.
    Alegreya solo sui bottoni; tutti gli altri testi in Open Sans (poi Arial, poi sans-serif). */
@@ -79,7 +79,7 @@
   border-radius: var(--radius-pill); border: 2px solid; cursor: pointer;
   color: var(--ink-on-button); font: 800 22px/1 var(--font-title);
   text-shadow: 0 2px 2px rgba(0,0,0,.65);
-  transition: opacity .15s, filter .15s;
+  transition: opacity .15s, filter .15s, transform .1s;
   -webkit-tap-highlight-color: transparent;
 }
 .gs-btn:disabled { cursor: default; }
@@ -95,27 +95,59 @@
   border-color: var(--orange-rim);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 2px #2a0b02, 0 0 12px rgba(255,130,30,.55);
 }
+/* Casti/Scarti: lo stato premuto è un livello sotto la scritta che compare in dissolvenza,
+   così il passaggio da sfumato a premuto è graduale (una sfumatura CSS non si può animare). */
+.gs-choices .gs-btn {
+  position: relative; isolation: isolate;
+  transition: opacity .18s, filter .18s, box-shadow .18s, color .18s, border-color .18s, padding-top .12s;
+}
+.gs-choices .gs-btn::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  box-shadow: inset 0 5px 10px rgba(0,0,0,.65), inset 0 -1px 0 rgba(255,255,255,.18);
+  opacity: 0; transition: opacity .18s;
+}
+.gs-choices .gs-strappi::before { background: var(--blue-pressed); }
+.gs-choices .gs-giochi::before { background: var(--orange-pressed); }
 .gs-btn.is-selected {
   padding-top: 3px; /* premuto: scende solo la scritta, il bottone resta fermo */
-  box-shadow: inset 0 5px 10px rgba(0,0,0,.65), inset 0 -1px 0 rgba(255,255,255,.18);
+  box-shadow: none;
 }
-.gs-strappi.is-selected { background: var(--blue-pressed); border-color: #8695e6; color: #e4e8ff; }
-.gs-giochi.is-selected { background: var(--orange-pressed); border-color: #e0a070; color: #ffe9d8; }
+.gs-btn.is-selected::before { opacity: 1; }
+.gs-strappi.is-selected { border-color: #8695e6; color: #e4e8ff; }
+.gs-giochi.is-selected { border-color: #e0a070; color: #ffe9d8; }
+@media (prefers-reduced-motion: reduce) {
+  .gs-choices .gs-btn, .gs-choices .gs-btn::before { transition: none; }
+}
 .gs-btn.is-dim { opacity: .35; filter: saturate(.4); box-shadow: none; }
+/* hover (solo con mouse): i bottoni attivi diventano un po' più chiari */
+@media (hover: hover) {
+  .gs-btn:not(:disabled):hover { filter: brightness(1.12); }
+  .gs-btn.is-dim:not(:disabled):hover { filter: saturate(.4) brightness(1.12); }
+}
 
-.gs-confirm { border-color: #fff; animation: gs-pulse 1.6s ease-in-out infinite; box-shadow: var(--glow-confirm); }
+/* cambio di stato del bottone d'azione (spento → Conferma → Prossima carta): breve dissolvenza in entrata.
+   Un nome di animazione diverso per stato, così riparte a ogni cambio. */
+.gs-confirm { border-color: #fff; animation: gs-in .25s ease-out, gs-pulse 1.6s ease-in-out .25s infinite; box-shadow: var(--glow-confirm); }
 .gs-confirm:disabled {
   background: rgba(14,6,4,.72); border: 1px solid rgba(214,180,140,.3);
-  color: var(--ink-muted); text-shadow: none; box-shadow: none; animation: none;
+  color: var(--ink-muted); text-shadow: none; box-shadow: none; animation: gs-in-off .25s ease-out;
 }
 @keyframes gs-pulse {
   50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 2px #2a0b02, 0 0 8px 2px #ffc069, 0 0 16px 3px rgba(255,130,20,.45); }
 }
-@media (prefers-reduced-motion: reduce) { .gs-confirm { animation: none; } }
+@keyframes gs-in { from { opacity: .45; } }
+@keyframes gs-in-off { from { opacity: .45; } }
+@keyframes gs-in-next { from { opacity: .45; } }
+/* pressione: mentre il dito o il mouse è giù il bottone si rimpicciolisce appena e si scurisce */
+.gs-btn.gs-confirm:not(:disabled):active, .gs-btn.gs-next:not(:disabled):active, .gs-btn.dialog-btn:active {
+  transform: scale(.95); filter: brightness(.85); transition-duration: .15s, .05s, .05s;
+}
+@media (prefers-reduced-motion: reduce) { .gs-confirm, .gs-confirm:disabled, .gs-next { animation: none; } }
 .gs-next {
   background: linear-gradient(180deg, var(--gold-light), var(--gold-mid) 50%, var(--gold-deep) 85%, #e3b861);
   border-color: #fff6da; color: var(--ink-on-gold);
   text-shadow: 0 1px 0 rgba(255,255,255,.45); box-shadow: var(--glow-next);
+  animation: gs-in-next .25s ease-out;
 }
 
 /* box di testo */

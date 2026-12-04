@@ -3,7 +3,7 @@ import './style.css';
 import { CARDS_PER_DAY, cardsForDay, dayIndex, dayLabel, msToNextDay } from './daily';
 import type { Card, Choice, DayState } from './types';
 
-const GAME_NAME = 'La giochi o la strappi';
+const GAME_NAME = 'La casti o la scarti';
 // ?demo: partita fissa con i casi limite di visualizzazione, salvata a parte (non tocca quella del giorno)
 const DEMO = new URLSearchParams(location.search).has('demo');
 const STORAGE_KEY = DEMO ? 'gosd:demo' : 'gosd:day';
@@ -103,7 +103,7 @@ function reasonText(c: Card, pending: Choice) {
   if (pending === 'play') {
     return { title: 'Ci hai pensato bene?', body: c.reasonStrap || 'Tante carte forti sulla carta non hanno mai visto un top 8. Sicuro che questa ce l’abbia fatta?' };
   }
-  return { title: 'Ci hai pensato bene?', body: c.reasonPlay || 'Anche carte poco appariscenti sono finite nei top 8, magari in sideboard. Sicuro di strapparla?' };
+  return { title: 'Ci hai pensato bene?', body: c.reasonPlay || 'Anche carte poco appariscenti sono finite nei top 8, magari in sideboard. Sicuro di scartarla?' };
 }
 
 function explanation(c: Card) {
@@ -185,10 +185,10 @@ function renderCard() {
     if (state.pending) {
       const r = reasonText(c, state.pending);
       setMessage(r.title, r.body);
-      el.btnAction.setAttribute('aria-label', state.pending === 'play' ? 'Conferma: la giochi' : 'Conferma: la strappi');
+      el.btnAction.setAttribute('aria-label', state.pending === 'play' ? 'Conferma: la casti' : 'Conferma: la scarti');
       el.btnAction.disabled = false;
     } else {
-      setMessage('La giochi o la strappi?', 'Scegli: puoi cambiare idea finché non confermi.', null, true);
+      setMessage('La casti o la scarti?', 'Scegli: puoi cambiare idea finché non confermi.', null, true);
       el.btnAction.disabled = true;
     }
   }
@@ -429,3 +429,6 @@ document.addEventListener('visibilitychange', () => {
 });
 
 start();
+
+// Safari su iPhone applica lo stato :active (bottone premuto) solo se la pagina ascolta i tocchi
+document.addEventListener('touchstart', () => {}, { passive: true });

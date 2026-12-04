@@ -1,5 +1,5 @@
 /* Sempre scuro, a prescindere dal tema del dispositivo.
-   Colori come MTG Arena: arancione = azione principale (Giochi), blu = secondaria (Strappi). */
+   Colori come MTG Arena: arancione = azione principale (Casti), blu = secondaria (Scarti). */
 :root {
   --bg: #0b0202;
   --surface: rgb(22 8 8 / 0.78);

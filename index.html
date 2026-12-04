@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- fase di test: niente risultati sui motori di ricerca. Da togliere al lancio. -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Ogni giorno 6 carte di Magic: indovina se hanno mai fatto top 8 in un torneo Standard ufficiale. La giochi o la strappi?">
-  <title>La Giochi o la Strappi DAILY</title>
+  <meta name="description" content="Ogni giorno 6 carte di Magic: indovina se hanno mai fatto top 8 in un torneo Standard ufficiale. La casti o la scarti?">
+  <title>La Casti o la Scarti DAILY</title>
   <meta name="theme-color" content="#0b0202">
 
   <!-- icone -->
@@ -17,21 +17,21 @@
 
   <!-- anteprima quando si condivide il link (WhatsApp, Telegram, social): servono indirizzi assoluti -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="La Giochi o la Strappi DAILY">
-  <meta property="og:title" content="La Giochi o la Strappi DAILY">
-  <meta property="og:description" content="Ogni giorno 6 carte di Magic: indovina se hanno mai fatto top 8 in un torneo Standard ufficiale. La giochi o la strappi?">
+  <meta property="og:site_name" content="La Casti o la Scarti DAILY">
+  <meta property="og:title" content="La Casti o la Scarti DAILY">
+  <meta property="og:description" content="Ogni giorno 6 carte di Magic: indovina se hanno mai fatto top 8 in un torneo Standard ufficiale. La casti o la scarti?">
   <meta property="og:url" content="https://biddue.github.io/GoSd/">
   <meta property="og:image" content="https://biddue.github.io/GoSd/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Logo La Giochi o la Strappi DAILY">
+  <meta property="og:image:alt" content="Logo La Casti o la Scarti DAILY">
   <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <main id="app" class="app">
     <header class="top">
-      <h1 class="title"><img class="logo" src="./logo.webp" width="720" height="154" alt="La giochi o la strappi? Daily"></h1>
+      <h1 class="title"><img class="logo" src="./logo.webp" width="720" height="160" alt="La casti o la scarti? Daily"></h1>
       <p class="date" id="date"></p>
     </header>
 
@@ -63,8 +63,8 @@
       <div class="controls">
         <div class="gs-box" id="message" aria-live="polite"></div>
         <div class="choices gs-choices" role="group" aria-label="La tua scelta">
-          <button type="button" class="gs-btn gs-strappi" id="btn-strap" aria-pressed="false">Strappi</button>
-          <button type="button" class="gs-btn gs-giochi" id="btn-play" aria-pressed="false">Giochi</button>
+          <button type="button" class="gs-btn gs-strappi" id="btn-strap" aria-pressed="false">Scarti</button>
+          <button type="button" class="gs-btn gs-giochi" id="btn-play" aria-pressed="false">Casti</button>
         </div>
         <button type="button" class="gs-btn gs-confirm" id="btn-action" disabled>Conferma</button>
       </div>
@@ -90,18 +90,18 @@
 
   <dialog id="welcome" class="info" tabindex="-1" aria-labelledby="welcome-title">
     <h2 id="welcome-title">Ciao!</h2>
-    <p>La Giochi o la Strappi DAILY è un gioco ispirato all’omonimo format di <a href="https://youtube.com/playlist?list=PLkntpbFszah51py5upZ6K5HkxoHNnAFEr" target="_blank" rel="noopener noreferrer">Delmo</a>.</p>
-    <p>Ogni giorno vengono selezionate 6 carte di Magic. Per ognuna devi indovinare <strong>se abbia mai fatto top&nbsp;8 in un torneo Standard ufficiale di Wizards of the Coast</strong>: se pensi di sì la giochi, altrimenti la strappi.</p>
+    <p>La Casti o la Scarti DAILY è un gioco ispirato al format ‘La Giochi o La Strappi’ di <a href="https://youtube.com/playlist?list=PLkntpbFszah51py5upZ6K5HkxoHNnAFEr" target="_blank" rel="noopener noreferrer">Delmo</a>.</p>
+    <p>Ogni giorno vengono selezionate 6 carte di Magic. Per ognuna devi indovinare <strong>se abbia mai fatto top&nbsp;8 in un torneo Standard ufficiale di Wizards of the Coast</strong>: se pensi di sì la casti, altrimenti la scarti.</p>
     <form method="dialog" class="dialog-actions"><button class="gs-btn gs-giochi dialog-btn">OK</button></form>
   </dialog>
 
   <dialog id="info" class="info" tabindex="-1" aria-labelledby="info-title">
     <h2 id="info-title">Info e Crediti</h2>
-    <p>La Giochi o la Strappi DAILY è un gioco ispirato all’omonimo format di <a href="https://youtube.com/playlist?list=PLkntpbFszah51py5upZ6K5HkxoHNnAFEr" target="_blank" rel="noopener noreferrer">Delmo</a>.</p>
-    <p>Ogni giorno vengono selezionate 6 carte di Magic. Per ognuna devi indovinare <strong>se abbia mai fatto top&nbsp;8 in un torneo Standard ufficiale di Wizards of the Coast</strong>: se pensi di sì la giochi, altrimenti la strappi.</p>
+    <p>La Casti o la Scarti DAILY è un gioco ispirato al format ‘La Giochi o La Strappi’ di <a href="https://youtube.com/playlist?list=PLkntpbFszah51py5upZ6K5HkxoHNnAFEr" target="_blank" rel="noopener noreferrer">Delmo</a>.</p>
+    <p>Ogni giorno vengono selezionate 6 carte di Magic. Per ognuna devi indovinare <strong>se abbia mai fatto top&nbsp;8 in un torneo Standard ufficiale di Wizards of the Coast</strong>: se pensi di sì la casti, altrimenti la scarti.</p>
     <p>Conta anche la sideboard. I tornei considerati sono quelli di rilievo: Mondiali, Pro Tour, Grand Prix, Campionati nazionali, Regional Championship e principali eventi online. Le carte cambiano a mezzanotte, ora italiana.</p>
     <p class="legal"><strong>Privacy:</strong> niente cookie, account o statistiche. I tuoi progressi restano solo nel tuo browser. Il sito è ospitato da GitHub e le immagini delle carte arrivano da Scryfall: come per qualsiasi sito, i loro server vedono il tuo indirizzo IP.</p>
-    <p class="legal">La Giochi o la Strappi DAILY è un progetto gratuito e senza scopo di lucro. È contenuto non ufficiale creato da fan, consentito dalla Fan Content Policy. Non è approvato né sponsorizzato da Wizards of the Coast. Parti dei materiali usati sono proprietà di Wizards of the Coast. ©Wizards of the Coast LLC. Immagini delle carte da <a href="https://scryfall.com" target="_blank" rel="noopener noreferrer">Scryfall</a>, dati dei tornei da <a href="https://www.mtgtop8.com" target="_blank" rel="noopener noreferrer">MTGTop8</a>.</p>
+    <p class="legal">La Casti o la Scarti DAILY è un progetto gratuito e senza scopo di lucro. È contenuto non ufficiale creato da fan, consentito dalla Fan Content Policy. Non è approvato né sponsorizzato da Wizards of the Coast. Parti dei materiali usati sono proprietà di Wizards of the Coast. ©Wizards of the Coast LLC. Immagini delle carte da <a href="https://scryfall.com" target="_blank" rel="noopener noreferrer">Scryfall</a>, dati dei tornei da <a href="https://www.mtgtop8.com" target="_blank" rel="noopener noreferrer">MTGTop8</a>.</p>
     <form method="dialog" class="dialog-actions"><button class="gs-btn gs-giochi dialog-btn">Chiudi</button></form>
   </dialog>
 
