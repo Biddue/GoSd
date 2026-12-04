@@ -436,6 +436,8 @@ function openZoom() {
   copy.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
   copy.querySelector('.card-zoom')?.remove();
   copy.querySelector('.card')?.classList.remove('turning', 'loading');
+  // prima di confermare lo zoom mostra la carta intera, anche se è selezionato Scarti
+  if (!state.revealed) copy.classList.remove('is-torn');
   el.zoomBox.classList.toggle('landscape', el.cardWrap.classList.contains('landscape'));
   el.zoomBox.replaceChildren(copy);
   openDialog(el.zoom);
