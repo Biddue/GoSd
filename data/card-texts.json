@@ -3,6 +3,14 @@
   "pro": "Ha un costo di mana contenuto e può generare vantaggio carte attaccando.",
   "contro": "Ha statistiche contenute e senza evasione fatica a superare i bloccanti."
  },
+ "0038e74a-b950-47ff-8853-dba6a3b31091": {
+  "pro": "È flessibile: copia un artefatto, una creatura o entrambi.",
+  "contro": "Ha un costo elevato ed è dipendente dai bersagli in campo."
+ },
+ "004584f8-fd89-4a3e-9782-c117dbe1532b": {
+  "pro": "Indebolisce tutti gli attaccanti in modo permanente.",
+  "contro": "Colpisce anche le proprie creature e non ha impatto se non si viene attaccati."
+ },
  "00876e98-d062-4a12-85e6-86a2b20cf867": {
   "pro": "Ha travolgere e anche dal cimitero lo concede alle proprie creature.",
   "contro": "L'effetto dal cimitero richiede di controllare una Foresta."
@@ -47,6 +55,14 @@
   "pro": "Costa un mana e infligge danni quando attaccano le Lucertole.",
   "contro": "È dipendente dalle Lucertole e cresce lentamente."
  },
+ "03259490-a789-4f96-8c5b-b410425bdd02": {
+  "pro": "Offre due corpi e può tornare dal cimitero.",
+  "contro": "Ha statistiche contenute e il ritorno richiede di scartare due carte."
+ },
+ "03c35670-84ac-4825-b395-cefb76ceb89a": {
+  "pro": "Rimuove una creatura avversaria a basso costo.",
+  "contro": "Funziona solo su creature economiche e può lasciare un 3/3 all'avversario."
+ },
  "03fe19bb-8e22-4030-8299-2ddd2d5a7eb2": {
   "pro": "Trasforma le creature sacrificate in guadagno di vita.",
   "contro": "Genera solo mana incolore e l'abilità richiede altro mana e una creatura."
@@ -55,6 +71,10 @@
   "pro": "Ha forza elevata per due mana e può impedire a una creatura di bloccarlo.",
   "contro": "Ha costituzione bassa e le abilità richiedono mana extra a ogni utilizzo."
  },
+ "04cf02dc-f053-414e-87d8-1537f25bcbf4": {
+  "pro": "Non costa mana e genera tre mana dopo qualche turno.",
+  "contro": "Richiede tre turni di attesa e non ha impatto sul board."
+ },
  "04e2afbe-0c08-42bc-93e6-662066a958bf": {
   "pro": "Distrugge tutte le creature e può eliminare ogni copia di una carta avversaria.",
   "contro": "Distrugge anche le proprie creature e l'effetto extra richiede un cimitero ricco."
@@ -62,6 +82,10 @@
  "04f2c320-dfcc-440a-9e24-3c2083d74e7c": {
   "pro": "Trasforma le creature con segnalini in fonti di mana di qualsiasi colore.",
   "contro": "Ha poca fedeltà e la sua unica abilità attivata ne consuma."
+ },
+ "0501af1f-c67c-4cb1-aced-4be426c83316": {
+  "pro": "Ha statistiche elevate, attacco improvviso e travolgere.",
+  "contro": "Si indebolisce a ogni turno se non si sacrificano creature."
  },
  "056770e2-8ab7-424d-a2d8-7be6d6cc73f1": {
   "pro": "Ha raggiungere e all'ingresso può distruggere una creatura volante.",
@@ -87,6 +111,14 @@
   "pro": "Ha volare e può infliggere ripetutamente danni a qualsiasi bersaglio.",
   "contro": "Costa sette mana con doppio rosso."
  },
+ "07b222d7-24f2-4994-9004-ff6672ebe161": {
+  "pro": "Può eliminare due creature piccole e rimpiazza se stessa.",
+  "contro": "Richiede due colori e infligge pochi danni in totale."
+ },
+ "07bc407e-7ba1-45aa-a562-0597ebe56044": {
+  "pro": "Distrugge un artefatto o una creatura a ogni attivazione.",
+  "contro": "Dopo ogni attivazione passa sotto il controllo dell'avversario."
+ },
  "07d0bd24-7731-4abb-9dc6-912aa17943f2": {
   "pro": "Duplica una propria creatura e può tornare in mano per riusarne gli effetti d'ingresso.",
   "contro": "È dipendente dalla presenza di proprie creature da copiare."
@@ -99,13 +131,25 @@
   "pro": "Ha volare e quando muore recupera un altro artefatto dal cimitero.",
   "contro": "Ha statistiche minime per il suo costo di mana."
  },
+ "08dd393f-12d8-4801-882c-6d76009b4f12": {
+  "pro": "Neutralizza le magie che bersagliano chi la gioca e può copiarle.",
+  "contro": "Agisce solo su istantanei e stregonerie che bersagliano il giocatore."
+ },
  "09071f5f-c9cb-43a9-b41d-faf6caf3beff": {
   "pro": "Genera vantaggio carte e lifegain con una creatura che colpisce l'avversario.",
   "contro": "Come aura espone al vantaggio carte avversario se la creatura viene rimossa."
  },
+ "09a1ab1b-d9f0-4a2a-a448-3190f85006e4": {
+  "pro": "Trasforma le terre in un esercito a sorpresa.",
+  "contro": "L'effetto dura un turno ed espone le terre alle rimozioni."
+ },
  "09a70ae8-3859-4a09-901d-dce063fa3b5f": {
   "pro": "Può distruggere una terra non base avversaria.",
   "contro": "Genera solo mana incolore e per distruggere va sacrificata."
+ },
+ "09dd85aa-47bc-4713-a9b9-8b52ff2285ed": {
+  "pro": "Offre fixing tra Foresta e Isola e alimenta il cimitero.",
+  "contro": "Costa punti vita e una terra in meno nei primi turni."
  },
  "09ff28b1-b6c9-48e6-b12e-2f0e644f709f": {
   "pro": "Costa un mana e si può rilanciare dal cimitero finché si controlla uno Zombie.",
@@ -151,6 +195,10 @@
   "pro": "Potenzia in modo permanente tutte le proprie creature.",
   "contro": "È dipendente dalle creature in campo e ha velocità di stregoneria."
  },
+ "0c1d5e6b-f6b6-4dc6-9bc1-3cc00b78da36": {
+  "pro": "Spazza il board e svuota il grimorio avversario delle creature.",
+  "contro": "Ha un costo elevato e colpisce anche le proprie creature."
+ },
  "0c3d86b6-5dcd-4016-9b4a-d4f66b1e963f": {
   "pro": "Genera vantaggio sul board riportando in campo una creatura dal cimitero.",
   "contro": "Richiede tre colori e una creatura adatta nel proprio cimitero."
@@ -175,6 +223,10 @@
   "pro": "Può resettare il board e rallentare lo sviluppo di mana avversario.",
   "contro": "Colpisce anche le proprie terre e creature, richiedendo un mazzo costruito attorno."
  },
+ "0dd0e91a-d16b-4718-8d11-1a3fcf8e0753": {
+  "pro": "Fa guadagnare vita e lascia un token quando lascia il campo.",
+  "contro": "Ha una costituzione contenuta per il suo costo di mana."
+ },
  "0dddf5a9-fdf3-49e5-8103-a8cfd62f55c6": {
   "pro": "Offre un bloccante incolore che lascia una carta quando viene sacrificato.",
   "contro": "Ha statistiche contenute per il suo costo di mana."
@@ -190,6 +242,10 @@
  "0eff910a-712d-4652-8b3b-9eddf63eb891": {
   "pro": "Permette di lanciare gratis una magia economica o di copiare una magia dal cimitero.",
   "contro": "È dipendente da istantanei e stregonerie nel mazzo per generare valore."
+ },
+ "0f264e5b-264e-4e97-9a8d-8ae1d6a286ce": {
+  "pro": "È flessibile: neutralizza una magia o distrugge una creatura a basso costo.",
+  "contro": "È dipendente da quante carte ha l'avversario nel cimitero."
  },
  "0f98e055-ab61-4314-aae8-9d3c19f66acf": {
   "pro": "Può generare vantaggio carte nei mazzi ricchi di carte neve.",
@@ -214,6 +270,10 @@
  "1080c5b5-6651-4c6a-93e6-099fbe389e26": {
   "pro": "Offre una rimozione flessibile e in seguito una creatura con lifelink.",
   "contro": "La rimozione costa punti vita e richiede doppio nero."
+ },
+ "10991b1a-7dd3-4fbf-a4c8-200dc62fc605": {
+  "pro": "Concede un combattimento extra e si può riusare dal cimitero.",
+  "contro": "Ha un costo di mana elevato ed è dipendente dalle creature in campo."
  },
  "10d13ff6-c4d0-4753-8939-a8a90f0e92bb": {
   "pro": "Riduce di due il costo degli Eldrazi incolori e può cercare una creatura incolore.",
@@ -243,6 +303,10 @@
   "pro": "Offre due modalità: un trucco da combattimento economico o danni con lifegain.",
   "contro": "La metà più incisiva costa quattro mana e richiede entrambi i colori."
  },
+ "131a7475-0b9e-46eb-9ade-fef1b9820184": {
+  "pro": "Ha statistiche enormi e blocca gli attacchi della maggior parte delle creature.",
+  "contro": "Ha un costo molto elevato con triplo blu."
+ },
  "136c9ecb-59b4-4ef6-bcb2-7b8d3df3ee75": {
   "pro": "Ha statistiche enormi, volare, travolgere e può cercare carte nel grimorio.",
   "contro": "Costa otto mana, di cui tre neri."
@@ -251,6 +315,10 @@
   "pro": "Blocca efficacemente e può riportare i propri punti vita a 13.",
   "contro": "Ha forza nulla e non contribuisce agli attacchi."
  },
+ "13a4f88b-6832-43a1-b4fa-c1ee60560bad": {
+  "pro": "Rimuove un permanente e protegge le proprie creature dalle rimozioni.",
+  "contro": "Richiede due colori e ha un costo di mana elevato."
+ },
  "143d3fcf-2152-4911-b95a-d23b91662f33": {
   "pro": "Protegge una creatura dalle rimozioni avversarie per un solo mana.",
   "contro": "Non protegge dalle rimozioni di massa e dagli effetti senza bersaglio."
@@ -258,6 +326,10 @@
  "14af3ec5-d90a-4560-a70a-8645765f1253": {
   "pro": "Il doppio attacco raddoppia sia i danni sia i segnalini veleno inflitti.",
   "contro": "Ha statistiche minime ed è vulnerabile a qualsiasi rimozione."
+ },
+ "1521f26b-9972-4e95-9e14-3ccbb078a1c8": {
+  "pro": "Potenzia una creatura bianca o indebolisce un'altra creatura.",
+  "contro": "Come aura espone al vantaggio carte avversario."
  },
  "153a4c11-e75f-46d7-b684-17d500ea13e6": {
   "pro": "Non può essere neutralizzato e ha protezione dal blu.",
@@ -287,9 +359,17 @@
   "pro": "Può ridurre la forza di un attaccante o salvare una creatura dai danni.",
   "contro": "Richiede molto mana per effetti rilevanti e non rimuove creature."
  },
+ "16dfd80a-9847-45b8-954f-2af9b7cfa21d": {
+  "pro": "Blocca a basso costo e quando muore lascia un volante 3/3.",
+  "contro": "Non può attaccare e ha bisogno di morire per avere impatto."
+ },
  "16f61f69-cdde-4b6c-b855-c74db9038ceb": {
   "pro": "Può tappare creature o neutralizzare abilità attivate.",
   "contro": "Ogni attivazione richiede tre mana."
+ },
+ "1816eede-c5bd-49df-958f-a3af64cb2932": {
+  "pro": "Genera un 5/5 a ogni terra giocata e infligge danni quando gli Elementali muoiono.",
+  "contro": "Ha un costo molto elevato e richiede due colori con doppio mana."
  },
  "183891b0-b5ec-47f4-8d09-b9d3cfc4e7f1": {
   "pro": "Ha buone statistiche e converte i permanenti superflui in pescate.",
@@ -303,6 +383,10 @@
   "pro": "Ha vigilanza e buone statistiche e può recuperare terre se si è indietro nello sviluppo.",
   "contro": "La ricerca funziona solo se l'avversario controlla più terre ed è dipendente dalle Pianure."
  },
+ "18f22960-87ec-43cd-82ea-ec5cabf49ad3": {
+  "pro": "È incolore e accelera i mazzi ricchi di artefatti.",
+  "contro": "Ha statistiche contenute e la riduzione vale solo per gli artefatti."
+ },
  "1915a311-209b-4628-8122-af3055a78fed": {
   "pro": "Ha volare e ogni guadagno di punti vita fa perdere vita a ogni avversario.",
   "contro": "È dipendente da effetti di lifegain e richiede due colori."
@@ -314,6 +398,10 @@
  "194e2563-c0bf-4151-bbb0-0d626130b055": {
   "pro": "Torna in campo dal cimitero se è l'unica creatura presente lì.",
   "contro": "Il ritorno è dipendente da un cimitero senza altre creature e il doppio nero pesa sul costo."
+ },
+ "19d6a20b-4641-4c79-ae70-ed1ad5085472": {
+  "pro": "Ha evasione, attacco improvviso, rapidità e cresce combattendo.",
+  "contro": "Ha una costituzione contenuta e il doppio nero limita i mazzi multicolore."
  },
  "1a20e805-c80b-4710-917b-706d29ec395e": {
   "pro": "Costa un mana, ha volare e può impedire all'avversario di lanciare magie non creatura.",
@@ -331,6 +419,14 @@
   "pro": "Genera vantaggio carte costante, a costo minore con più tipi di terre base.",
   "contro": "Costa cinque mana e senza tipi di terre diversi l'attivazione resta costosa."
  },
+ "1bc44216-4e06-4f66-89b7-5c327004604e": {
+  "pro": "Nei mazzi con molte Montagne infligge danni a ogni terra giocata.",
+  "contro": "Entra tappata ed è dipendente da molte Montagne."
+ },
+ "1bc7c38b-9571-4395-be90-922f92816987": {
+  "pro": "Trova una creatura, alimenta il cimitero e si può riusare con flashback.",
+  "contro": "Il flashback richiede un secondo colore."
+ },
  "1c63c4ca-5d5a-4ab9-af0d-ed1254b581cc": {
   "pro": "Ha statistiche elevate per il suo costo di mana.",
   "contro": "Quando muore dà all'avversario due Tesori, accelerandone lo sviluppo."
@@ -343,6 +439,10 @@
   "pro": "Ha molte keyword e protezione dal rosso e dal verde.",
   "contro": "Costa otto mana e richiede tre colori."
  },
+ "1ca97394-4e8c-4698-bea1-554f9b10927b": {
+  "pro": "Genera vantaggio carte e trasforma le creature in altre più costose.",
+  "contro": "Ha un costo elevato ed è dipendente dalle creature nel mazzo."
+ },
  "1daba4f6-2a7d-426a-97d1-0298a7100c45": {
   "pro": "Permette di riutilizzare le abilità di ingresso delle proprie creature.",
   "contro": "L'abilità costa quattro mana e il riutilizzo richiede di rilanciare la creatura."
@@ -350,6 +450,10 @@
  "1db76752-31ed-4a16-986a-d0852ba7d812": {
   "pro": "Ha raggiungere e genera token quando infligge danno da combattimento a un giocatore.",
   "contro": "Ha costituzione bassa per il suo costo e senza evasione fatica a colpire il giocatore."
+ },
+ "1dcbd583-3388-4b34-a7cd-131648aa6abd": {
+  "pro": "Rallenta molto lo sviluppo del mana avversario.",
+  "contro": "Colpisce anche chi lo gioca e non ha impatto sul board."
  },
  "1e3c1920-7bf5-44f9-b1ff-b17d6420e69b": {
   "pro": "Ha vigilanza e trasforma ogni attacco in un bonus 4/4 indistruttibile per un'altra creatura.",
@@ -363,6 +467,10 @@
   "pro": "Ha volare e riduce a 1/1 di base tutte le altre creature.",
   "contro": "Colpisce anche le proprie creature e richiede molto mana bianco o blu."
  },
+ "1f938353-9081-4dc1-b8e7-d18ece038bd4": {
+  "pro": "Protegge una creatura o ne distrugge una grande a basso costo.",
+  "contro": "La rimozione funziona solo sulle creature con costituzione elevata."
+ },
  "1f9797e2-7ebb-41f9-9199-e9ee575eefd3": {
   "pro": "Potenzia tutte le proprie creature quando attacca, utile negli assalti di gruppo.",
   "contro": "Ha statistiche contenute per il suo costo di mana."
@@ -375,6 +483,10 @@
  "20347559-95a9-4689-bb79-c5bb3809b719": {
   "pro": "Accelera già dal primo turno e fornisce mana nero in un mazzo verde.",
   "contro": "Ogni attivazione costa un punto vita ed è vulnerabile alle rimozioni."
+ },
+ "20393369-fdee-45ea-8584-451f38b1c002": {
+  "pro": "Neutralizza qualsiasi magia e può riciclare un permanente con effetto d'ingresso.",
+  "contro": "Richiede di far tornare in mano un proprio permanente."
  },
  "204f9afe-c20b-4933-b5cd-aa572784762a": {
   "pro": "Dà +3/+3 e travolgere a tutte le proprie creature.",
@@ -412,9 +524,21 @@
   "pro": "Può infliggere ripetutamente danni o segnalini veleno a qualsiasi bersaglio.",
   "contro": "Ha statistiche minime per quattro mana e ogni attivazione richiede altro mana."
  },
+ "22504fd0-0353-4ef0-baf4-4b7be28d1a66": {
+  "pro": "Costa un solo mana e può rimuovere una creatura o dare vantaggio carte.",
+  "contro": "Il risultato dipende dalla carta esiliata."
+ },
  "22ba474e-f6e6-450d-a4cf-0739f0b51079": {
   "pro": "Penalizza pesantemente le magie lanciate fuori dal proprio turno.",
   "contro": "Colpisce anche le proprie risposte durante il turno avversario."
+ },
+ "2343ebff-edf4-4132-ad9e-7800f8014072": {
+  "pro": "Distrugge un artefatto e si può ciclare quando non serve.",
+  "contro": "Ha un impatto limitato contro mazzi senza artefatti."
+ },
+ "23467047-6dba-4498-b783-1ebc4f74b8c2": {
+  "pro": "Genera due mana a ogni turno.",
+  "contro": "Genera solo mana incolore e infligge danni a chi la usa."
  },
  "23ef92b0-2298-4e8d-bf64-46d096c84a9d": {
   "pro": "Ha statistiche elevate ed evasione, e protegge dai danni diretti.",
@@ -460,6 +584,10 @@
   "pro": "Scala con il mana investito e distribuisce segnalini a tutte le altre creature.",
   "contro": "Si indebolisce a ogni utilizzo e richiede altre creature per generare valore."
  },
+ "251cee41-30f5-4bba-93cd-31493a5ea051": {
+  "pro": "Ha una buona costituzione e punisce con veleno chi le infligge danni.",
+  "contro": "Ha forza contenuta ed è dipendente dalle strategie infect."
+ },
  "25597913-aa17-4e3b-a4e9-371ce1459160": {
   "pro": "Con il kicker pesca tre carte ed entra come volante con costituzione elevata.",
   "contro": "Senza kicker scarta tre carte, mentre con il kicker costa sette mana."
@@ -480,6 +608,14 @@
   "pro": "Recupera un permanente dal cimitero e crea un Indizio per pescare più avanti.",
   "contro": "Non ha impatto immediato sul board e l'Indizio richiede altro mana."
  },
+ "26e75f0b-3a02-4989-8429-b6276e98ac33": {
+  "pro": "Distrugge un attaccante e costa un solo mana se attacca una creatura sola.",
+  "contro": "Non colpisce le creature con volare né quelle che non attaccano."
+ },
+ "26f8626a-ce64-450c-bda5-833df2fbb4fb": {
+  "pro": "È flessibile: protegge, rimuove o riporta in campo una creatura.",
+  "contro": "Richiede due colori e la rimozione costa punti vita."
+ },
  "27599eff-19df-48e2-9a1e-0c087f42a075": {
   "pro": "Rende difficile bloccare l'intero schieramento nei turni d'ingresso degli Alleati.",
   "contro": "È dipendente dagli Alleati per riattivare l'effetto."
@@ -492,6 +628,10 @@
   "pro": "Ha buone statistiche ed evasione, e fa tornare le proprie creature senza volare.",
   "contro": "Non protegge le creature che hanno già volare né quelle esiliate."
  },
+ "28df85d6-e13a-4178-a361-7015afd316ca": {
+  "pro": "Fa guadagnare vita a ogni turno e poi drena molta vita.",
+  "contro": "È lento e la trasformazione richiede molti punti vita in più."
+ },
  "2912d93d-ed51-41ef-b64f-3cb6581c09e5": {
   "pro": "Può neutralizzare una magia gratis esiliando una carta blu dello stesso costo.",
   "contro": "Neutralizza solo magie con il costo di mana esatto scelto."
@@ -503,6 +643,10 @@
  "29423a9a-31a6-4605-8b49-a75895038a3a": {
   "pro": "Entrando macina tre carte e può eliminare una creatura avversaria.",
   "contro": "La forza della rimozione è dipendente dalle carte presenti nel cimitero."
+ },
+ "2a93236d-f182-4826-8112-4048bb3cbaf9": {
+  "pro": "Ha buone statistiche e cresce a ogni punto vita guadagnato.",
+  "contro": "È dipendente dagli effetti di guadagno di punti vita."
  },
  "2ae71e86-4400-4a30-9077-4d57a43e7395": {
   "pro": "Ogni Elementale che entra fa pescare una carta o mettere in campo una terra.",
@@ -527,6 +671,14 @@
  "2b7c4dab-e432-4b34-b058-3cec5c0d72df": {
   "pro": "Crea un esercito di Soldati e, con X almeno 5, distrugge tutte le altre creature.",
   "contro": "Ha velocità di stregoneria e per spazzare il board richiede sette mana."
+ },
+ "2ba16e4d-2de7-4906-801a-4ba2b90b5050": {
+  "pro": "Ha statistiche elevate e può schivare le rimozioni sacrificando creature.",
+  "contro": "Richiede due colori con doppio mana di ciascuno."
+ },
+ "2baf2ee6-e290-4a2b-89a0-0e725edde06d": {
+  "pro": "Genera due corpi in una sola carta.",
+  "contro": "Ha un costo di mana elevato per due creature dalle statistiche contenute."
  },
  "2bdd9ca3-542a-43c0-9831-c6add23890d6": {
   "pro": "Può spostarsi su un'altra creatura per darle attacco improvviso.",
@@ -588,6 +740,10 @@
   "pro": "Genera vantaggio carte nei mazzi con molte creature dalle statistiche pari.",
   "contro": "Non ha impatto sul board ed è dipendente dalla composizione del mazzo."
  },
+ "2f796869-7350-4886-b210-cb5b9cb3e78a": {
+  "pro": "Ha buone statistiche e può potenziare tutti gli attaccanti.",
+  "contro": "Il potenziamento consuma il Cibo e il doppio verde limita i multicolore."
+ },
  "2ffb38ec-5852-4e91-85a5-cfccd1f23556": {
   "pro": "Costa poco e fa crescere la creatura equipaggiata a ogni morte sul campo.",
   "contro": "È dipendente da artefatti e creature che finiscono nel cimitero."
@@ -603,6 +759,10 @@
  "314a5c76-1a68-433b-a383-1834400254a8": {
   "pro": "Scala con il mana, colpisce qualsiasi bersaglio ed esilia le creature uccise.",
   "contro": "Ha velocità di stregoneria e richiede molto mana per danni elevati."
+ },
+ "32083c9f-04c6-4b6f-9e24-cc8f3cae3e3e": {
+  "pro": "Ha hexproof e cresce con ogni Foresta in campo.",
+  "contro": "È dipendente dalle Foreste e richiede molte terre per diventare grande."
  },
  "32249228-e300-4865-b977-5e1f285d02f2": {
   "pro": "Neutralizza qualsiasi creatura togliendole abilità e statistiche.",
@@ -624,6 +784,14 @@
   "pro": "Ha evasione e fa crescere le proprie creature che colpiscono l'avversario.",
   "contro": "Ha un costo di mana elevato e richiede triplo nero."
  },
+ "33c722cf-b4bf-431f-aefd-ee96241a7fbf": {
+  "pro": "Permette di rigiocare le terre dal cimitero.",
+  "contro": "Non ha impatto sul board ed è dipendente dalle terre nel cimitero."
+ },
+ "3405c8a9-a8d6-4b45-9b64-94141076603b": {
+  "pro": "Genera vantaggio carte nei mazzi che giocano nel turno avversario.",
+  "contro": "Ha statistiche contenute e pesca al massimo una carta per turno."
+ },
  "340bbe8b-e987-4c3e-ab4e-9dee63e57d4f": {
   "pro": "Copia la creatura o l'artefatto migliore in campo e il mana phyrexiano lo apre a ogni mazzo.",
   "contro": "È dipendente da ciò che c'è in campo e, essendo anche artefatto, è esposto a più rimozioni."
@@ -635,6 +803,10 @@
  "3437d504-bf62-4c27-b15f-f6330182ff7e": {
   "pro": "Con sei terre permette a tutte le proprie terre di produrre mana di qualsiasi colore.",
   "contro": "Entra tappata e, finché non si controllano sei terre, genera solo mana verde."
+ },
+ "34a2fc4c-ab56-4ecd-95d9-04316046843c": {
+  "pro": "Scala con il mana e può tappare o stappare molti permanenti.",
+  "contro": "L'effetto è temporaneo e il doppio blu limita i mazzi multicolore."
  },
  "34d90f98-7af5-4c67-8fb3-620237d94d14": {
   "pro": "Può neutralizzare una magia a sorpresa quando viene girato.",
@@ -652,6 +824,10 @@
   "pro": "Cresce rapidamente nei mazzi neri o verdi fino a diventare una creatura 6/6 con avvizzire.",
   "contro": "Entra in campo molto piccola ed è dipendente dalle magie lanciate per crescere."
  },
+ "364b3231-c0e7-45a8-90b9-a1cdb584dd7c": {
+  "pro": "Costa un solo mana e poi genera mana e rimpiazza se stesso.",
+  "contro": "Richiede altro mana per l'attivazione e non ha impatto sul board."
+ },
  "369c3b6c-6715-4b6a-89d2-e7542400ba8f": {
   "pro": "Genera ogni turno una creatura 3/3 finché c'è mana disponibile.",
   "contro": "Costa cinque mana e ogni Centauro ne richiede altri quattro."
@@ -663,6 +839,10 @@
  "375ea10b-da68-4c66-b3eb-f5113c09ea4b": {
   "pro": "È imbloccabile contro chi controlla Montagne e ha protezione dal bianco.",
   "contro": "L'evasione e la protezione sono dipendenti dal mazzo avversario."
+ },
+ "37733e29-3ade-4bfd-89c9-efd13b548a53": {
+  "pro": "Genera un token a ogni magia Cavaliere lanciata.",
+  "contro": "È dipendente dalla presenza di molti Cavalieri nel mazzo."
  },
  "3776d11b-18fb-4451-a8f8-bda4c7c23776": {
   "pro": "Fa scartare carte all'avversario a ogni turno.",
@@ -692,9 +872,21 @@
   "pro": "Ha tocco letale e all'ingresso esilia una carta dalla mano avversaria.",
   "contro": "Se lascia il campo, l'avversario riceve una creatura proporzionata alla carta."
  },
+ "3a38d2d1-c4ff-4088-b1df-5feb9602ee2e": {
+  "pro": "Converte le proprie creature in danni e si stappa spesso.",
+  "contro": "Richiede di sacrificare creature per un danno contenuto."
+ },
  "3a6f886b-2043-47e9-9c0f-f7913a6fa67d": {
   "pro": "Ha paura e pesca una carta ogni volta che infligge danni.",
   "contro": "Ha forza bassa e richiede due colori."
+ },
+ "3a869ec0-c3ea-49a8-8586-d7e54e62a734": {
+  "pro": "Costa un solo mana e trasforma il mana in eccesso in crescita permanente.",
+  "contro": "Come aura espone al vantaggio carte avversario."
+ },
+ "3ac01298-e45b-4ea0-8379-2074279716a4": {
+  "pro": "Spazza le creature grandi a basso costo.",
+  "contro": "È inefficace contro le creature piccole."
  },
  "3b1f1a57-d83a-443f-b190-03df63d2bfe6": {
   "pro": "Spazza via le creature piccole senza volare.",
@@ -708,9 +900,17 @@
   "pro": "Genera un token a ogni turno o rimuove una creatura tappata.",
   "contro": "Entra con pochi segnalini fedeltà e il -2 colpisce solo creature tappate."
  },
+ "3c067dbb-934b-4ebb-a656-8541349a4b2a": {
+  "pro": "È incolore e copia le magie mirate su di sé.",
+  "contro": "Ha statistiche contenute ed è dipendente da magie che la bersagliano."
+ },
  "3c18113f-8d1e-4c63-a759-8cfc94e90876": {
   "pro": "Prosciuga l'avversario per due turni e poi crea una creatura di grandi dimensioni.",
   "contro": "La creatura finale infligge danni a chi la crea, pari alle sue dimensioni."
+ },
+ "3c5e269e-1baa-4b40-8e0f-1763ac85dc6b": {
+  "pro": "Protegge una creatura e può tornare in mano vincendo il clash.",
+  "contro": "Il ritorno è casuale e l'effetto dura solo un turno."
  },
  "3c756eda-4fc1-4766-99be-32d8c9f35262": {
   "pro": "Costa poco e potenzia ogni turno una creatura leggendaria.",
@@ -728,9 +928,21 @@
   "pro": "Genera Tesori e potenzia gli altri Nani nei mazzi tribali.",
   "contro": "Ha costituzione bassa ed è dipendente dalla presenza di altri Nani."
  },
+ "3d416f83-32b8-4dad-8e4d-3acd182bbe44": {
+  "pro": "Una volta girata ruba temporaneamente le creature avversarie.",
+  "contro": "È dipendente dalle magie Spirito e Arcane per girarsi."
+ },
  "3d50266f-5a2f-4a48-ab15-87e733624fd4": {
   "pro": "Pesca una carta e rende la creatura impossibile da bloccare o danneggiare per le creature.",
   "contro": "Non protegge da magie e rimozioni che non sono creature."
+ },
+ "3d92f2e6-27df-4329-b552-cf905f7616ba": {
+  "pro": "Resetta tutti i permanenti non terra in campo.",
+  "contro": "Ha un costo elevato e colpisce anche i propri permanenti."
+ },
+ "3e39224c-72ce-4ecc-aa17-12c071ea1f3e": {
+  "pro": "Rimuove un artefatto o un incantesimo senza possibilità di risposta.",
+  "contro": "Ha un impatto limitato contro mazzi senza artefatti o incantesimi."
  },
  "3ec1ccd7-4970-4032-be7a-9e76ca6a139e": {
   "pro": "Fa scartare ripetutamente carte all'avversario o lo costringe a pagare vita.",
@@ -739,6 +951,10 @@
  "3ee41993-9d14-43a8-bf92-433c4f3aab01": {
   "pro": "Permette di cercare fino a tre copie di una creatura in campo.",
   "contro": "Richiede una creatura bersaglio e non agisce sul board."
+ },
+ "3f404fe4-4335-4dcc-ba90-78246c4b880b": {
+  "pro": "Rimuove un attaccante o un bloccante a un mana, esiliandolo.",
+  "contro": "Funziona solo durante il combattimento."
  },
  "3f9a797b-85e7-474e-aefe-7e2ec08fc5b7": {
   "pro": "Distribuisce segnalini +1/+1 a ogni turno e l'ultimate dà volare alle proprie creature.",
@@ -751,6 +967,10 @@
  "3fd8ba0c-75ec-43ea-8706-f71e6cf1d236": {
   "pro": "Filtra la mano e in seguito torna come un 4/4 che pesca quattro carte.",
   "contro": "Ha statistiche contenute e l'eternalize richiede molto mana."
+ },
+ "40601061-1b25-4db8-8b99-33324ce945cf": {
+  "pro": "Potenzia molto una creatura a velocità istantaneo.",
+  "contro": "Costa punti vita e ha un costo di mana elevato."
  },
  "4162e60f-9d70-4b8c-a838-df57b83c208d": {
   "pro": "Ha flash ed evasione e punisce l'avversario a ogni altra Fata.",
@@ -780,9 +1000,17 @@
   "pro": "Può dimezzare i punti vita avversari e costa meno sacrificando creature.",
   "contro": "Senza sacrifici costa otto mana e non ha keyword."
  },
+ "4245ee98-2d4c-49d1-8d07-80760cae2bf9": {
+  "pro": "Resetta tutti i permanenti non terra e può costare poco con il miracolo.",
+  "contro": "Colpisce anche i propri permanenti e il miracolo è casuale."
+ },
  "42d7ec93-0943-43e2-9b65-b7edc3349410": {
   "pro": "Ha volare e statistiche elevate per tre mana, e genera Tesori.",
   "contro": "Per attaccare richiede di controllare almeno quattro artefatti."
+ },
+ "4345c359-b9d6-43c8-997f-e00746e6e318": {
+  "pro": "Scala con il mana e può mettere gratis un altro permanente in campo.",
+  "contro": "Il permanente extra dipende dalle carte rivelate."
  },
  "43e0dbaf-3c81-47e2-b0c2-364f7ac7295f": {
   "pro": "Può distribuire segnalini -1/-1 sulle creature avversarie, eliminando quelle piccole.",
@@ -848,9 +1076,17 @@
   "pro": "Genera valore crescente e permette di lanciare gratis magie dal grimorio.",
   "contro": "È dipendente da molti permanenti finiti al cimitero per accumulare energia."
  },
+ "47cd98e2-0eaf-4292-a840-c5e8d035c83c": {
+  "pro": "Contro gli attacchi di massa diventa economica e crea un bloccante enorme.",
+  "contro": "Il token dura poco ed è inefficace se l'avversario attacca con poche creature."
+ },
  "481fb71a-11b9-462e-a4da-ca35ffd1bd22": {
   "pro": "Può essere rilanciato dal cimitero o dall'esilio, resistendo alle rimozioni.",
   "contro": "Ha statistiche contenute e non offre valore aggiuntivo all'ingresso."
+ },
+ "4854f836-2247-43c3-adbc-1d1ee5eaf120": {
+  "pro": "Ha statistiche elevate, evasione e può costare molto poco.",
+  "contro": "Senza molte terre avversarie ha un costo di mana molto elevato."
  },
  "490af644-2e85-49c7-af63-d5f0a9babff8": {
   "pro": "Può neutralizzare a ogni turno i danni da combattimento di una creatura.",
@@ -868,6 +1104,14 @@
   "pro": "È flessibile: può spazzare le creature piccole, filtrare la mano o creare un drago.",
   "contro": "Il primo capitolo infligge danni anche alle proprie creature."
  },
+ "49479778-c4c0-43ba-a7b7-45f00d067462": {
+  "pro": "Cerca i Cancelli e offre una condizione di vittoria alternativa.",
+  "contro": "Entra tappata, genera solo mana incolore e la vittoria richiede dieci Cancelli."
+ },
+ "4a080242-412d-4968-ad57-2667dab977f5": {
+  "pro": "Protegge una creatura o riattiva i suoi effetti d'ingresso.",
+  "contro": "Può rimuovere una creatura avversaria solo per un turno."
+ },
  "4a7b89b2-5fe9-4d39-9d42-3ca78bcf6d40": {
   "pro": "Riduce drasticamente le terre avversarie, colpendo soprattutto le non base.",
   "contro": "Colpisce anche le proprie terre e ha velocità di stregoneria."
@@ -875,6 +1119,10 @@
  "4a83c2fa-f2d2-4b86-8407-4269f127936d": {
   "pro": "Azzera il board e può generare una pescata.",
   "contro": "Distrugge anche le proprie creature e la pescata può favorire l'avversario."
+ },
+ "4a85cd7e-625b-4043-b7f1-999def26eb36": {
+  "pro": "Rallenta le creature avversarie a ogni turno.",
+  "contro": "L'avversario può pagare per ignorarlo e richiede mana a ogni turno."
  },
  "4ac9116f-36bc-4d71-b696-d6ee064e1d58": {
   "pro": "Incolore, ha forza elevata per il suo costo e può entrare in qualsiasi mazzo.",
@@ -888,9 +1136,17 @@
   "pro": "Può cercare un artefatto e metterlo direttamente in campo.",
   "contro": "È dipendente dalla presenza di molti artefatti nel mazzo."
  },
+ "4b78222f-6973-42a3-987e-eb8cc8fd6c76": {
+  "pro": "Ha statistiche molto elevate e travolgere a basso costo.",
+  "contro": "Qualsiasi giocatore può rimandarlo in cima al grimorio sacrificando una terra."
+ },
  "4b8bf64b-4800-45ff-81c6-2857f34999b5": {
   "pro": "Cresce con le terre in campo e nel cimitero e può tornare in mano.",
   "contro": "Ha un costo elevato e per tornare richiede di far rimbalzare due terre."
+ },
+ "4baa8f05-1ef8-4770-8c66-ef5f0f02a717": {
+  "pro": "Ha evasione e può reindirizzare le magie mirate su altre creature.",
+  "contro": "Ha un costo di mana elevato per la sua costituzione."
  },
  "4baf3db8-6f35-4101-9b21-15f4384c249a": {
   "pro": "Ruba qualsiasi creatura avversaria.",
@@ -960,6 +1216,14 @@
   "pro": "All'ingresso può cercare una Lezione, Saga o Santuario e potenzia le creature.",
   "contro": "È dipendente da Lezioni, Saghe e Santuari nel mazzo."
  },
+ "4e9b878b-80a2-433b-941b-92d854e83d58": {
+  "pro": "Ha forza elevata, travolgere e torna in mano quando muore.",
+  "contro": "Il triplo verde ne rende difficile l'uso nei mazzi multicolore."
+ },
+ "4ec0b64d-c793-47a6-9c26-9ad4d9e9c182": {
+  "pro": "Interagisce con il cimitero e genera Indizi a ogni attacco.",
+  "contro": "Ha statistiche contenute e la copia è dipendente dalle carte esiliate."
+ },
  "4f484927-0e8e-493d-93bc-ed190965dad9": {
   "pro": "Può diventare un'Aura che rafforza una creatura e la rende artefatto.",
   "contro": "Ha statistiche contenute e trasformarsi in Aura richiede mana e la tappa."
@@ -967,6 +1231,10 @@
  "4f8c5fd7-f280-4b0c-bb84-6ff9b258c50f": {
   "pro": "Converte carte superflue in punti vita contro i mazzi aggro.",
   "contro": "Ogni attivazione comporta la perdita di una carta dalla mano."
+ },
+ "4fb00dbe-1f82-4ba6-b18c-97e816d10d3a": {
+  "pro": "Genera mana di ogni colore e rafforza un tipo di creatura.",
+  "contro": "Ha un impatto contenuto senza molte creature dello stesso tipo."
  },
  "4fb83127-00cf-4ce7-aedf-cb0b2740c66f": {
   "pro": "Ha rapidità e con impeto dà rapidità e forza a tutte le proprie creature.",
@@ -1008,6 +1276,10 @@
   "pro": "Ha volare e, quando muore, prende il controllo di una creatura.",
   "contro": "Costa sei mana e il suo effetto si attiva solo alla morte."
  },
+ "5268518e-7631-4149-8eea-c2475b9b14df": {
+  "pro": "Scala con il mana e può spazzare il board con precisione.",
+  "contro": "Colpisce anche le proprie creature e richiede due colori."
+ },
  "5268f772-5b42-4b5b-9e57-c32c662a42f3": {
   "pro": "Ha un costo minimo e può crescere fino a ottenere volare e cautela.",
   "contro": "Richiede di tappare tre permanenti a ogni attivazione."
@@ -1019,6 +1291,10 @@
  "53d6113d-acdb-4754-9641-f7991a96c7b9": {
   "pro": "Offre una protezione ripetibile senza occupare spazio tra le magie.",
   "contro": "Genera solo mana incolore e la rigenerazione richiede mana verde."
+ },
+ "54175132-2c44-4749-8dfd-d08dcc63e4b3": {
+  "pro": "Offre una creatura evasiva a un mana e un potenziamento flessibile.",
+  "contro": "Ha statistiche contenute ed è dipendente dalle magie non creatura."
  },
  "541c6564-ec39-4b14-8c02-dd6a5d122ed3": {
   "pro": "Permette di tappare una creatura a ogni turno senza spendere mana.",
@@ -1056,6 +1332,10 @@
   "pro": "Può eliminare una creatura piccola o dare un forte bonus di forza a una propria creatura.",
   "contro": "Contro creature con costituzione elevata non basta a eliminarle."
  },
+ "55a59d01-b2cf-4c17-89c5-ce8312a85740": {
+  "pro": "Ha buone statistiche e molte abilità che si adattano al combattimento.",
+  "contro": "Le abilità richiedono molto mana per esprimersi pienamente."
+ },
  "55c71732-6ba1-401d-8759-4d64dae22133": {
   "pro": "Permette di neutralizzare ripetutamente tutte le copie di una magia scelta.",
   "contro": "Richiede di conoscere il mazzo avversario e di tenere mana blu disponibile."
@@ -1072,9 +1352,25 @@
   "pro": "Trasforma il grimorio in una scorta di creature e artefatti da pescare.",
   "contro": "La carta recuperata è casuale e ogni attivazione costa quattro mana."
  },
+ "57d02dc8-e22e-4874-9f02-490a2528a28f": {
+  "pro": "Ha evasione e può resettare permanenti a ogni attacco.",
+  "contro": "Richiede due colori e gli effetti migliori sono dipendenti dagli equipaggiamenti."
+ },
+ "581c2fb6-fcce-42c1-b198-1f8d62e862b1": {
+  "pro": "Ha doppio attacco e lo concede a un altro Guerriero.",
+  "contro": "Ha una costituzione contenuta ed è dipendente dai Guerrieri."
+ },
+ "5881aac2-4f31-45cb-bdb5-64a29ec23316": {
+  "pro": "Ha evasione e ruba una creatura avversaria finché resta in campo.",
+  "contro": "Ha una costituzione contenuta e rimuoverlo restituisce la creatura."
+ },
  "58d7b8b3-ac47-4805-8259-4ba8e70d7dc3": {
   "pro": "Offre una rimozione scalabile che potenzia anche una propria creatura.",
   "contro": "Richiede una propria creatura in campo e ha velocità di stregoneria."
+ },
+ "59322432-591a-4e8d-aff5-12ca1feb1028": {
+  "pro": "Rimuove una creatura entrando in campo e genera Tesori.",
+  "contro": "Ha un costo di mana elevato e richiede creature per l'equipaggio."
  },
  "5966c464-5f63-4c71-9317-e2ca79da5aba": {
   "pro": "A lungo termine trasforma ogni pescata in una ricerca nel grimorio.",
@@ -1104,6 +1400,10 @@
   "pro": "Può distruggere più permanenti di tipo diverso con una sola magia.",
   "contro": "Costa sei mana con un doppio requisito di mana nero e verde."
  },
+ "5c780dda-ee76-482a-a610-53c321c4fdec": {
+  "pro": "Genera token con legame vitale e può rubare creature e planeswalker.",
+  "contro": "Richiede due colori e ha una fedeltà iniziale contenuta."
+ },
  "5cfd73ab-8509-4e4b-9704-68d8dad3b301": {
   "pro": "Può annullare qualsiasi magia o abilità in pila terminando il turno.",
   "contro": "Ha un costo elevato nel turno avversario e non agisce sul board."
@@ -1123,6 +1423,10 @@
  "5f2b3ea8-99ee-47a4-8a1c-4b27478d524c": {
   "pro": "È una terra che, nelle fasi avanzate, offre anche una grande creatura.",
   "contro": "Entra tappata e l'avventura richiede molto mana."
+ },
+ "5f56a303-b3da-41df-a959-7823a87ee60c": {
+  "pro": "Scala con il mana e genera un grande vantaggio carte.",
+  "contro": "Ha un costo doppio per X e non ha impatto sul board."
  },
  "5fa3cc1a-09ee-4152-8c50-ea719510fc20": {
   "pro": "È incolore e indebolisce in modo permanente una creatura a ogni attivazione.",
@@ -1144,9 +1448,17 @@
   "pro": "Ha buone statistiche e aumenta i danni delle creature di quattro tipi diversi.",
   "contro": "È dipendente dalla presenza di creature dei tipi indicati."
  },
+ "608cc65c-f99a-4ca3-be24-190d2556b411": {
+  "pro": "Ha una costituzione elevata e può crescere per bloccare.",
+  "contro": "Non può attaccare e il potenziamento richiede mana blu."
+ },
  "60d640a4-032b-4279-ac75-8f200ca776fb": {
   "pro": "Permette di lanciare qualsiasi magia a velocità istantaneo.",
   "contro": "Non agisce sul board e ha un costo elevato per un effetto indiretto."
+ },
+ "60dabe9e-4872-4aec-9e8e-35358b3b7dd5": {
+  "pro": "Ha cautela e protegge gli Umani da un tipo di creatura.",
+  "contro": "È dipendente dagli Umani e la protezione copre un solo tipo."
  },
  "61105cb5-d7a1-4021-a006-dd1b947dfa68": {
   "pro": "Punisce ogni magia creatura avversaria.",
@@ -1180,6 +1492,10 @@
   "pro": "Ha volare e cautela e può generare vantaggio carte con Angeli, Demoni e Draghi.",
   "contro": "Richiede una mana base a tre colori ed è dipendente dai tipi di creatura nel mazzo."
  },
+ "63398c02-6fb1-481d-9d9f-81063532fbc0": {
+  "pro": "Offre fixing tra nero e rosso e entra spesso stappata.",
+  "contro": "Entra tappata senza Palude o Montagna in campo."
+ },
  "636a9364-54a6-4f67-ad96-731646e8bde7": {
   "pro": "Ha buone statistiche per due mana e potenzia gli altri Guerrieri.",
   "contro": "Richiede due colori e il bonus è dipendente dalla presenza di altri Guerrieri."
@@ -1199,6 +1515,14 @@
  "63c1ac21-e3d8-40c2-8c09-3f31c52992ef": {
   "pro": "Può distruggere qualsiasi tipo di permanente a basso costo.",
   "contro": "Ha velocità di stregoneria e richiede una mana base a due colori."
+ },
+ "64219e17-1302-4a43-85d2-8a6214448890": {
+  "pro": "Crea subito una minaccia e in seguito offre una ricerca di qualsiasi carta.",
+  "contro": "La ricerca richiede di perdere lo Scheletro e altro mana."
+ },
+ "64720167-b88b-47f7-bfc1-d5e005c9fd68": {
+  "pro": "Ha rapidità e può trasformarsi in un lupo mannaro più grande.",
+  "contro": "La trasformazione è dipendente dal ritmo di gioco di entrambi i giocatori."
  },
  "64ad5657-78e9-4f34-8877-18c4f51fff9a": {
   "pro": "Ha rapidità e trasforma gli scarti in danni e filtraggio.",
@@ -1240,13 +1564,25 @@
   "pro": "Nei mazzi multicolore cerca e lancia gratis una magia dal grimorio.",
   "contro": "È dipendente da molti colori di mana per cercare magie rilevanti."
  },
+ "67791323-bf21-4c72-bf57-32197d3d5775": {
+  "pro": "Genera token volanti sia in vita sia quando muore.",
+  "contro": "Ha un costo molto elevato e l'abilità consuma altre creature."
+ },
  "679480aa-f9ad-4a6c-bd79-db9f9f75433d": {
   "pro": "Genera valore immediato rimbalzando un permanente e potenzia una creatura.",
   "contro": "Il costo di equipaggiamento è elevato rispetto al bonus."
  },
+ "680a8e14-053f-4cde-a060-e1b36873cf14": {
+  "pro": "Filtra le pescate per due turni e poi potenzia una creatura.",
+  "contro": "Richiede tre colori e l'ultimo capitolo è dipendente dalle magie non creatura."
+ },
  "68f330ca-8279-46c5-900d-a9b443676104": {
   "pro": "Neutralizza le magie lanciate dal cimitero e rimpiazza se stessa.",
   "contro": "È inefficace contro mazzi che non lanciano magie dal cimitero."
+ },
+ "69288566-3015-45de-b391-6fe079865f0c": {
+  "pro": "Rimuove più creature temporaneamente e genera pescate.",
+  "contro": "Ha un costo elevato e i proprietari possono rilanciare le creature."
  },
  "692babfa-9b74-415e-a560-abae4ccb006b": {
   "pro": "Spazza le creature piccole e permette di lanciare gratis una magia economica.",
@@ -1304,6 +1640,10 @@
   "pro": "Combina il recupero di una creatura dal cimitero e una rimozione in un'unica magia.",
   "contro": "Richiede nel proprio cimitero una creatura con costituzione adeguata."
  },
+ "6c3df703-e96a-4ee4-b449-b8e1e3460bd3": {
+  "pro": "Ha statistiche elevate, drena vita ed evita le rimozioni a velocità stregoneria.",
+  "contro": "Richiede due colori con doppio mana di ciascuno."
+ },
  "6d19e2bb-2e5f-4e55-bb86-de01ea35263d": {
   "pro": "Ha un costo minimo e genera pescate extra nei mazzi con clash.",
   "contro": "È dipendente da altre carte con clash e dalla vittoria del confronto."
@@ -1311,6 +1651,10 @@
  "6d56aeb1-0a50-46b6-abdb-cd6575a98dc3": {
   "pro": "Toglie la carta migliore dal grimorio avversario e permette di giocarla.",
   "contro": "Ha velocità di stregoneria e il doppio nero pesa sulla mana base."
+ },
+ "6db5f1a7-4cd8-42e2-a5d8-1603206ad0cc": {
+  "pro": "Rimuove una creatura tappata mettendola in cima al grimorio avversario.",
+  "contro": "Richiede due colori e funziona solo su creature tappate."
  },
  "6df620b8-1e54-4f63-8556-12c75e5679af": {
   "pro": "Neutralizza magie non creatura a basso costo e infligge perdita di vita.",
@@ -1340,6 +1684,10 @@
   "pro": "Ha evasione e può convertire il mana rosso in eccesso in danni.",
   "contro": "Ha statistiche base contenute e potenziarlo troppo comporta il sacrificio."
  },
+ "70f3d545-d114-485d-8d8b-4a93b2393c41": {
+  "pro": "Genera un grande vantaggio carte.",
+  "contro": "Costa punti vita e non ha impatto sul board."
+ },
  "712e3479-722c-40a1-9b61-d5bdde93042b": {
   "pro": "Con delirium diventa una ricerca di qualsiasi carta a basso costo.",
   "contro": "Senza delirium cerca solo Demoni, quindi richiede un mazzo che lo supporti."
@@ -1364,9 +1712,21 @@
   "pro": "Ha volare e legame vitale e rafforza le proprie creature con le magie mirate.",
   "contro": "Ha forza bassa ed è dipendente da magie che bersagliano creature."
  },
+ "72897780-094d-4a21-8b1c-419a9defd2fb": {
+  "pro": "Genera un grande vantaggio carte.",
+  "contro": "Ha un costo elevato e non ha impatto sul board."
+ },
+ "72cb5dcd-9b24-435c-921a-3766108374c4": {
+  "pro": "Può cercare una creatura incolore costosa nei mazzi ramp.",
+  "contro": "Genera solo mana incolore ed è dipendente dalle magie incolori costose."
+ },
  "72deedab-7c17-4505-aeca-4bc8596d80a5": {
   "pro": "Ogni creatura che entra pesca una carta o riceve due segnalini.",
   "contro": "Il triplo mana verde ne rende difficile l'utilizzo nei mazzi multicolore."
+ },
+ "72e2b883-a284-4ab6-8174-1ca289141a49": {
+  "pro": "Recupera un istantaneo o una stregoneria dal cimitero.",
+  "contro": "Non ha impatto sul board ed è dipendente dalle magie nel cimitero."
  },
  "73089a39-a2f6-4aa2-a058-e6551475153d": {
   "pro": "Trasforma ogni guadagno di punti vita in perdita di vita per l'avversario.",
@@ -1384,6 +1744,10 @@
   "pro": "Raddoppia la pressione offensiva di tutte le proprie creature.",
   "contro": "Il quadruplo mana verde ne rende difficile l'utilizzo nei mazzi multicolore."
  },
+ "73413bd5-8c40-4d45-8f05-c20c39ee4017": {
+  "pro": "Ha tocco letale e potenzia le creature in arrivo.",
+  "contro": "Ha forza contenuta e il potenziamento costa punti vita."
+ },
  "7351fca5-8672-4ba3-a015-bd4b6b289efc": {
   "pro": "Costringe tutti ad attaccare, poi dà mana e infligge 5 danni a ogni avversario.",
   "contro": "Costa cinque mana e i suoi effetti si distribuiscono su più turni."
@@ -1391,6 +1755,10 @@
  "73a63c92-6dce-4804-bcd4-3fcc942cf270": {
   "pro": "Ha buone statistiche e accelera il mana con una terra stappata.",
   "contro": "Richiede verde e blu e Foreste o Isole base nel mazzo."
+ },
+ "73f6619c-9d92-434e-9f06-52e0ff15cb5e": {
+  "pro": "Diventa una creatura grande con rapidità a ogni ciclo.",
+  "contro": "È dipendente dalle carte con ciclo e dura solo un turno."
  },
  "7417bc73-a75a-4c3a-88d2-17b43e225c2c": {
   "pro": "Fornisce +3/+3 e può raddoppiare i punti vita a ogni colpo andato a segno.",
@@ -1416,6 +1784,10 @@
   "pro": "Può diventare grande sacrificando creature, utile nelle strategie sacrifice.",
   "contro": "Costa cinque mana per statistiche contenute ed è dipendente da altre creature."
  },
+ "76678885-3674-443d-b9a2-2a460cf6aac0": {
+  "pro": "Raddoppia gli effetti d'ingresso di artefatti e creature.",
+  "contro": "Non ha impatto sul board ed è dipendente dagli effetti d'ingresso."
+ },
  "76d6d4cc-607f-4a33-a964-a38b5dbfe710": {
   "pro": "Converte le pescate in danni diretti, utili per chiudere la partita.",
   "contro": "Rinunciare alle pescate riduce le risorse per il resto della partita."
@@ -1440,9 +1812,17 @@
   "pro": "Con doppio attacco cresce rapidamente a ogni colpo andato a segno.",
   "contro": "Ha statistiche iniziali minime ed è vulnerabile alle rimozioni."
  },
+ "77636154-962f-4ca8-85e7-c0c9c0c3cd2d": {
+  "pro": "Rimbalza due creature a velocità istantaneo.",
+  "contro": "Ha un costo di mana elevato per un effetto temporaneo."
+ },
  "7790bd6c-75e2-4abd-87ab-e1c15f1d53ab": {
   "pro": "Diventa 6/3 in attacco e 3/6 in difesa, adattandosi a entrambe le fasi.",
   "contro": "Costa cinque mana in due colori e non ha evasione."
+ },
+ "77a43c24-398f-42c6-a0d3-b28b33a0ce12": {
+  "pro": "Può essere lanciata gratis per vincere un combattimento.",
+  "contro": "L'effetto è temporaneo e la versione gratuita costa una carta in più."
  },
  "77ae7caa-e180-4efb-9348-ab389364b186": {
   "pro": "Offre un corpo volante e cerca nel grimorio una creatura artefatto.",
@@ -1487,6 +1867,10 @@
  "7a3e6e84-a8c2-472d-99fb-7cd14850b5ce": {
   "pro": "Punisce l'avversario quando ha poche carte in mano.",
   "contro": "Ha un impatto limitato contro mazzi che mantengono la mano piena."
+ },
+ "7a756cd1-29a8-4edf-bb74-fbb5b4020022": {
+  "pro": "Rallenta molto i mazzi basati sugli artefatti.",
+  "contro": "Colpisce anche i propri artefatti ed è inefficace contro chi non ne usa."
  },
  "7a8bfc6b-0a24-42ad-a2c5-ac8d29d4c1b9": {
   "pro": "Può rendere difficili da bloccare e dare rapidità a più creature nei mazzi neri.",
@@ -1535,6 +1919,10 @@
  "7c779721-cd1b-4696-9ae9-68ccc284ed2a": {
   "pro": "Fa tornare in mano tutte le creature attaccanti, facendo perdere tempo all'avversario.",
   "contro": "È utile solo durante il combattimento avversario e non genera vantaggio carte."
+ },
+ "7cb9e29f-835f-4155-a2a5-4b778866c773": {
+  "pro": "Può lanciare gratis una carta nascosta nei mazzi con creature grandi.",
+  "contro": "Entra tappata e la condizione richiede molta forza in campo."
  },
  "7cd7102d-6413-4f46-9434-9130aefa2f88": {
   "pro": "Con metalcraft è immune a gran parte delle rimozioni colorate.",
@@ -1592,6 +1980,10 @@
   "pro": "Rimuove un Muro al costo di un solo mana.",
   "contro": "È inefficace contro mazzi senza Muri."
  },
+ "8074afbf-190b-4a24-b939-cc559bdffe38": {
+  "pro": "Genera token con raggiungere e minaccia e li converte in pescate.",
+  "contro": "Ha un costo elevato e richiede carte nel cimitero da esiliare."
+ },
  "80bc56a9-40e0-48da-ae86-190e39c8a4a3": {
   "pro": "Copia per due mana l'artefatto migliore in campo.",
   "contro": "È dipendente dagli artefatti in campo ed è esposto anche alle rimozioni di incantesimi."
@@ -1628,6 +2020,10 @@
   "pro": "Ha travolgere, sceglie tra rapidità o segnalino e protegge sé stesso e chi lo gioca.",
   "contro": "La protezione funziona solo durante il proprio turno e richiede due colori."
  },
+ "82c583ab-8158-4074-a3ff-b7a05ecc8ab1": {
+  "pro": "Ha buone statistiche e non può essere neutralizzato.",
+  "contro": "Ha un costo di mana elevato per un effetto difensivo contenuto."
+ },
  "8331f281-819b-4a0b-bad7-bd86dbedb877": {
   "pro": "Dà un bonus enorme a velocità istantanea, utile per vincere un combattimento.",
   "contro": "Costa quattro mana, non offre protezione e l'effetto dura un solo turno."
@@ -1635,6 +2031,10 @@
  "8331fcd2-b91d-45eb-8361-74aa73e4ff69": {
   "pro": "Ha evasione e può far crescere le altre creature volanti.",
   "contro": "Ha un costo di mana elevato per le sue statistiche."
+ },
+ "8419d1d5-bb0e-4a2d-bb6f-67957d035dde": {
+  "pro": "Genera vantaggio carte e drena vita nei turni successivi.",
+  "contro": "Richiede tre colori e i capitoli finali sono dipendenti dalle creature."
  },
  "8429ba6a-6c06-4a83-a6ee-023b64b825f8": {
   "pro": "Ha rapidità, combatte una creatura entrando e cura i danni subiti in precedenza.",
@@ -1647,6 +2047,10 @@
  "8499b3ec-9a61-47a4-a880-e8230b41c81b": {
   "pro": "Ha buone statistiche e può tornare dal cimitero nelle strategie di reanimate.",
   "contro": "Richiede due colori e per tornare in campo è dipendente da altre creature dal cimitero."
+ },
+ "853c6cc0-ed2b-4d65-add1-2449ade8cf68": {
+  "pro": "Cerca qualsiasi permanente e lo mette in campo.",
+  "contro": "Ha un costo molto elevato tra lancio e attivazione."
  },
  "85bac6ad-b63a-4068-a813-ad685966e171": {
   "pro": "Può resettare artefatti e incantesimi avversari in un colpo solo.",
@@ -1684,6 +2088,10 @@
   "pro": "Prende il controllo di una creatura avversaria con forza contenuta.",
   "contro": "Non trattiene in modo stabile le creature con forza 4 o superiore."
  },
+ "87fca901-678d-4c9a-be4a-9dce2a53074b": {
+  "pro": "Offre due effetti di combattimento: pescate e scarti a ogni colpo.",
+  "contro": "È dipendente dalle creature in campo e dal riuscire a colpire l'avversario."
+ },
  "8856d849-dad8-41b8-8212-bb839f2b359c": {
   "pro": "Nei mazzi multicolore può tappare più volte le creature avversarie.",
   "contro": "È dipendente dal numero di colori di mana usati per lanciarlo."
@@ -1692,6 +2100,10 @@
   "pro": "Entrando può combattere una creatura avversaria, offrendo una rimozione su un corpo 4/4.",
   "contro": "Costa sei mana e il combattimento non basta contro creature con costituzione superiore a 4."
  },
+ "88b076a4-46ff-4a41-95a5-2821f4d8944d": {
+  "pro": "Ha lampo e concede doppio attacco a sorpresa.",
+  "contro": "Il bonus permanente è contenuto per il costo di equipaggiamento."
+ },
  "88d42e0e-3921-4873-a53b-146220341f76": {
   "pro": "Erode ogni turno sempre più permanenti e carte in mano di tutti i giocatori.",
   "contro": "Colpisce anche le proprie risorse e l'effetto cresce a ogni mantenimento."
@@ -1699,6 +2111,10 @@
  "894015d5-ee78-45df-8d37-53df963c59a6": {
   "pro": "Protegge una creatura per un mana e si rigioca gratis al turno dopo.",
   "contro": "Protegge da un solo colore e non agisce contro gli effetti globali."
+ },
+ "89c5dec1-cefe-4ce3-a9df-b5cb9fa73b35": {
+  "pro": "Rimuove una creatura e genera vantaggio carte in base alla sua forza.",
+  "contro": "Ha un costo elevato e l'avversario sceglie quale creatura sacrificare."
  },
  "8b21146d-3e92-46e7-b5d9-8240fba5088e": {
   "pro": "Trasforma le terre in creature e può potenziare tutto il board per chiudere la partita.",
@@ -1728,6 +2144,10 @@
   "pro": "Ha lifelink e può crescere rapidamente se si controllano più Saghe.",
   "contro": "È dipendente dalle Saghe in campo e rimuovere segnalini ne ritarda i capitoli."
  },
+ "8d4d70c4-0490-4239-ac8f-dd1d1a008f08": {
+  "pro": "Ha buone statistiche e protezione dal nero a basso costo.",
+  "contro": "Richiede di consumare il cimitero ogni turno per restare in campo."
+ },
  "8da0599a-8f63-4dba-857f-b4e10b7191b6": {
   "pro": "Ha minaccia e prosciuga l'avversario per ogni Scoiattolo, Pipistrello, Lucertola e Ratto.",
   "contro": "Ha forza bassa ed è dipendente dalla presenza di altre creature dei tipi richiesti."
@@ -1743,6 +2163,22 @@
  "8de8027b-072a-474b-b76b-dc49c417cc55": {
   "pro": "Riporta in campo tutti i propri permanenti leggendari dal cimitero.",
   "contro": "Richiede di controllare una leggendaria e permanenti leggendari nel cimitero."
+ },
+ "8e04a5e0-e22c-430b-a39a-c9f38e16ea86": {
+  "pro": "Ha lampo e cautela e può proteggere le proprie creature dalle rimozioni.",
+  "contro": "Ha una costituzione contenuta e il doppio bianco limita i mazzi multicolore."
+ },
+ "8e7b079d-9ede-421c-bd2b-f9a5126a8e6f": {
+  "pro": "Genera due token entrando e altri a ogni attacco.",
+  "contro": "L'equipaggio richiede molta forza in campo."
+ },
+ "8e862a8e-7954-43ad-9bc0-09ce7b9859f0": {
+  "pro": "Protegge più creature in un colpo a velocità istantaneo.",
+  "contro": "Può proteggere anche le creature avversarie dello stesso colore."
+ },
+ "8ebb6fe0-3ed1-4cc9-bcb1-5317de199efc": {
+  "pro": "Neutralizza abilità attivate e innescate a basso costo.",
+  "contro": "Ha un impatto limitato contro mazzi senza abilità rilevanti."
  },
  "8ec03b88-8d3a-4a32-8b7c-7da59b0c03d0": {
   "pro": "Fornisce un enorme incremento delle statistiche a basso costo di lancio.",
@@ -1763,6 +2199,10 @@
  "90514aa5-84b6-4be7-b6d0-b05529c97140": {
   "pro": "Ha volare, statistiche elevate e se colpisce lancia gratis fino a sei magie.",
   "contro": "Quando colpisce sacrifica tutti gli altri propri permanenti e scarta la mano."
+ },
+ "90865918-2f9a-4ab6-a881-e86f61a527cc": {
+  "pro": "Neutralizza un istantaneo blu e rimpiazza se stessa.",
+  "contro": "È inefficace contro mazzi senza istantanei blu."
  },
  "910036e7-ae27-4adb-a314-d9760bce1eb0": {
   "pro": "Genera vantaggio carte a ogni turno in cui si stappa.",
@@ -1796,6 +2236,10 @@
   "pro": "Cerca un'altra Stanza e offre una condizione di vittoria alternativa.",
   "contro": "È dipendente da un mazzo ricco di Stanze diverse."
  },
+ "92bac34e-2045-4331-842f-185711c1ac56": {
+  "pro": "Potenzia una creatura senza occupare spazio tra le magie.",
+  "contro": "Genera solo mana incolore e l'attivazione richiede due colori."
+ },
  "92c470c9-1373-4f3a-9805-5e9613874793": {
   "pro": "Ha volare, buona costituzione e fa scrutare 3 a ogni attacco.",
   "contro": "Proteggerlo con anti-malocchio costa una carta e lo tappa."
@@ -1815,6 +2259,10 @@
  "9410ae41-b6db-47c6-ae0a-4e33aad1d3ce": {
   "pro": "Offre un corpo in campo e una risposta pronta ad artefatti e incantesimi.",
   "contro": "Per usare l'abilità va sacrificato e richiede altri due mana."
+ },
+ "941350ba-30e2-4549-865f-ca1bd7626782": {
+  "pro": "Ha statistiche molto elevate ed evasione per il suo costo di mana.",
+  "contro": "Esilia tutto il proprio grimorio, lasciando solo le carte del cimitero."
  },
  "94a7dcef-d1c1-4ffa-869e-b911e84ed66c": {
   "pro": "All'ingresso dà un segnalino e in attacco potenzia le creature con segnalini.",
@@ -1848,6 +2296,10 @@
   "pro": "È incolore, ha buone statistiche e si può sacrificare per infliggere un danno.",
   "contro": "L'eco richiede di pagare di nuovo tre mana al turno successivo."
  },
+ "963f2848-15bd-441b-a55c-635f53b7b63f": {
+  "pro": "Offre una minaccia volante senza occupare spazio tra le magie.",
+  "contro": "Genera solo mana incolore e l'attivazione è costosa."
+ },
  "9651d197-a408-4665-a292-58d5471f4ffc": {
   "pro": "Offre quattro modalità combinabili a velocità istantaneo.",
   "contro": "Ha un costo di mana elevato e la copia richiede un Elementale in campo."
@@ -1876,6 +2328,10 @@
   "pro": "Ha buone statistiche e rimbalza le creature più piccole quando attacca.",
   "contro": "Ha un costo di mana elevato e richiede doppio blu."
  },
+ "980a0d4d-b070-46c1-be8d-31bdda0d1c33": {
+  "pro": "Ha buona forza e altera la mano avversaria a ogni colpo.",
+  "contro": "L'avversario non perde carte, ma le cambia a caso."
+ },
  "98d68954-bffe-460e-ab83-6a4bbb59cc13": {
   "pro": "Può eliminare ripetutamente le creature con forza pari o superiore alla costituzione.",
   "contro": "L'attivazione costa quattro mana e non agisce sulle creature con forza bassa."
@@ -1883,6 +2339,14 @@
  "992df446-75a1-4174-9fde-9a912d332172": {
   "pro": "Costa un mana e può infliggere danni ripetuti a qualsiasi bersaglio.",
   "contro": "Il danno è casuale ed è dipendente dalle carte che si hanno in mano."
+ },
+ "999ece12-0f1f-4b20-a600-b7f1a584bbb4": {
+  "pro": "Ha cautela e prolifera entrando in campo.",
+  "contro": "Richiede due colori e il proliferare è dipendente dai segnalini."
+ },
+ "99d4d99d-cf56-45aa-aa39-a250695612f2": {
+  "pro": "Offre turni extra a basso costo.",
+  "contro": "Richiede di saltare un turno per ogni turno extra."
  },
  "99eaac39-28d4-4af7-984b-f75fd37902ed": {
   "pro": "Trova una creatura e, se economica, la mette subito in campo con rapidità.",
@@ -1896,6 +2360,10 @@
   "pro": "Permette di cercare una carta specifica nel grimorio per un mana.",
   "contro": "Esilia molte carte del grimorio e può perdere altre copie utili."
  },
+ "9a345a67-0c6c-4f6f-b3c9-d525199cdbfa": {
+  "pro": "Rimuove una creatura a basso costo, e più è grande meglio funziona.",
+  "contro": "È inefficace contro le creature con forza bassa e costituzione alta."
+ },
  "9a9bc316-9652-46d9-9448-57b8902f5d6f": {
   "pro": "Permette di vedere la mano avversaria e rimuovere una minaccia costosa.",
   "contro": "Non può prendere le magie economiche."
@@ -1904,13 +2372,29 @@
   "pro": "Con i kicker può far scartare due carte o distruggere un incantesimo.",
   "contro": "Per gli effetti migliori richiede mana nero o verde oltre al rosso."
  },
+ "9ae669dd-7e60-4649-b96e-35da28be641a": {
+  "pro": "Ha evasione, cresce e pesca a ogni sacrificio.",
+  "contro": "Richiede tre colori e sacrifica permanenti a ogni attacco."
+ },
  "9b0af3ad-1b4d-4480-af91-fe9baee5d1c5": {
   "pro": "Ha buone statistiche e può generare pescate nei mazzi lifegain.",
   "contro": "È dipendente dall'ingresso di più permanenti per pescare."
  },
+ "9b22cc97-003f-4227-acdc-7a0857674b67": {
+  "pro": "Sposta un equipaggiamento a velocità istantaneo e a basso costo.",
+  "contro": "È dipendente dagli equipaggiamenti in campo."
+ },
+ "9b2cdbed-c733-409b-b0e4-2c8960c25111": {
+  "pro": "Rende le proprie creature di ogni tipo e genera mutaforma.",
+  "contro": "Non ha impatto immediato ed è dipendente dalle sinergie tribali."
+ },
  "9b64c0f4-b917-4a0d-b033-30ab71aab807": {
   "pro": "Facilita il fixing tra rosso e verde.",
   "contro": "Entra tappata, rallentando lo sviluppo nei primi turni."
+ },
+ "9b6a74fb-c48f-4d85-b4b3-96eb80b9efc7": {
+  "pro": "Ha evasione e recupera Spiriti dal cimitero a ogni turno.",
+  "contro": "Ha un costo di mana elevato ed è dipendente dalla presenza di Spiriti."
  },
  "9c247a17-361c-435e-90c8-ce9c6b71f7db": {
   "pro": "Prima crea due token, poi offre un corpo che potenzia tutte le creature.",
@@ -1920,9 +2404,17 @@
   "pro": "Ha statistiche molto elevate, rapidità e travolgere per il suo costo.",
   "contro": "Dà tre bloccanti all'avversario, che può fermarlo sacrificando creature."
  },
+ "9c348bc7-e6e1-40a2-9798-6d2c4a2d8e72": {
+  "pro": "Divide molti danni tra più bersagli, o li moltiplica con molto mana rosso.",
+  "contro": "Ha un costo di mana molto elevato."
+ },
  "9c462cd8-36f9-4e39-adf3-310ad4d76051": {
   "pro": "Può rubare creature dal cimitero avversario a ogni turno.",
   "contro": "È dipendente dal numero di Alleati e non ha forza."
+ },
+ "9c5f4d02-eedb-4c6c-9f13-1b7a45382483": {
+  "pro": "Ha evasione a basso costo e rafforza gli altri Spiriti.",
+  "contro": "È dipendente dalla presenza di altri Spiriti."
  },
  "9d08af23-9f4a-4097-9abc-3b17475ab744": {
   "pro": "Ruba temporaneamente una creatura avversaria per un attacco a sorpresa.",
@@ -1940,6 +2432,18 @@
   "pro": "Ha volare e legame vitale e costa meno rivelando un Vampiro.",
   "contro": "Ha statistiche contenute e senza Vampiri in mano costa quattro mana."
  },
+ "9e4fb4b1-9b28-4a49-b4ac-d5549c08594d": {
+  "pro": "Ha statistiche elevate e con molto mana genera altre Idre grandi.",
+  "contro": "Ha un costo di mana elevato e la mostruosità richiede ancora molto mana."
+ },
+ "9e62f30d-3130-416e-b459-48b5f71f8be9": {
+  "pro": "Accelera e offre fixing per un tipo di creatura.",
+  "contro": "Il mana è utilizzabile solo per le creature del tipo scelto."
+ },
+ "9ea58595-fcb9-455c-9558-b6a3fb2b83c5": {
+  "pro": "Punisce l'avversario che distrugge i propri permanenti non creatura.",
+  "contro": "Non protegge le creature e non ha impatto da solo."
+ },
  "a03ab63a-83f3-4dd6-926d-08d09ce2e696": {
   "pro": "Offre a ogni turno permanenti gratuiti dalla cima del grimorio.",
   "contro": "Ne beneficiano anche gli avversari e ha un costo elevato."
@@ -1947,6 +2451,10 @@
  "a0c956dc-d7de-4f11-b76f-7537fbee1731": {
   "pro": "Si trasforma a ogni turno, alternando abilità di controllo e di sviluppo.",
   "contro": "Per trasformarsi richiede mana verde o blu e parte con poca fedeltà."
+ },
+ "a0fe91a8-633c-4902-bc75-da0a5aa76992": {
+  "pro": "Ha una buona costituzione e fa guadagnare molta vita.",
+  "contro": "Ha forza contenuta e l'eco raddoppia il costo."
  },
  "a14dc46f-b790-458e-8821-0c5646188680": {
   "pro": "Infligge molti danni immediati grazie a travolgere e rapidità.",
@@ -2004,6 +2512,10 @@
   "pro": "Ha travolgere e all'ingresso fa guadagnare cinque punti vita.",
   "contro": "Non ha protezioni ed è vulnerabile alle rimozioni."
  },
+ "a44ceede-9934-4d4e-8b8c-e087b3ef74d4": {
+  "pro": "Costa un solo mana e cresce nei mazzi ricchi di artefatti.",
+  "contro": "Ha statistiche iniziali contenute ed è dipendente dagli artefatti."
+ },
  "a4e5693f-12a0-451e-818d-d6efc7b4ed25": {
   "pro": "Distrugge quattro permanenti di tipo diverso con una sola magia.",
   "contro": "Non si può lanciare senza bersagli validi per tutti e quattro i tipi."
@@ -2024,6 +2536,14 @@
   "pro": "Ruba temporaneamente una creatura per un attacco decisivo.",
   "contro": "Il controllo è temporaneo e senza sacrifice non genera vantaggio duraturo."
  },
+ "a5bbfe32-2fb9-48a0-bc8a-e9899aac1fda": {
+  "pro": "Ha buone statistiche, cautela e genera Mappe.",
+  "contro": "Le Mappe richiedono altro mana per essere usate."
+ },
+ "a5cfd1e4-cd14-454a-9734-b5f6952d6a50": {
+  "pro": "Potenzia molto la creatura equipaggiata a ogni magia.",
+  "contro": "Il bonus è temporaneo e richiede di lanciare magie."
+ },
  "a66d8dc6-ced4-4b24-b0c2-3557b2a851be": {
   "pro": "Ha buone statistiche per il suo costo e punisce l'avversario a ogni fuorilegge.",
   "contro": "È dipendente dalla presenza di altri fuorilegge."
@@ -2036,6 +2556,10 @@
   "pro": "A ogni turno può far scartare una carta o cercarne una nel grimorio.",
   "contro": "Non agisce sul board e la carta cercata va in cima al grimorio, non in mano."
  },
+ "a6eb06dc-a62d-4fdb-b336-e304d8d68c92": {
+  "pro": "Costa un solo mana e genera token dopo gli attacchi.",
+  "contro": "Ha una costituzione contenuta e il vanto richiede mana."
+ },
  "a7dd75bf-ecda-406c-baa2-8c051f138809": {
   "pro": "Con emergere costa molto meno e rimette un permanente avversario in cima al grimorio.",
   "contro": "Richiede di sacrificare una creatura e due colori per essere lanciato a costo ridotto."
@@ -2043,6 +2567,10 @@
  "a7ebe748-c3de-402f-8a6e-236a6413c0f8": {
   "pro": "Rimuove ogni copia di una carta avversaria, dalla mano fino al grimorio.",
   "contro": "Ha velocità di stregoneria e non agisce sulle carte già in campo."
+ },
+ "a806f4ee-f48a-46c3-8772-5aaabebe4c7e": {
+  "pro": "Permette di controllare un turno intero dell'avversario.",
+  "contro": "Ha un costo molto elevato tra lancio e attivazione."
  },
  "a80ea391-54d1-4b61-95a3-f8deb4cbe842": {
   "pro": "Ha evasione e rapidità, e può tornare in campo dal cimitero.",
@@ -2099,6 +2627,10 @@
  "aa571676-b390-4b8a-baea-4c4cd60c01f6": {
   "pro": "Crea due Gatti con legame vitale e rafforza tutti gli altri Gatti.",
   "contro": "Il doppio bianco pesa sulla mana base e il bonus è dipendente da altri Gatti."
+ },
+ "aa95501f-bb59-494a-bcae-b74ca10ad57e": {
+  "pro": "Nei mazzi lifegain genera Angeli 4/4 volanti a ogni turno.",
+  "contro": "È dipendente dal guadagnare almeno 4 punti vita per turno."
  },
  "aadd10d0-6dd0-4bdc-8d93-ff08e29a5863": {
   "pro": "Impedisce agli avversari di lanciare magie dal cimitero, dall'esilio o dal grimorio.",
@@ -2192,6 +2724,10 @@
   "pro": "Ha rapidità e può stravolgere i piani dell'avversario rinnovandone la mano.",
   "contro": "Ha statistiche contenute e può dare all'avversario carte migliori."
  },
+ "ae83ef2c-960f-4c5b-97cc-52465c687c18": {
+  "pro": "Ha statistiche elevate, travolgere e accelera il mana a ogni attacco.",
+  "contro": "Ha un costo di mana elevato e le terre entrano tappate."
+ },
  "ae96fe7e-8d89-4f44-9cc4-3c9b124fdc4b": {
   "pro": "Cerca una terra base per un mana oppure qualsiasi carta pagando il costo di fendere.",
   "contro": "La ricerca di qualsiasi carta costa quattro mana in due colori, con doppio nero."
@@ -2207,6 +2743,10 @@
  "aeaf7768-ed67-487d-8506-e667babb88ba": {
   "pro": "Ha anti-malocchio e a ogni attacco può lanciare gratis magie non creatura.",
   "contro": "Richiede tre colori e ha costituzione bassa in combattimento."
+ },
+ "aeca0661-8b71-4085-81e9-bb0884fc9831": {
+  "pro": "Può rimbalzare tutte le creature che hanno inflitto danni, anche quelle avversarie.",
+  "contro": "Colpisce anche le proprie creature che hanno inflitto danni."
  },
  "af22ed78-7054-4f5c-84ab-2a274c3d47fb": {
   "pro": "Ha un costo contenuto e può dare volare alle proprie creature.",
@@ -2228,6 +2768,10 @@
   "pro": "Produce mana nero e può indebolire una creatura avversaria sacrificando un Deserto.",
   "contro": "Il mana nero costa punti vita e la rimozione richiede molto mana."
  },
+ "af6f771f-5154-4fb3-8ed4-768d71eea568": {
+  "pro": "È flessibile: copia una magia o infligge danni e pesca carte.",
+  "contro": "Richiede due colori e la seconda metà ha un costo molto elevato."
+ },
  "aff84707-f5f8-4f53-869e-feec78da8d8d": {
   "pro": "Si adatta alla fase della partita e assorbe i danni consumando segnalini.",
   "contro": "Richiede molto mana rosso per crescere e perde forza a ogni danno subito."
@@ -2235,6 +2779,10 @@
  "b0f19cba-1339-4518-8320-d7b1dcaf2eb0": {
   "pro": "All'ingresso cerca un Alleato nel grimorio, offrendo vantaggio carte.",
   "contro": "È dipendente dagli Alleati e il potenziamento richiede tutti e cinque i colori."
+ },
+ "b12cbda1-ac09-49eb-96b3-a4df27bc37ea": {
+  "pro": "Genera attaccanti extra e impedisce all'avversario di rispondere nel proprio turno.",
+  "contro": "Ha forza contenuta e i token durano un solo turno."
  },
  "b13b40f1-1b1f-40e8-989b-ef24dc05007a": {
   "pro": "Rivela la mano avversaria e scarta una creatura o un planeswalker per un mana.",
@@ -2300,6 +2848,10 @@
   "pro": "Può costringere una creatura avversaria ad attaccare e poi trasformarsi in una creatura 3/4.",
   "contro": "Senza creature in campo non ha bersagli e il valore extra arriva solo se la creatura muore."
  },
+ "b63dad39-4dd5-4340-953e-b05df1a3c776": {
+  "pro": "Prepara le prossime tre pescate con le creature scelte.",
+  "contro": "Non pesca le carte e non ha impatto immediato sul board."
+ },
  "b6565da9-773c-49b1-85f5-e34f07ba84cb": {
   "pro": "Esplorare offre una terra o un segnalino, valorizzato dal doppio attacco.",
   "contro": "Se l'esplorazione rivela una terra, resta con statistiche molto contenute."
@@ -2311,6 +2863,10 @@
  "b6f4148d-8511-46b3-93ec-2f5eb1e4ffad": {
   "pro": "Ha volare e a ogni colpo fa scartare una carta o fa rimbalzare un permanente.",
   "contro": "Ha statistiche contenute per quattro mana e richiede due colori."
+ },
+ "b6f52260-9ad5-4024-acf9-d77f3c08c872": {
+  "pro": "Toglie risorse all'avversario e ne usa le creature.",
+  "contro": "Richiede due colori ed è dipendente dalle creature esiliate."
  },
  "b6fb79c3-cd32-4045-8177-e52841eea65b": {
   "pro": "Nelle fasi avanzate genera un drago 5/5 volante a ogni turno.",
@@ -2384,6 +2940,10 @@
   "pro": "Limita pesantemente il mana disponibile all'avversario.",
   "contro": "Non agisce sul board e non impedisce le giocate più economiche."
  },
+ "ba9cd7bc-846f-4b5c-a1dc-9763a60dafc9": {
+  "pro": "Nei mazzi con creature grandi genera molto vantaggio carte e vita.",
+  "contro": "Ha un costo molto elevato e l'effetto dipende dalla carta rivelata."
+ },
  "bab0ab8d-74d2-49a3-b258-b93d19925d99": {
   "pro": "Ha minaccia e rilancia gratis un istantaneo o una stregoneria dal cimitero.",
   "contro": "Costa cinque mana con doppio rosso ed è dipendente dalle magie nel cimitero."
@@ -2420,9 +2980,17 @@
   "pro": "È una terra che, più avanti, può macinare metà del grimorio avversario.",
   "contro": "Entra tappata e la macina richiede molto mana senza effetti sul board."
  },
+ "bdb9e933-f679-4930-b669-0d123db09d16": {
+  "pro": "Riporta in campo tutte le creature di un tipo dal cimitero.",
+  "contro": "Ha un costo molto elevato ed è dipendente dalle sinergie tribali."
+ },
  "bddf5e9a-7c41-45a8-8fa1-18093c408e15": {
   "pro": "Rimpiazza se stesso e offre un bloccante resistente.",
   "contro": "Non può attaccare."
+ },
+ "be3dd4f6-794d-4bce-b71e-4b3477d5d388": {
+  "pro": "Ha buone statistiche e cresce quando si perdono punti vita.",
+  "contro": "Ha un costo elevato e cresce di poco a ogni turno."
  },
  "bf5f348e-d748-48e2-b483-740109e71176": {
   "pro": "Esilia creature o planeswalker a velocità istantaneo.",
@@ -2436,6 +3004,14 @@
   "pro": "Quando viene bloccato può uccidere una creatura, anche diversa dal bloccante.",
   "contro": "Usando l'abilità non infligge danno da combattimento in quel turno."
  },
+ "bfd6a73e-d126-4afe-99db-98cf716a1772": {
+  "pro": "Ha evasione e buona forza a basso costo.",
+  "contro": "Muore quando viene bersagliato da una magia."
+ },
+ "c0112586-3826-452e-9e44-7e6edd197f78": {
+  "pro": "Rimuove una creatura o un planeswalker a basso costo.",
+  "contro": "È dipendente da una propria creatura con forza adeguata."
+ },
  "c040882e-48ba-469e-9fc6-02e8b68dd58c": {
   "pro": "Trasforma una Montagna in un attaccante 6/1 e torna in mano se la terra muore.",
   "contro": "Espone la terra incantata alle rimozioni per creature e richiede mana a ogni attivazione."
@@ -2448,9 +3024,17 @@
   "pro": "Distrugge qualsiasi artefatto a basso costo di mana.",
   "contro": "Richiede di sacrificare due creature come costo aggiuntivo."
  },
+ "c08ce0ec-e3fc-4fc3-a7b0-ce8e8fd079c0": {
+  "pro": "Genera vantaggio carte e potenzia la creatura equipaggiata.",
+  "contro": "Gli effetti sono costosi ed è dipendente dagli Stregoni."
+ },
  "c0ad16d7-2550-47e0-8581-0e22b27cb0d0": {
   "pro": "È incolore e può trasformarsi in tre mana di colori diversi.",
   "contro": "Costa cinque mana e per generare mana va sacrificato."
+ },
+ "c12b5b9a-a46e-4635-8603-62c2ca5ee58e": {
+  "pro": "Ha evasione e si rigenera pagando punti vita.",
+  "contro": "Ha statistiche contenute e la rigenerazione costa vita."
  },
  "c13da0f4-917f-4e07-b484-21cb4bec4da6": {
   "pro": "Può eliminare dal mazzo avversario ogni copia di una terra non base chiave.",
@@ -2508,9 +3092,17 @@
   "pro": "Ha volare e statistiche elevate.",
   "contro": "Costa sei mana con doppio blu e non ha effetti all'ingresso."
  },
+ "c3aafcdd-c890-4971-b8a9-5bfcad794c0b": {
+  "pro": "Costa un solo mana e fa macinare l'avversario a ogni permanente in arrivo.",
+  "contro": "Non ha impatto sul board ed è dipendente da molti permanenti in arrivo."
+ },
  "c3acf94e-3adc-4397-a736-3f6072a5967d": {
   "pro": "È incolore, si scopre gratis e può diventare il tipo di creatura più utile al mazzo.",
   "contro": "Ha statistiche contenute per tre mana e il suo valore è dipendente dalle sinergie tribali."
+ },
+ "c3b46bd6-b3ef-452d-a916-995c44f1da07": {
+  "pro": "Offre fixing tra bianco e blu e può entrare stappata nei mazzi Tritoni.",
+  "contro": "Fuori dai mazzi Tritoni entra quasi sempre tappata."
  },
  "c4212ba4-8c43-40ca-aa36-b3b535659fa8": {
   "pro": "È flessibile: cresce, distrugge un artefatto o incantesimo, o fa guadagnare vita.",
@@ -2527,6 +3119,10 @@
  "c46718dc-24dc-4b77-b455-aa4c89570b8d": {
   "pro": "Ha volare e statistiche elevate, e pesca quando viene attaccato.",
   "contro": "Il doppio requisito di mana bianco e blu rende impegnativa la mana base."
+ },
+ "c4ea0931-43e0-4214-9e0b-213eee3a7e69": {
+  "pro": "Rallenta molto lo sviluppo avversario nei primi turni.",
+  "contro": "Colpisce anche chi la gioca e ha effetto solo per pochi turni."
  },
  "c53d958a-f660-4d2e-87cd-87702f973b3a": {
   "pro": "Recupera un incantesimo e genera token volanti nei mazzi ricchi di incantesimi.",
@@ -2548,9 +3144,17 @@
   "pro": "Fa produrre un mana extra a una terra già dal secondo turno.",
   "contro": "Se la terra viene distrutta si perdono due carte e l'accelerazione."
  },
+ "c68c2a98-9a6d-4199-af3a-78eb92beda48": {
+  "pro": "Ha statistiche elevate, basta poca forza per l'equipaggio e genera Tesori.",
+  "contro": "Ha un costo di mana elevato per un veicolo che richiede creature in campo."
+ },
  "c6921cfe-48f9-4378-b145-d9b430c2aaf6": {
   "pro": "Quando muore può mettere in campo la prossima creatura del grimorio.",
   "contro": "Ha statistiche contenute e la creatura trovata è casuale."
+ },
+ "c6a2e410-b182-48d1-aeb2-bc8de27e9cd2": {
+  "pro": "Interagisce con il cimitero a un mana e rimpiazza se stessa.",
+  "contro": "Colpisce una sola carta e ha impatto limitato contro molti mazzi."
  },
  "c6e0574c-3e2b-4c40-b17a-05bce3d49309": {
   "pro": "Genera verde senza condizioni e nero con una Palude o una Foresta in campo.",
@@ -2564,9 +3168,21 @@
   "pro": "Infligge segnalini veleno e cresce attaccando un giocatore già avvelenato.",
   "contro": "Il doppio nero pesa sulla mana base ed è efficace solo nelle strategie infettare."
  },
+ "c7aecca5-2f67-4245-ab2d-e723d8b23a67": {
+  "pro": "Genera vantaggio carte a basso costo.",
+  "contro": "Richiede due colori e la carta esiliata va usata subito."
+ },
  "c7b044c3-3cfa-407e-bf20-2875e8e04b7b": {
   "pro": "Offre una magia di rimbalzo e in seguito una creatura volante con flash.",
   "contro": "La creatura ha costituzione bassa e può bloccare solo creature volanti."
+ },
+ "c87db803-3490-41bc-af7a-78f99bcd77c8": {
+  "pro": "Si adatta al board: spazza token o creature più grandi a seconda del costo.",
+  "contro": "Colpisce anche le proprie creature."
+ },
+ "c886eeb5-f86f-48c8-9adb-af13015972b1": {
+  "pro": "Cresce molto con ogni aura e ha cautela.",
+  "contro": "È dipendente dalle aure ed espone a vantaggio carte avversario."
  },
  "c8ca2523-0511-4415-b85e-7834d3cb1d0c": {
   "pro": "Può salvare le proprie creature e permettere di riusarne gli effetti d'ingresso.",
@@ -2583,6 +3199,10 @@
  "c91e64d4-e687-4ccd-a56e-796cff6e052c": {
   "pro": "Riduce il costo dei Cattivi e li rafforza con l'abilità di intrigare.",
   "contro": "Ha statistiche contenute ed è dipendente dalla presenza di altri Cattivi."
+ },
+ "c983644d-6741-4aa1-aa68-a6e680c26bb6": {
+  "pro": "Può eliminare tre creature e le esilia.",
+  "contro": "Ha un costo di mana molto elevato."
  },
  "c9db5293-4866-46ec-9ae8-059d27bd50fc": {
   "pro": "Ha flash e genera vantaggio carte nei mazzi ricchi di incantesimi.",
@@ -2620,6 +3240,10 @@
   "pro": "Spazza via le creature piccole e le esilia, impedendone il ritorno.",
   "contro": "Colpisce anche le proprie creature e non agisce su quelle più grandi."
  },
+ "cc59e28a-eda3-468c-a31b-73e4b615f953": {
+  "pro": "Ha statistiche elevate e può resettare il board in qualsiasi momento.",
+  "contro": "Ha un costo molto elevato e infligge danni anche a se stessi."
+ },
  "cc5b1276-d13e-4392-988d-1315bc90a9b1": {
   "pro": "Ha buone statistiche per un mana e offre interazione con il cimitero.",
   "contro": "Per crescere richiede di attaccare e diverse carte nei cimiteri."
@@ -2628,9 +3252,21 @@
   "pro": "Rafforza le Illusioni e le protegge con hexproof.",
   "contro": "È dipendente dalla presenza di molte Illusioni nel mazzo."
  },
+ "cc913f28-18ef-485e-8d2b-ae0115523020": {
+  "pro": "Rafforza Nani e Veicoli e genera vantaggio carte.",
+  "contro": "Richiede due colori ed è dipendente da Nani e Veicoli."
+ },
  "ccad8b03-5ff1-4895-94e0-0c96883cb875": {
   "pro": "Ha forza elevata e costringe una creatura avversaria a bloccarlo.",
   "contro": "Richiede tre colori e ha costituzione contenuta per il suo costo."
+ },
+ "ccba143d-ed9b-4044-bdad-f010a0e38e47": {
+  "pro": "Può essere lanciata gratis per potenziare molto una creatura.",
+  "contro": "L'effetto è temporaneo e la versione gratuita costa una carta in più."
+ },
+ "cd2c90ac-2b04-461c-92f3-939871b6b6a3": {
+  "pro": "Offre fixing tra blu e nero ed entra stappata con due terre base.",
+  "contro": "Nei primi turni o nei mazzi con poche terre base entra tappata."
  },
  "cddb3ec4-01a2-4f4d-a690-3486c73c3df8": {
   "pro": "È incolore e può copiare le statistiche delle creature incolori che entrano.",
@@ -2639,6 +3275,10 @@
  "ce65c6ed-e5d4-48d8-b569-4e2774b2912c": {
   "pro": "Può spazzare via più creature piccole nel corso dello stesso turno.",
   "contro": "Richiede Paludi innevate e colpisce anche le proprie creature e i propri punti vita."
+ },
+ "cf4a3b1a-4b87-473e-be1f-3aa3da45c28e": {
+  "pro": "Converte ogni proliferate in drenaggio di vita.",
+  "contro": "È dipendente dagli effetti di proliferate."
  },
  "cf681c9e-a644-44c7-b744-34faafc67d50": {
   "pro": "Punisce le abilità attivate avversarie e può diventare un attaccante 4/6.",
@@ -2656,6 +3296,10 @@
   "pro": "Permette di recuperare situazioni di svantaggio sul board a basso costo.",
   "contro": "Distrugge anche le proprie creature ed è una stregoneria."
  },
+ "d0dd582a-ac35-4a46-beca-6304fdd2d358": {
+  "pro": "Incolore, entra in qualsiasi mazzo e cresce nei mazzi a cinque colori.",
+  "contro": "Senza tutti e cinque i colori resta una creatura 5/5 per cinque mana."
+ },
  "d135c457-9be5-4a6e-a6fb-5b35cfb70cb0": {
   "pro": "Se non viene bloccato porta a 1 i punti vita dell'avversario.",
   "contro": "Può attaccare solo da solo e non infligge danni da combattimento al giocatore."
@@ -2668,9 +3312,17 @@
   "pro": "Trasforma i Chierici sacrificati in guadagno di vita o in perdita di vita avversaria.",
   "contro": "Genera solo mana incolore ed è dipendente dai Chierici da sacrificare."
  },
+ "d21a89eb-7c5b-459a-acc7-12b20b13bf79": {
+  "pro": "Permette di distruggere una terra avversaria.",
+  "contro": "Genera solo mana incolore e si sacrifica per distruggere la terra."
+ },
  "d2497a5e-ff2b-4024-9b14-634304d583fe": {
   "pro": "Fa tornare in mano fino a tre creature o incantesimi.",
   "contro": "Costa sei mana con doppio blu e non genera vantaggio carte."
+ },
+ "d2e6fbcb-ebbd-40e8-8a01-b675fcacaf8e": {
+  "pro": "Converte la perdita dei propri incantesimi in token volanti.",
+  "contro": "Ha forza contenuta ed è dipendente dagli incantesimi che finiscono al cimitero."
  },
  "d2e78392-096a-4bd0-be19-9c54dfb8451f": {
   "pro": "Costa poco e cresce ogni volta che colpisce l'avversario.",
@@ -2688,9 +3340,17 @@
   "pro": "Genera due creature con travolgere nel corso della partita.",
   "contro": "È dipendente dagli istantanei e dalle stregonerie nel cimitero."
  },
+ "d36acdfe-2b1b-4c19-8b81-0b3127e480fe": {
+  "pro": "Raddoppia ogni Zombie non token che entra sotto il proprio controllo.",
+  "contro": "È dipendente dalla presenza di molti Zombie nel mazzo."
+ },
  "d3daca53-d40e-4537-a16a-f1e97333bc87": {
   "pro": "Può diventare un 5/5 o una fonte di due mana a seconda della cima del grimorio.",
   "contro": "Rivela la cima del grimorio all'avversario e le sue abilità sono incostanti."
+ },
+ "d40ea3d9-8c48-4846-b1f4-99018d4fd789": {
+  "pro": "È flessibile: rimozione, vantaggio carte o scarto a velocità istantaneo.",
+  "contro": "Richiede una mana base a tre colori."
  },
  "d51831b1-7394-456e-a1de-6787a59f5932": {
   "pro": "Offre fixing e filtra la prossima pescata con surveil.",
@@ -2699,6 +3359,10 @@
  "d6585e30-4ca0-4701-b274-b24f3508dd97": {
   "pro": "Costa un mana e mette in cima al grimorio un Elementale a scelta.",
   "contro": "È dipendente dagli Elementali nel mazzo e ha statistiche minime."
+ },
+ "d6a03a52-7e85-46de-920c-93a3f6479c4c": {
+  "pro": "Ha una buona costituzione e può essere ciclata per dare volare.",
+  "contro": "Ha forza contenuta per il suo costo di mana."
  },
  "d6a767c2-8bc8-4686-899a-0ba3a525977a": {
   "pro": "Genera vantaggio carte nei mazzi che usano molte Aure.",
@@ -2720,6 +3384,10 @@
   "pro": "Elimina a basso costo le creature piccole, anche a velocità istantaneo.",
   "contro": "Colpisce anche le proprie creature con costituzione bassa."
  },
+ "d7ff0525-8617-4e0f-92db-660f67d706ca": {
+  "pro": "Potenzia una creatura e la rende difficile da bloccare.",
+  "contro": "Richiede mana neve e come aura espone al vantaggio carte avversario."
+ },
  "d8377869-f8f7-4b4b-93ad-3ad3c4826b1a": {
   "pro": "Costa un mana e può modificare in modo permanente il testo di un permanente.",
   "contro": "È molto situazionale e non agisce sul board se non ci sono riferimenti utili da cambiare."
@@ -2740,6 +3408,10 @@
   "pro": "Ha evasione e statistiche elevate, e può rubare gli artefatti avversari.",
   "contro": "Ha un costo di mana elevato e il furto richiede danni da combattimento."
  },
+ "d9c2e674-11a9-47f0-8790-a53b62c43fe6": {
+  "pro": "Protegge le proprie creature nel proprio turno e rende offensivi i difensori.",
+  "contro": "Non ha forza ed è dipendente dalle creature con costituzione elevata."
+ },
  "d9dfdbbb-75b3-43d3-8ed6-371cb98a0124": {
   "pro": "Rianima una creatura a velocità istantaneo.",
   "contro": "La creatura rianimata viene sacrificata se bersagliata."
@@ -2748,6 +3420,10 @@
   "pro": "Dà rapidità e un bonus di forza in attacco a tutti i Minotauri.",
   "contro": "Ha statistiche contenute per il suo costo ed è dipendente da altri Minotauri."
  },
+ "da412474-1da8-409b-bd7b-87cbfc239fb0": {
+  "pro": "Non può essere bloccato e filtra le pescate a ogni colpo.",
+  "contro": "Ha statistiche molto contenute."
+ },
  "da50989e-4fd4-4353-afd5-9c1354330ec2": {
   "pro": "Ogni colpo andato a segno permette di lanciare gratis una copia dell'istantaneo.",
   "contro": "L'equipaggiamento costa quattro mana e richiede di esiliare un istantaneo."
@@ -2755,6 +3431,10 @@
  "dab520d0-20b4-4273-ba6b-eb07f85ea433": {
   "pro": "Facilita il fixing e alimenta landfall e cimitero.",
   "contro": "Comporta la perdita di un punto vita e cerca solo due tipi di terra."
+ },
+ "db16a2fb-dc42-4086-9928-52076043097f": {
+  "pro": "Offre lifegain di emergenza senza occupare spazio tra le magie.",
+  "contro": "Genera solo mana incolore e l'attivazione richiede molto mana."
  },
  "dbc2b0f9-73e8-41b7-9d64-07f86fbc5d6c": {
   "pro": "Fa scartare una carta a ogni colpo con un costo di equipaggiamento basso.",
@@ -2768,13 +3448,25 @@
   "pro": "Offre una condizione di vittoria alternativa nei mazzi che riempiono il cimitero.",
   "contro": "Non agisce sul board ed è dipendente da molte creature nel cimitero."
  },
+ "dcc59bd6-2c5f-48eb-8008-83ce6eb5a442": {
+  "pro": "Genera molti token in un colpo, e con il kicker un vero esercito.",
+  "contro": "Il triplo bianco ne rende difficile l'uso nei mazzi multicolore."
+ },
  "dd397a32-06b0-4530-b075-412e2881aa53": {
   "pro": "Nei mazzi ricchi di Isole può pescare molte carte in un colpo solo.",
   "contro": "Ha un costo elevato ed è dipendente dalle Isole che si controllano."
  },
+ "dd4cf149-2fae-40e5-b50b-639f6bcec65e": {
+  "pro": "Moltiplica le magie lanciate nello stesso turno.",
+  "contro": "Ha un costo elevato e non ha impatto sul board."
+ },
  "dd84d291-cb7a-4f44-81cd-9f1181bb5ae5": {
   "pro": "Spazza tutte le creature verdi a basso costo di mana.",
   "contro": "È inefficace contro mazzi senza creature verdi."
+ },
+ "dd886509-7455-4c8f-976f-0f5fafcb97be": {
+  "pro": "È incolore, entra in qualsiasi mazzo e fa perdere vita a ogni turno.",
+  "contro": "Ha statistiche contenute e l'effetto migliore richiede un planeswalker."
  },
  "dda8bf18-9396-45e6-829c-8691f49f7290": {
   "pro": "Mette in campo a velocità istantanea una creatura verde dalla mano, anche molto costosa.",
@@ -2808,6 +3500,10 @@
   "pro": "Grazie a lampo può bloccare a sorpresa e proteggersi sacrificando altre creature.",
   "contro": "Proteggersi richiede di sacrificare un'altra creatura e lo lascia tappato."
  },
+ "de6e4aa2-23f1-46e5-a061-05522944e0c6": {
+  "pro": "Moltiplica i token e li rende indistruttibili.",
+  "contro": "È dipendente dai token in campo e scala con un costo doppio."
+ },
  "ded2fc21-1a69-48f8-865a-467e21b2758b": {
   "pro": "Potenzia tutte le proprie creature verdi finché resta stappato.",
   "contro": "È dipendente dalle creature verdi e ha statistiche contenute."
@@ -2839,6 +3535,14 @@
  "e12497ba-2c49-4609-befa-ebba828bedd6": {
   "pro": "Fa crescere la creatura incantata e può costringere l'avversario a scartare due carte.",
   "contro": "Richiede di attaccare più volte e la creatura incantata resta esposta alle rimozioni."
+ },
+ "e12681cc-c66e-4dac-882c-bd8638a2e12c": {
+  "pro": "Ha una buona costituzione e accelera le creature a faccia in giù.",
+  "contro": "Il mana è utilizzabile solo per le creature a faccia in giù."
+ },
+ "e1635acd-ed1e-4038-a11a-6518df285253": {
+  "pro": "Genera un 3/3 a basso costo.",
+  "contro": "Richiede due colori e non ha altre abilità."
  },
  "e1b6cc44-41b6-43d0-9fe9-722cebb1c47b": {
   "pro": "Può indebolire e poi distruggere le creature avversarie nel corso dei turni.",
@@ -2896,9 +3600,17 @@
   "pro": "Entrando rilancia gratis un istantaneo o una stregoneria dal cimitero.",
   "contro": "Costa sei mana con doppio blu ed è dipendente dalle magie nel cimitero."
  },
+ "e554646f-27c0-49b3-a92c-2191e87d87b7": {
+  "pro": "Tappa le creature a basso costo e si stappa spesso.",
+  "contro": "Ha statistiche contenute e non si stappa da sola."
+ },
  "e5afc145-1fc3-4d87-b175-0dcd9a81ae7c": {
   "pro": "Può diventare una minaccia grande sfruttando cimitero e artefatti.",
   "contro": "Ha statistiche base contenute ed è dipendente da risorse da consumare."
+ },
+ "e69252a6-8c27-4af9-8cbe-11eb416a6a46": {
+  "pro": "Interagisce con il cimitero a velocità istantaneo e si può riusare con flashback.",
+  "contro": "Ha un impatto limitato contro mazzi che non sfruttano il cimitero."
  },
  "e71f4fe8-2ecd-450b-8c41-5e38d749f59d": {
   "pro": "Trasforma i danni subiti dalla creatura incantata in token, anche in combattimento.",
@@ -2980,6 +3692,10 @@
   "pro": "Può neutralizzare più magie in una volta e generare vantaggio carte.",
   "contro": "Ha un costo elevato e neutralizza anche le proprie magie in pila."
  },
+ "ec484fd1-aa9a-4056-becf-1d8c710272fd": {
+  "pro": "Controlla le creature grandi e può colpire l'avversario a distanza.",
+  "contro": "Le attivazioni sono costose e richiedono di tappare la creatura."
+ },
  "ec577886-fb25-455b-9c3d-5fd610959436": {
   "pro": "Copia una creatura in campo e grazie a morph può cambiare forma più volte.",
   "contro": "È dipendente dalle creature presenti in campo per avere valore."
@@ -2996,6 +3712,10 @@
   "pro": "Ha buone statistiche ed evasione, e genera valore dal cimitero ogni turno.",
   "contro": "È dipendente da permanenti economici o terre nel proprio cimitero."
  },
+ "ed06e421-480c-40c8-8c3e-1e466e5327b2": {
+  "pro": "Rimuove molti tipi di permanenti e può costare poco.",
+  "contro": "La versione economica richiede di esiliare carte bianche dalla mano."
+ },
  "ed2f3339-5c3e-473f-b08e-58288c4ad9c2": {
   "pro": "Ha evasione e ogni istantaneo o stregoneria tiene ferma una creatura avversaria.",
   "contro": "È dipendente dalla presenza di molti istantanei e stregonerie nel mazzo."
@@ -3004,13 +3724,33 @@
   "pro": "Garantisce un recupero costante di creature dal cimitero a ogni mantenimento.",
   "contro": "Richiede almeno quattro creature nel cimitero e non agisce sul board."
  },
+ "edaff13c-1a07-4fcf-8b31-ed5acba207c5": {
+  "pro": "Cresce scartando carte o sacrificando incantesimi.",
+  "contro": "Ha statistiche contenute e l'abilità costa risorse."
+ },
  "edcb0248-e7c9-4df9-8dba-982048654fd2": {
   "pro": "Offre tre modalità tra rimozione, recupero dal cimitero e potenziamento.",
   "contro": "Il triplo mana nero ne rende difficile l'utilizzo nei mazzi multicolore."
  },
+ "ee00a42d-6ee4-4e46-92d6-62e8e5910880": {
+  "pro": "Raddoppia le attivazioni di fedeltà dei planeswalker.",
+  "contro": "È dipendente dalla presenza di planeswalker nel mazzo."
+ },
+ "ee24bf27-484d-4e1c-998e-6a74e3d3f6c4": {
+  "pro": "Garantisce la terra giusta per sviluppare il proprio mana.",
+  "contro": "Non mette la terra in campo e non ha impatto sul board."
+ },
+ "ee3d1f44-e0ca-4ce9-be76-4b675a115156": {
+  "pro": "Neutralizza qualsiasi magia e può rubare artefatti e creature.",
+  "contro": "Ha un costo di mana elevato per un contromagia."
+ },
  "ee9c57c6-41ef-4328-8417-e5a433eadf17": {
   "pro": "Offre filtraggio delle pescate o danni proporzionali alla mano avversaria.",
   "contro": "Entra con pochi segnalini fedeltà e lo scarto è casuale."
+ },
+ "eeaac65a-3480-475a-bb28-e6375d53f487": {
+  "pro": "Offre una terra utile nei mazzi bianco-neri senza costi aggiuntivi.",
+  "contro": "Genera solo mana incolore e l'attivazione è costosa."
  },
  "eeb3d282-97df-4df2-8bea-9432e21b6d62": {
   "pro": "Offre la scelta tra una creatura 5/6 difficile da bloccare o tre corpi sul board.",
@@ -3048,6 +3788,14 @@
   "pro": "Ruba l'artefatto migliore dal grimorio avversario e lo mette in campo.",
   "contro": "Ha un impatto nullo contro i mazzi senza artefatti e costa cinque mana."
  },
+ "f1e9abfb-c3c8-483e-b446-5c2afc9f6394": {
+  "pro": "Offre fixing tra bianco e blu ed entra sempre stappata.",
+  "contro": "Il mana blu richiede una Pianura o un'Isola in campo."
+ },
+ "f20f0bf4-c74b-4df7-a849-270c35f5d99e": {
+  "pro": "Ha evasione e a ogni colpo esilia tutte le copie di una carta avversaria.",
+  "contro": "Ha statistiche contenute e il doppio nero limita i mazzi multicolore."
+ },
  "f2103ab8-a183-4db8-98dd-4146217b5125": {
   "pro": "Può proteggere i propri punti vita usando una creatura come scudo.",
   "contro": "Ha costi elevati di lancio ed equipaggiamento senza migliorare le statistiche."
@@ -3064,13 +3812,25 @@
   "pro": "Rimuove qualsiasi permanente non terra avversario.",
   "contro": "Se l'incantesimo viene rimosso, il permanente esiliato torna."
  },
+ "f3abd4d1-a975-4e85-8684-aa0fce029670": {
+  "pro": "Ha statistiche elevate, tocco letale e genera Zombie a ogni attacco.",
+  "contro": "Ha un costo di mana elevato e il doppio nero limita i mazzi multicolore."
+ },
  "f3e8dc56-2810-474e-a6a7-9c3555f94ae9": {
   "pro": "Può tappare una terra avversaria nei momenti decisivi.",
   "contro": "Genera solo mana incolore e l'abilità richiede mana aggiuntivo."
  },
+ "f42b6510-7322-4733-85ea-7ae6bd6ca8fc": {
+  "pro": "Costa poco e cresce a ogni magia di un altro colore.",
+  "contro": "Ha statistiche iniziali contenute ed è dipendente dai mazzi multicolore."
+ },
  "f432998f-7737-4f41-86b5-a4372bc5db2b": {
   "pro": "Ha forza elevata per due mana e minaccia se si controlla un artefatto.",
   "contro": "Entra tappata e ha costituzione bassa."
+ },
+ "f4aa8391-34d5-4ad2-a981-9aa08f8229db": {
+  "pro": "Neutralizza gran parte delle creature e dei danni rossi verso le creature.",
+  "contro": "È inefficace contro mazzi senza magie rosse."
  },
  "f4bf8bd1-71b0-4eb1-976c-54677238b2a6": {
   "pro": "Fa crescere le proprie creature a ogni turno e può diventare una di esse.",
@@ -3084,6 +3844,10 @@
   "pro": "Offre due colori di mana e dal terzo turno entra stappata.",
   "contro": "Nei primi turni entra tappata."
  },
+ "f73bf7c5-e43d-4684-8588-2fb400f2ca31": {
+  "pro": "Mette in campo una creatura forte dal grimorio a basso costo.",
+  "contro": "L'avversario sceglie quale delle creature prendersi."
+ },
  "f780d6f6-540b-4773-8a48-e56e95c2d39e": {
   "pro": "Ha buone statistiche per il suo costo e può offrire valore anche dal cimitero.",
   "contro": "Il rinnovo è dipendente dal numero di terre nel proprio cimitero."
@@ -3092,6 +3856,14 @@
   "pro": "Rafforza le proprie creature con ogni creatura non token che entra.",
   "contro": "Il doppio bianco pesa sulla mana base e richiede molte creature per crescere."
  },
+ "f825c98f-a327-440b-8c0d-ebe02e23bfb7": {
+  "pro": "Permette di distruggere una terra non base avversaria.",
+  "contro": "Anche l'avversario cerca una terra base e genera solo mana incolore."
+ },
+ "f835a8d3-e117-4669-9952-6e9ce13b35fa": {
+  "pro": "Ha statistiche elevate per due mana.",
+  "contro": "Attacca e blocca solo insieme a una creatura più forte."
+ },
  "f881378b-b539-4ea8-981d-e01ee82af105": {
   "pro": "Neutralizza una creatura rossa o verde avversaria finché resta in campo.",
   "contro": "Agisce solo su creature rosse o verdi e, se lascia il campo, libera la creatura tappata."
@@ -3099,6 +3871,10 @@
  "f888f3ba-8316-4c10-bf97-873731f7d364": {
   "pro": "Ha volare, statistiche elevate e con delirio esilia una creatura a ogni danno.",
   "contro": "Costa otto mana e l'esilio richiede quattro tipi di carta nel cimitero."
+ },
+ "f890d51a-dc90-4179-8423-4738a72a527c": {
+  "pro": "Cerca un equipaggiamento e concede combattimenti extra.",
+  "contro": "Ha un costo elevato per le sue statistiche contenute."
  },
  "f8aa1893-60e5-439e-9316-872a9f6b6c94": {
   "pro": "Ha statistiche molto elevate e travolgere per soli quattro mana.",
@@ -3111,6 +3887,10 @@
  "f8e17f4f-080d-4bba-bd05-ca27e94ccecc": {
   "pro": "Ha volare e statistiche elevate e infligge danni ogni volta che entra un'altra creatura.",
   "contro": "Costa cinque mana con doppio rosso e senza altre creature non infligge danni extra."
+ },
+ "f90174b3-effc-4c81-8cb0-856a0646516d": {
+  "pro": "Contro avversari con molti punti vita è una creatura enorme.",
+  "contro": "Si rimpicciolisce man mano che l'avversario perde punti vita."
  },
  "f905b72d-734a-44e8-b118-c8de889994a9": {
   "pro": "Ha buone statistiche e cambia colore a magie e permanenti, per aggirare protezioni.",
@@ -3144,6 +3924,10 @@
   "pro": "Fornisce due colori ed entra stappata se si controlla una Foresta o un'Isola.",
   "contro": "Nei primi turni può entrare tappata se mancano le terre del tipo richiesto."
  },
+ "fb7f45eb-c134-4493-af05-e3b14d80e48c": {
+  "pro": "Ha buona forza a basso costo e può impedire un blocco.",
+  "contro": "Si danneggia quando blocca e il morph richiede carte rosse."
+ },
  "fb818d43-8e5d-41aa-98f8-5826dfd5dfdb": {
   "pro": "Può tappare un bloccante o stappare un proprio permanente grazie all'energia.",
   "contro": "Senza altre fonti di energia può usare l'abilità una sola volta."
@@ -3159,6 +3943,10 @@
  "fc71710a-8294-4370-89da-7ab1c2b38d19": {
   "pro": "Offre un guadagno di punti vita costante nei mazzi rossi.",
   "contro": "Non agisce sul board e il guadagno di vita è contenuto."
+ },
+ "fc7f00ad-7cc1-4be4-9924-16531e4fb829": {
+  "pro": "Interagisce con il cimitero e filtra le proprie pescate.",
+  "contro": "Ha un impatto limitato contro mazzi che non sfruttano il cimitero."
  },
  "fcd54631-ea47-49a7-ad5f-9a9a51a815ba": {
   "pro": "Distrugge quasi tutte le creature e poi può diventare una creatura volante.",
@@ -3180,6 +3968,10 @@
   "pro": "Ha statistiche enormi con volare e travolgere e può entrare in campo con morph.",
   "contro": "Richiede un sacrificio a ogni mantenimento, altrimenti infligge 7 danni a chi lo controlla."
  },
+ "fd8722e1-9c41-4037-ab7e-47e2aa9858a0": {
+  "pro": "Ha attacco improvviso e protezione da due colori a basso costo.",
+  "contro": "Ha forza contenuta ed è inefficace contro mazzi né neri né rossi."
+ },
  "fdb96b5c-ecac-4db3-8b9a-24f824149f91": {
   "pro": "Può mettere in campo terre e creature gratis e controllare le pescate.",
   "contro": "Richiede due colori e la sua fedeltà iniziale è dipendente dal mana speso."
@@ -3187,6 +3979,10 @@
  "fdd423d5-f19b-4bb2-98ca-75cc3c058d32": {
   "pro": "Neutralizza le abilità di una creatura a velocità istantaneo.",
   "contro": "La creatura resta in campo e può ancora bloccare."
+ },
+ "fdd46004-eaba-4024-8687-39b23dc6a58c": {
+  "pro": "Offre fixing tra tre colori e si può ciclare.",
+  "contro": "Entra sempre tappata."
  },
  "fde3c8df-cc57-4e64-b78b-301e103d8487": {
   "pro": "Ha rapidità e investendo mana rosso diventa difficile da bloccare.",
@@ -3203,5 +3999,9 @@
  "ff4ccf8d-7d3d-4a44-a9ab-6bc88e90d6a7": {
   "pro": "Punisce l'avversario a ogni Palude che mette in campo.",
   "contro": "È inefficace contro mazzi senza Paludi e richiede un mantenimento."
+ },
+ "ff5caed4-0276-476d-8fae-edae2536df7f": {
+  "pro": "Ha evasione e rende costosi sia gli attacchi che i blocchi avversari.",
+  "contro": "Il triplo bianco ne rende difficile l'uso nei mazzi multicolore."
  }
 }
