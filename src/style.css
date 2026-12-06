@@ -121,6 +121,14 @@ a { color: #f39a5c; }
 .card-wrap.is-win .card-stamp, .card-wrap.is-lose .card-stamp { opacity: 1; transform: translateX(-50%) rotate(-6deg) scale(1); }
 .card-wrap.is-win .card-stamp { color: #b8f5a0; border-color: rgb(110 225 90); }
 .card-wrap.is-lose .card-stamp { color: #ffb0a6; border-color: rgb(235 70 60); }
+/* rete di sicurezza per schermi molto bassi (telefono in orizzontale, finestre basse):
+   la pagina scorre invece di nascondere bottoni e Conferma sotto il bordo */
+@media (max-height: 560px) {
+  body { overflow: auto; }
+  .app { height: auto; min-height: 100dvh; }
+  .game { flex: none; }
+  .card-area { flex: none; height: max(180px, 100dvh - 150px); }
+}
 @media (prefers-reduced-motion: reduce) {
   .card, .card-stamp, .card-wrap .card img.card-tear, .card-wrap .card img.card-tape { transition: none; }
 }
@@ -194,9 +202,17 @@ a { color: #f39a5c; }
   box-shadow: inset 0 1px 0 rgba(255,222,170,.16), 0 0 0 1px rgb(0 0 0 / .6), 0 18px 48px rgb(0 0 0 / .7);
 }
 .info::backdrop { background: rgb(0 0 0 / 0.72); }
-.info h2 { margin-top: 0; font: 700 21px/1.25 var(--font-body); color: var(--ink-title); }
+.info h2 { margin-top: 0; padding-right: 30px; font: 700 21px/1.25 var(--font-body); color: var(--ink-title); }
 .info p { font-size: 15px; }
 .info .legal { font-size: 12.5px; color: var(--muted); }
+/* ✕ in alto a destra, sempre visibile anche quando il testo scorre */
+.dialog-x-wrap { position: sticky; top: 0; z-index: 1; height: 0; margin: 0; display: flex; justify-content: flex-end; }
+.dialog-x {
+  width: 36px; height: 36px; margin: -10px -12px 0 0; padding: 0; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--panel-border); background: #1f0f0a; color: var(--ink);
+  font-size: 16px; line-height: 1;
+}
+@media (hover: hover) { .dialog-x:hover { filter: brightness(1.3); } }
 .dialog-actions { display: flex; justify-content: center; margin-top: 18px; }
 .dialog-btn { width: min(200px, 100%); }
 
@@ -256,3 +272,17 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 }
 .zoom-box.landscape { --w: min(94vw, 80dvh * 7 / 5); height: calc(var(--w) * 5 / 7); }
 .zoom-box .card-wrap, .zoom-box .card-wrap.landscape { width: 100%; height: 100%; aspect-ratio: auto; }
+
+/* telefono in orizzontale (schermo basso e touch): al posto del gioco, l'invito a girarlo.
+   Una pagina web non può bloccare la rotazione; le finestre basse su desktop restano gestite sopra (la pagina scorre). */
+.rotate { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .rotate {
+    position: fixed; inset: 0; z-index: 10; display: grid; place-content: center; justify-items: center; gap: 14px;
+    padding: 24px; text-align: center; color: var(--text);
+  }
+  .rotate svg { width: 56px; height: 56px; color: var(--muted); }
+  .rotate p { margin: 0; font-size: 17px; font-weight: 700; }
+  .app { visibility: hidden; }
+  dialog[open] { display: none !important; }
+}

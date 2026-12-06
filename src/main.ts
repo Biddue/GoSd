@@ -90,6 +90,7 @@ function select(choice: Choice | null) {
 }
 
 function action() {
+  const advancing = state.revealed;
   if (state.revealed) {
     state.current++;
     state.pending = null;
@@ -100,6 +101,8 @@ function action() {
   }
   save();
   render();
+  // il bottone appena premuto diventa un Conferma disattivato (o sparisce): il focus va avanti, non si perde
+  if (advancing) (done() ? el.btnShare : el.btnStrap).focus({ preventScroll: true });
 }
 
 // ---------- testi ----------
@@ -430,6 +433,14 @@ function openDialog(d: HTMLDialogElement) {
   d.focus();
 }
 el.btnInfo.addEventListener('click', () => openDialog(el.info));
+// un tocco fuori dal pop-up (sullo sfondo scuro) lo chiude, come per lo zoom
+for (const d of [el.info, el.welcome]) {
+  d.addEventListener('click', (e) => {
+    if (e.target !== d) return;
+    const r = d.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+  });
+}
 
 // zoom: copia la carta com'è a schermo (faccia corrente, capovolta, strappo, nastro, esito) e la ingrandisce.
 // Il pop-up copre tutta la pagina: un tocco ovunque lo chiude senza arrivare ai bottoni sotto.
